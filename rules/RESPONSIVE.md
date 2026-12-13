@@ -1,0 +1,10 @@
+# Règles responsive — zéro débordement
+- Mobile-first, tailles fluides calculées sur useWindowDimensions ou conteneur, valeurs maximales de contenu ; styles web spécifiques si requis. Aucun breakpoint basé sur user-agent.
+- Plages initiales : 320–479 compact, 480–767 grand mobile, 768–1023 tablette portrait, 1024–1279 tablette paysage/petit desktop, 1280+ desktop. Ajuster uniquement selon mesures approuvées. Les captures de référence déterminent les tailles cibles exactes.
+- Aucune largeur enfant > largeur disponible. Utiliser flexShrink, flexWrap, minWidth:0 sur enfants concernés ; gérer texte long, images aspectRatio et dimensions stables. Éviter les minWidth rigides, marges négatives et 100vw sur conteneurs avec padding.
+- Header mobile burger accessible, menu refermable avec Escape, focus restauré ; sur tablette privilégier navigation lisible. Grille typique 1–2 colonnes mobile, 2–3 tablette, 4–6 desktop selon visuel. Pas de carrousel horizontal obligatoire : la grille reflow en vertical ; si la référence en exige un, demander arbitrage avant d'autoriser un scroll local.
+- Support portrait/paysage, safe areas iOS (y compris home indicator), barres navigateur dynamiques, clavier, zoom texte 200 %, encoches. Ne pas désactiver le zoom. Préférer contenu normal et hauteur dynamique, pas de hero 100vh fixe si rognage.
+- Cibles tactiles visées 44×44 CSS px (48 sur Android quand possible), aucune action réservée au hover.
+- Vérifier document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, body aussi, et inspecter les rectangles des éléments visibles ; tolérance d'arrondi 1 px uniquement. Ne pas appliquer overflow-x:hidden à html/body comme correctif ; corriger le composant fautif.
+- Tester toutes les routes et états (burger, filtres, fiche, galerie, textes longs, chargement, erreur), 320, 360, 375, 390, 393, 414, 430, 480, 600, 768, 810, 820, 834, 1024, 1180, 1280, 1440, 1536, 1920, 2560 CSS px ; tester hauteurs réalistes et orientations, pas seulement captures desktop.
+

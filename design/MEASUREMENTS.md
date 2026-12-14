@@ -1,15 +1,55 @@
-# Registre de mesures (à compléter après verrouillage)
-Ne pas renseigner de chiffres inventés. Une ligne par élément/section et référence.
-| Référence / viewport | Section | x/y/w/h | Police / taille / graisse / line-height | Couleurs / rayon / espace | Image / crop | Écart / décision |
-|---|---|---|---|---|---|---|
-## Conflits entre références
-À relever : logo, fond, CTA, navigation, composition, coordonnées et horaires. Aucun arbitrage esthétique implicite. Noter décision de Dany, date et impact. Les coordonnées sont des données métier, non des mesures de design.
+# Mesures et mapping FigCraft → site West Africa
 
+**Relevé P0 : 14 décembre 2026, sur le Mac de Dany. Statut : PROPOSITION À VALIDER, aucun écran de site codé.** Ce document complète le registre existant sans publier les binaires privés. Les coordonnées ci-dessous sont celles des calques de FigCraft, pas des valeurs CSS testées. La taille d'une image ne prouve ni viewport CSS ni DPR.
 
-## Mapping Figcraft existant → trois routes (à compléter par l'agent local)
-| Route | Document / ID | Frame / ID | Dimensions | Variante | Export / hash | Écarts et validation |
-|---|---|---|---|---|---|---|
-| / | | | | | | |
-| /carte | | | | | | |
-| /a-propos | | | | | | |
-Les lignes vides sont intentionnelles : aucune inspection locale n'a été effectuée dans cette session. Ne pas créer un second document Figcraft. Inventorier et réutiliser les frames existantes ; les actualités/vidéos appartiennent à / et le contact appartient à /a-propos. Les variantes responsive ne sont pas des routes. Consigner les adaptations nécessaires et la validation de Dany.
+## Provenance et inspection
+
+- Instance FigCraft **visible et attachée** au contrôle local (port 7979), document unique `West Africa — Official Website Design V1`, ID de document `1`. L'onglet était sur `02 — Reference 01 — Reproduction` ; une capture de la fenêtre a confirmé l'interface et le canvas. **Document marqué `dirty` dans l'application** : aucun enregistrement, revert ou nouveau document effectué pendant l'inspection. Le fichier natif sauvegardé localement (hors dépôt public) contenait **18 pages, 6061 nœuds, 22 styles, 73 images et 0 variable**. Les trois pages 13–15 sont des propositions de carte refusées et archivées ; ne pas les coder.
+- Sur la page `00 — Original References`, les originaux verrouillés sont les frames `14` (1536×1024), `16` (1024×1536) et `18` (1024×1536). Les fichiers locaux `ref-01.png`, `ref-02.png`, `ref-03.png` sont **identiques octet pour octet** aux trois images transmises ici par Dany ; SHA-256 respectifs `34efdaf113753473392db59c1c271d30bea3e32853daaa47cbbe3f387ba1f5b3`, `01e8b94c16954a442cc139fc693fb071556f083a7f8a110f567a15469b2066fc`, `ab9c2fd7792613734712ce759d6904c1b4f85eeb1a3fef70c1f85070d02e8e65`. **Réf. 02 = sombre ; réf. 03 = claire**. Les anciens noms `IMG_4399.webp`/`IMG_4400.webp` cités dans `docs/REFERENCES.md` décrivent un autre ordre ; ce relevé lie les frames aux PNG reçus par leur hash. Aucun PNG original n'est ajouté au dépôt public tant que sa diffusion n'est pas autorisée.
+- Les captures directes du canvas vivant ont été réalisées pour les frames `19`, `229`, `400`, `6618` et `6763`. Empreintes des captures FigCraft : `19` → `1665944b441539c3fe42d176b166b3c6358fd912c0e5257811bfa00d4df3cffa` ; `229` → `9af122ea9cd1f40dced57fc3976a154c11ddf85e33620a098fd1478848b7e06e` ; `400` → `6de103f8a8824b52375f89148c6a327b99105ab3c9170d208e590e66a9cfdd4a` ; les deux menus capturés ensemble → `a7d4b255937198e969cbb40d4b3167b307e4779e94bf57062731f073b45b01d4`. Captures de vérification **locales**, non publiées : elles ne sont pas un score de fidélité.
+
+## Mapping proposé — trois routes, pas trois références = trois pages
+
+| Route | Frame(s) FigCraft existantes, dimensions | Usage proposé | Écart bloquant / arbitrage |
+|---|---|---|---|
+| `/` **Accueil** | Page 02, frame **`19`**, référence large **`14`**, 1536×1024 ; page 05, **`1834`** 1440×2084 ; page 08, **`4009`** 393×2863 et **`4336`** 375×3692 | Direction recommandée : **Réf. 01 crème/brun/orange**, base desktop identique au format de l'image large, complétée par la déclinaison longue pour le footer. Les frames **`229`** (Réf. 02 sombre) et **`400`** (Réf. 03 claire) restent des **variantes alternatives de l'accueil**, pas `/carte` ou `/a-propos`. | La frame `19` s'arrête à la frise (pas de footer complet), groupe « actualités » et vignettes vidéo au même endroit, hero composite provisoire non fidèle ; 5 liens de navigation à ramener à **Accueil / Notre carte / À propos**. Faire confirmer cette direction avant UI. |
+| `/carte` **Notre carte** | Page 16, frames **`6618`** et **`6763`**, chacune **1600×1131** ; page 17, originaux verrouillés **`6868`/`6869`** | Deux volets complémentaires de la carte (plats/entrées/accompagnements/sauces/enfant, puis veggie/salades/boissons/bubble teas/desserts). Réemployer couleurs, textes, photos rondes, typographie et ordre **dans une seule page web verticale**, avec filtres accessibles par catégorie. | Ce sont des **affiches statiques**, sans frame web de catégorie/filtre ni responsive menu validé. Préparer **une seule nouvelle frame web** dans le document existant après validation ; aucun bitmap de la carte comme faux site. Prix et associations photo/plat à confirmer avant publication. |
+| `/a-propos` **À propos & contact** | **Aucune frame de page complète.** Réemployer en-tête/logo de `19` et `1834`, panneau pratique de `87` (dans `19`), blocs adresse/horaires `324`/`338` (dans `229`), panneau contact/réseaux `498` (dans `400`), footer de `1834` ou `229`. | Une **seule nouvelle frame** combinera histoire, texte exact de `docs/CONTENT.md`, photos authentiques **si autorisées**, adresse, horaires, carte, contact, réseaux et sections légales à valider. Ancres `#histoire`, `#horaires`, `#contact`. | La maquette actuelle ne contient ni « Ibrahim » ni « Jean-Brice » ni texte fondateurs. La consigne présente demandant leur histoire **remplace l'exclusion précédente des créateurs** ; confirmer l'arbitrage graphique et droits photos avant la création de la frame. Coordonnées et horaires des anciennes maquettes sont contradictoires. |
+
+**Décision demandée à Dany :** confirmer Réf. 01 pour l'accueil (ou choisir 02/03), autoriser les **deux nouvelles frames dans le document existant** pour `/carte` et `/a-propos` sans modifier les originaux, et confirmer la place du texte officiel des fondateurs. Aucun développement d'interface avant cette validation graphique.
+
+## Mesures de la base Accueil (frame `19`, 1536×1024)
+
+| Zone | x / y / largeur / hauteur FigCraft | Type, style ou note |
+|---|---|---|
+| En-tête | 0 / 0 / 1536 / 80 | fond `#160E09` ; logo officiel fourni par Dany avec mot-symbole éditable ; navigation historique à 5 liens. |
+| Hero | 0 / 80 / 1536 / 387 | image composite **provisoire**, voile sombre partiel ; titre Inter Bold **44 px**, `x46/y154` absolus ; « à Dijon » Brush Script MT **51 px**, `x48/y263` ; CTA orange `x47/y403/259×47`. |
+| Bande des atouts / sans réservation | 0 / 467 / 1536 / 76 | brun `#2A1B12` ; bloc rouge `x1175/y470/348×69`, FigCraft `#971817`. Politique réelle non confirmée. |
+| Contenu crème | 0 / 543 / 1536 / 464 | fond `#F4EBE2` ; titre « Nos incontournables » Inter 27 ; cinq cartes de plat, photo ronde ; panneau adresse/horaires `x1057/y563/450×295` (données non vérifiées). |
+| Vignettes actualités/vidéos | dans la zone crème, à partir de `y895` | quatre vignettes de vidéos sous le titre « Nos dernières actualités » ; pour le site, prévoir ancres distinctes `/#videos` et `/#actualites` sans page supplémentaire. Titres, durées et sources de lecture à vérifier. |
+| Frise basse | 0 / 1007 / 1536 / 17 | vecteurs orange/vert ; **ce n'est pas un footer complet**. Footer et flux long à étudier dans `1834`, sans confondre son layout avec une copie pixel à pixel de `19`. |
+
+### Responsive et calques réutilisables
+
+- Frame `1834` (Ref 1 à 1440) : header **82**, hero **452**, promesses **96**, bande d'info **70**, grille plats **372**, vidéos **377**, infos pratiques **490**, footer **135** ; hauteur totale **2084 px**. Les valeurs d'adresse et les miniatures y sont explicitement annotées « non vérifiées » / « provisoires ».
+- Frame `4009` (Ref 1 à 393) : header **72**, hero **510**, promesses **178**, info **81**, grille **757**, vidéos **537**, infos **544**, footer **174** ; hauteur totale **2863 px**. Frame `4336` (Ref 1 à 375) : même header/hero mais grille **1326** et vidéos **797**, hauteur **3692**. Ces différences sont des **exemples statiques de reflow** ; ne pas en déduire une garantie de contraintes responsive automatiques.
+- Les styles natifs comprennent **18 styles de peinture** et **4 de texte**. Variante 01 : `#160E09` en-tête, `#2A1B12` brun, `#F4EBE2` crème, `#E47B28` CTA, `#971817` alerte ; variante 02 : `#1D130A`, `#E9AD45`, `#C1241F` ; variante 03 : `#F6F2EE`, `#D59B38`, `#A51611`. Les deux menus utilisent orange `#E97419`/noir/blanc, titres **Impact** et texte **Inter**. Ne pas unifier ces palettes par défaut.
+- Bibliothèque page 09, frame `595` : **six composants maîtres** (trois variantes CTA orange/or/doré, deux cartes plat Yassa/Mafé, un bandeau sans réservation) et instances liées ; les trois boutons ont auto-layout horizontal, mais les maquettes de page placent la plupart de leurs sections par coordonnées. Un flux CTA partiel et quelques interactions média sont présents sur les pages 10/12 : ce n'est pas un site navigable. Les fontes **Inter**, **Georgia**, **Brush Script MT** et **Impact** sont celles des calques de reconstruction ; l'identité des fontes des PNG d'origine n'est **pas certifiée**.
+- Les photos de plats ont été passées dans des **ellipses image natives** selon la consigne de Dany : garder les assiettes visibles. Les pages 00 et 17 sont des preuves originales verrouillées. Pas de nouveau projet, de duplication de page par largeur ou de photo privée publiée.
+
+## Répartition des lots après le feu vert graphique
+
+1. **Nova — cadrage** (lecture `AGENTS.md`/`PROMPT_MASTER.md`, `docs/**`, pas de code) : critères détaillés des trois routes, présence du texte intégral, contrats de contenus et de médias. Livrable : critères écrits, aucune donnée inventée.
+2. **Atlas — architecture** (lecture du dépôt, livrable plan/contrats) : architecture Expo Router + RN Web, découpage sans doublons, interfaces communes et ordre d'intégration. Pas de modification simultanée d'un fichier détenu par un autre agent.
+3. **Forge — infrastructure** via l'intégration Antigravity existante : app Expo, TypeScript, Router, build/CI, seuls les fichiers de configuration et structure attribués, une branche feature dédiée. Preuve : install, lint, typecheck, export web.
+4. **Pixel — design et pages** via la même intégration, après contrats d'Atlas : tokens, Header/Footer partagés, puis `/`, `/carte`, `/a-propos` en lots **séquentiels sur les composants communs** ; tests visuels et comparaisons par section. Les données métier viennent d'une seule source ; aucun code généré depuis les captures comme bitmap de fond.
+5. **Contenu/médias** en lot isolé : inventaire, source, droits, appariement photo/plat, vérification commerciale auprès du propriétaire ; pas d'upload privé, pas d'invention. **Sentinel** contrôle indépendamment routes, risques de doublons, accessibilité, responsive, CTA, performance et preuves. Chaque lot reçoit un commit atomique, un push sur sa branche feature et une revue avant intégration ; pas de déploiement production sans validation.
+
+Cette matrice est une **organisation prévue**, pas une déclaration que des agents ou tests sont déjà lancés. Tous liront `AGENTS.md` et `PROMPT_MASTER.md` avant d'écrire. Le point d'arrêt actuel reste la validation du mapping et des deux frames manquantes.
+
+## Écarts et conditions de publication
+
+- Adresse / téléphone / horaires divergent entre les références : **aucune source métier validée**. Tarifs visibles sur les deux cartes = tarifs d'images, **pas prix actuels établis**. Policy « sans réservation » à confirmer. Instagram mentionné comme compte officiel dans `docs/CTA.md` ; droits et destination réelle des médias à confirmer.
+- L'ancien refus de montrer les créateurs dans la maquette et la nouvelle demande de raconter leur histoire sont explicitement signalés au lieu d'être fusionnés implicitement. Aucun portrait n'est ajouté sans source authentique et droit de diffusion.
+- `assets/MANIFEST.md` constate qu'aucun média n'est actuellement publié dans le dépôt. Le nouveau logo et les photos du fichier FigCraft sont locaux : **ne pas les pousser** dans le dépôt public avant autorisation. L'accord sur le mapping ne valide pas à lui seul ces droits.
+- Les essais de lecture de document et captures FigCraft ont réussi. **Non exécutés :** build Expo, tests Playwright, comparaisons pixel-perfect, tests d'appareils, vérification commerciale, prévisualisation, déploiement. L'application FigCraft a été laissée ouverte ; son état non enregistré n'a pas été modifié.

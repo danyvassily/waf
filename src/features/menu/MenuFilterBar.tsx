@@ -21,7 +21,7 @@ export function MenuFilterBar({
   onToggleVegetarian,
 }: MenuFilterBarProps) {
   return (
-    <View style={styles.container} accessibilityRole="tablist">
+    <View style={styles.container}>
       <View style={styles.topRow}>
         <Text style={styles.label}>Filtrer par catégorie</Text>
         <View style={styles.rightControls}>
@@ -45,7 +45,11 @@ export function MenuFilterBar({
         </View>
       </View>
 
-      <View style={styles.chipRow}>
+      <View
+        style={styles.chipRow}
+        accessibilityRole="tablist"
+        aria-label="Catégories de la carte"
+      >
         <Pressable
           onPress={() => onSelectCategory('all')}
           accessibilityRole="tab"

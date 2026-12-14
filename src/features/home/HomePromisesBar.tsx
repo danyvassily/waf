@@ -33,12 +33,19 @@ export function HomePromisesBar() {
           !isDesktop && styles.barInnerStacked,
         ]}
       >
-        <View style={[styles.promisesRow, isMobile && styles.promisesRowMobile]}>
+        <View
+          style={[
+            styles.promisesRow,
+            !isDesktop && styles.promisesRowStacked,
+            isMobile && styles.promisesRowMobile,
+          ]}
+        >
           {PROMISES.map((item, idx) => (
             <View
               key={item.title}
               style={[
                 styles.promiseItem,
+                isMobile && styles.promiseItemMobile,
                 !isMobile && idx < PROMISES.length - 1 && styles.promiseDivider,
               ]}
             >
@@ -90,6 +97,11 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
     minWidth: 0,
   },
+  promisesRowStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+  },
   promisesRowMobile: {
     flexDirection: 'column',
     alignItems: 'stretch',
@@ -102,6 +114,11 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
     paddingRight: SPACING.sm,
     minWidth: 0,
+  },
+  promiseItemMobile: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
   },
   promiseDivider: {
     borderRightWidth: 1,

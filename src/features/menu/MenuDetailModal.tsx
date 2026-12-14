@@ -16,17 +16,23 @@ interface MenuDetailModalProps {
 
 export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
   const openerRef = useRef<{ focus?: () => void } | null>(null);
+  const closeButtonRef = useRef<{ focus?: () => void } | null>(null);
 
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') {
       return;
     }
     if (item) {
-      openerRef.current = document.activeElement as unknown as { focus?: () => void } | null;
+      if (!openerRef.current) {
+        openerRef.current = document.activeElement as unknown as { focus?: () => void } | null;
+      }
+      const frame = window.requestAnimationFrame(() => closeButtonRef.current?.focus?.());
+      return () => window.cancelAnimationFrame(frame);
     } else if (openerRef.current) {
       openerRef.current.focus?.();
       openerRef.current = null;
     }
+    return undefined;
   }, [item]);
 
   useEffect(() => {
@@ -69,6 +75,9 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
             <View style={styles.topBar}>
               <Text style={styles.categoryTag}>{categoryLabel}</Text>
               <Pressable
+                ref={(node) => {
+                  closeButtonRef.current = node as unknown as { focus?: () => void } | null;
+                }}
                 onPress={onClose}
                 accessibilityRole="button"
                 accessibilityLabel="Fermer les détails du plat"
@@ -127,6 +136,7 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
               <ActionButton
                 label="Horaires &amp; accès à Dijon"
                 href={ANCHORS.hours as Href}
+                onPress={onClose}
                 variant="primary"
               />
               <ActionButton label="Fermer" onPress={onClose} variant="creamOutline" />

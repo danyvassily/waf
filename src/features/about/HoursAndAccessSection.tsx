@@ -20,7 +20,7 @@ export function HoursAndAccessSection() {
       <NoReservationBanner />
 
       <View style={[styles.grid, !isDesktop && styles.gridStacked]}>
-        <View style={styles.hoursCard}>
+        <View style={[styles.hoursCard, !isDesktop && styles.hoursCardStacked]}>
           <Text accessibilityRole="header" aria-level={3} style={styles.cardHeading}>
             Horaires d&apos;ouverture
           </Text>
@@ -51,7 +51,7 @@ export function HoursAndAccessSection() {
           </Text>
         </View>
 
-        <View style={styles.accessCard}>
+        <View style={[styles.accessCard, !isDesktop && styles.accessCardStacked]}>
           <Text accessibilityRole="header" aria-level={3} style={styles.accessHeading}>
             Adresse &amp; itinéraire
           </Text>
@@ -122,6 +122,11 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
     minWidth: 0,
   },
+  hoursCardStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+  },
   cardHeading: {
     fontFamily: FONTS.display,
     fontSize: 22,
@@ -188,6 +193,11 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
     justifyContent: 'space-between',
     minWidth: 0,
+  },
+  accessCardStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
   },
   accessHeading: {
     fontFamily: FONTS.display,

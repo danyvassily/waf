@@ -111,3 +111,11 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
 - Vérifications en ligne : les trois pages et `robots.txt` répondent 200 ; une URL inconnue répond 404 ; en-têtes de sécurité et cache immutable d’un bundle vérifiés. Avec JavaScript exécuté dans Chromium, titres, descriptions, données structurées et noindex 404 sont présents ; aucune erreur JavaScript relevée dans ce parcours. Les métadonnées et JSON-LD ne sont pas présents dans le HTML initial reçu sans JavaScript : réserve SEO à corriger avant validation finale.
 - Après retrait du drapeau : lint, typecheck, 14 tests unitaires, build et 91 tests E2E réussis (2 ignorés) ; 13 captures QA locales réussies. Les empreintes du registre historique `RECETTE_QA.md` correspondent aux captures précédentes, remplacées localement depuis. Aucun test visuel comparatif n’a été exécuté.
 - Les réserves de `RECETTE_QA.md` restent ouvertes, notamment appareils physiques, médias et informations légales.
+
+## Lot 10 — SEO statique, correction RN Web et recette finale, 14 décembre 2026
+
+- **Branche :** `feature/rnw-handoff` ; aucun commit, push ou déploiement effectué.
+- **Corrections :** aplatissement du dernier style tableau sur `Link asChild` dans `HomeMediaSections`, audit des autres usages `Link asChild`, imports SEO extensionless, chargement de `src/data/seo.ts` via le package TypeScript installé sans flags Node expérimentaux, injection dans `+not-found.html` puis copie vers `404.html`, SEO centralisé dans le layout racine pour éviter les doublons en navigation SPA, et cartes actualités bornées sur tablette.
+- **Couverture :** tests unitaires SEO pour titres/descriptions distincts, JSON-LD valide, `noindex, nofollow` 404 et échappement de `<`; E2E HTML brut sans JavaScript, DOM hydraté, navigation client et `pageerror` sur Chromium, Firefox et WebKit.
+- **Résultats finaux :** `npm run lint` 0 erreur ; `npm run typecheck` 0 erreur ; `npm test` 6 fichiers, 17/17 tests ; `rm -rf dist && npm run build:web` export réussi, 4 fichiers SEO injectés et `dist/404.html` copié ; `npm run test:e2e` 157 passés, 2 skipped (tests CLS limités à Chromium), 0 échec sur Chromium, Firefox et WebKit.
+- **Limites :** navigateurs Playwright validés, aucun appareil physique testé ; aucun secret, média privé ou donnée commerciale supplémentaire ajouté.

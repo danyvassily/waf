@@ -5,6 +5,13 @@ const MOBILE_VIEWPORTS = [
   { width: 375, height: 812 },
   { width: 393, height: 852 },
 ] as const;
+const LOT10_ROUTES = ['/', '/carte', '/a-propos'] as const;
+const LOT10_VIEWPORTS = [
+  { width: 320, height: 568 },
+  { width: 375, height: 812 },
+  { width: 393, height: 852 },
+  { width: 768, height: 1024 },
+] as const;
 
 test.describe('Accueil mobile — image du hero visible et bas de page sans chevauchement', () => {
   for (const vp of MOBILE_VIEWPORTS) {
@@ -98,6 +105,59 @@ test.describe('Accueil mobile — image du hero visible et bas de page sans chev
       );
       expect(noHScroll).toBe(true);
     });
+  }
+
+  for (const route of LOT10_ROUTES) {
+    for (const vp of LOT10_VIEWPORTS) {
+      test(`aucun chevauchement texte/lien sur ${route} à ${vp.width}px`, async ({ page }) => {
+        await page.setViewportSize(vp);
+        await page.goto(route, { waitUntil: 'networkidle' });
+
+        const overlaps = await page.evaluate(() => {
+          const footer = document.querySelector('[role="contentinfo"]');
+          const main = document.querySelector('[role="main"]');
+          const out: string[] = [];
+          if (!footer) out.push('MISSING footer [role="contentinfo"]');
+          if (!main) out.push('MISSING main [role="main"]');
+          if (!footer || !main) return out;
+
+          const leavesOf = (root: Element) =>
+            Array.from(root.querySelectorAll('*')).filter(
+              (el) => el.children.length === 0 && (el.textContent ?? '').trim().length > 0,
+            );
+          const mainLeaves = leavesOf(main);
+          const footerLeaves = leavesOf(footer);
+          const groups: Element[][] = [footerLeaves, mainLeaves, [...mainLeaves, ...footerLeaves]];
+
+          for (const leaves of groups) {
+            const rects = leaves.map((el) => ({
+              text: (el.textContent ?? '').trim().slice(0, 30),
+              r: el.getBoundingClientRect(),
+            }));
+            for (let i = 0; i < rects.length; i++) {
+              for (let j = i + 1; j < rects.length; j++) {
+                const first = rects[i];
+                const second = rects[j];
+                if (!first || !second) continue;
+                const width = Math.min(first.r.right, second.r.right) - Math.max(first.r.left, second.r.left);
+                const height = Math.min(first.r.bottom, second.r.bottom) - Math.max(first.r.top, second.r.top);
+                if (width > 2 && height > 2) out.push(`${first.text} <> ${second.text}`);
+              }
+            }
+          }
+          return [...new Set(out)];
+        });
+
+        expect(overlaps, `${route} @ ${vp.width}px`).toEqual([]);
+
+        const noHScroll = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1 &&
+            document.body.scrollWidth <= document.body.clientWidth + 1,
+        );
+        expect(noHScroll, `${route} @ ${vp.width}px horizontal overflow`).toBe(true);
+      });
+    }
   }
 
   test('l\'image du hero mobile est la même source que celle du desktop', async ({ page }) => {

@@ -21,7 +21,7 @@ export function FoundersStorySection() {
       />
 
       <View style={[styles.grid, !isDesktop && styles.gridStacked]}>
-        <View style={styles.storyCard}>
+        <View style={[styles.storyCard, !isDesktop && styles.storyCardStacked]}>
           <View style={styles.quoteAccentBar} accessible={false}>
             <View style={[styles.accentSeg, { backgroundColor: COLORS.tricolorGreen }]} />
             <View style={[styles.accentSeg, { backgroundColor: COLORS.tricolorYellow }]} />
@@ -103,6 +103,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     minWidth: 0,
   },
+  storyCardStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+  },
   quoteAccentBar: {
     flexDirection: 'row',
     width: 72,
@@ -143,6 +148,9 @@ const styles = StyleSheet.create({
     minWidth: 260,
   },
   visualColumnFull: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
     minWidth: 0,
   },
   bannerCard: {

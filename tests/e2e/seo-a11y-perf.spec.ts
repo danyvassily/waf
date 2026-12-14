@@ -1,11 +1,67 @@
 import { expect, test } from '@playwright/test';
 
 const COMMERCIAL_ROUTES = ['/', '/carte', '/a-propos'] as const;
+const RAW_SEO_ROUTES = [
+  { route: '/', status: 200, robots: 'index,follow' },
+  { route: '/carte', status: 200, robots: 'index,follow' },
+  { route: '/a-propos', status: 200, robots: 'index,follow' },
+  { route: '/route-introuvable-lot10', status: 404, robots: 'noindex, nofollow' },
+] as const;
+
+function countMatches(body: string, pattern: RegExp): number {
+  return body.match(pattern)?.length ?? 0;
+}
+
+function extractRawJsonLd(body: string): string | null {
+  return (
+    body.match(
+      /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i,
+    )?.[1] ?? null
+  );
+}
 
 test.describe('WAF LOT 07 — SEO, WCAG 2.2 AA accessibility & lab performance', () => {
+  test('serves complete SEO metadata and valid JSON-LD in raw HTML without JavaScript', async ({
+    page,
+  }) => {
+    for (const target of RAW_SEO_ROUTES) {
+      const response = await page.request.get(target.route);
+      expect(response.status(), `HTTP status on ${target.route}`).toBe(target.status);
+      const body = await response.text();
+      const jsonLd = extractRawJsonLd(body);
+
+      expect(countMatches(body, /<title\b[^>]*>[\s\S]*?<\/title>/gi), `title on ${target.route}`).toBe(1);
+      expect(
+        countMatches(body, /<meta\b[^>]*\bname=["']description["'][^>]*>/gi),
+        `description on ${target.route}`,
+      ).toBe(1);
+      expect(
+        countMatches(body, /<meta\b[^>]*\bproperty=["']og:title["'][^>]*>/gi),
+        `og:title on ${target.route}`,
+      ).toBe(1);
+      expect(
+        countMatches(body, /<meta\b[^>]*\bproperty=["']og:description["'][^>]*>/gi),
+        `og:description on ${target.route}`,
+      ).toBe(1);
+      expect(
+        countMatches(body, /<meta\b[^>]*\bname=["']robots["'][^>]*>/gi),
+        `robots on ${target.route}`,
+      ).toBe(1);
+      expect(countMatches(body, /<script\b[^>]*type=["']application\/ld\+json["']/gi)).toBe(1);
+      expect(body).toContain(`content="${target.robots}"`);
+      expect(jsonLd).not.toBeNull();
+
+      const parsed = JSON.parse(jsonLd ?? '') as Record<string, unknown>;
+      expect(parsed['@context']).toBe('https://schema.org');
+      expect(typeof parsed['@type']).toBe('string');
+    }
+  });
+
   test('exposes unique titles, descriptions, Open Graph, valid JSON-LD, robots.txt and 404 noindex', async ({
     page,
   }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
     const titles = new Set<string>();
     const descriptions = new Set<string>();
 
@@ -33,6 +89,11 @@ test.describe('WAF LOT 07 — SEO, WCAG 2.2 AA accessibility & lab performance',
         ).map((s) => s.textContent ?? '');
         return {
           lang: document.documentElement.getAttribute('lang'),
+          titleCount: document.querySelectorAll('title').length,
+          descriptionCount: document.querySelectorAll('meta[name="description"]').length,
+          ogTitleCount: document.querySelectorAll('meta[property="og:title"]').length,
+          ogDescriptionCount: document.querySelectorAll('meta[property="og:description"]').length,
+          robotsCount: document.querySelectorAll('meta[name="robots"]').length,
           title,
           desc,
           ogTitle,
@@ -43,12 +104,17 @@ test.describe('WAF LOT 07 — SEO, WCAG 2.2 AA accessibility & lab performance',
       });
 
       expect(seo.lang).toBe('fr');
+      expect(seo.titleCount, `title count after hydration on ${route}`).toBe(1);
+      expect(seo.descriptionCount, `description count after hydration on ${route}`).toBe(1);
+      expect(seo.ogTitleCount, `og:title count after hydration on ${route}`).toBe(1);
+      expect(seo.ogDescriptionCount, `og:description count after hydration on ${route}`).toBe(1);
+      expect(seo.robotsCount, `robots count after hydration on ${route}`).toBe(1);
       expect(seo.title.length, `title on ${route}`).toBeGreaterThan(10);
       expect(seo.desc.length, `description on ${route}`).toBeGreaterThan(40);
       expect(seo.ogTitle.length, `og:title on ${route}`).toBeGreaterThan(10);
       expect(seo.ogDesc.length, `og:description on ${route}`).toBeGreaterThan(20);
       expect(seo.ogImage).toBe('/og-image.jpg');
-      expect(seo.jsonLdScripts.length, `JSON-LD count on ${route}`).toBeGreaterThanOrEqual(1);
+      expect(seo.jsonLdScripts.length, `JSON-LD count after hydration on ${route}`).toBe(1);
 
       for (const raw of seo.jsonLdScripts) {
         const parsed = JSON.parse(raw) as Record<string, unknown>;
@@ -71,10 +137,63 @@ test.describe('WAF LOT 07 — SEO, WCAG 2.2 AA accessibility & lab performance',
 
     const notFoundRes = await page.goto('/route-introuvable-lot07', { waitUntil: 'networkidle' });
     expect(notFoundRes?.status()).toBe(404);
-    const robotsMeta = await page
-      .locator('meta[name="robots"]')
-      .getAttribute('content');
-    expect(robotsMeta).toContain('noindex');
+    const notFoundSeo = await page.evaluate(() => ({
+      titleCount: document.querySelectorAll('title').length,
+      descriptionCount: document.querySelectorAll('meta[name="description"]').length,
+      ogTitleCount: document.querySelectorAll('meta[property="og:title"]').length,
+      ogDescriptionCount: document.querySelectorAll('meta[property="og:description"]').length,
+      robots: document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '',
+      robotsCount: document.querySelectorAll('meta[name="robots"]').length,
+      jsonLdCount: document.querySelectorAll('script[type="application/ld+json"]').length,
+    }));
+    expect(notFoundSeo.titleCount).toBe(1);
+    expect(notFoundSeo.descriptionCount).toBe(1);
+    expect(notFoundSeo.ogTitleCount).toBe(1);
+    expect(notFoundSeo.ogDescriptionCount).toBe(1);
+    expect(notFoundSeo.robotsCount).toBe(1);
+    expect(notFoundSeo.robots).toBe('noindex, nofollow');
+    expect(notFoundSeo.jsonLdCount).toBe(1);
+    expect(pageErrors, 'browser pageerrors during SEO hydration').toEqual([]);
+  });
+
+  test('keeps one SEO tag set and no pageerrors across client-side navigation', async ({ page }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
+
+    const assertSeo = async (expectedTitlePart: string) => {
+      await expect.poll(() => page.title()).toContain(expectedTitlePart);
+      await expect.poll(() => page.locator('script[type="application/ld+json"]').count()).toBe(1);
+      const seo = await page.evaluate(() => ({
+        title: document.title,
+        titleCount: document.querySelectorAll('title').length,
+        descriptionCount: document.querySelectorAll('meta[name="description"]').length,
+        ogTitleCount: document.querySelectorAll('meta[property="og:title"]').length,
+        ogDescriptionCount: document.querySelectorAll('meta[property="og:description"]').length,
+        robotsCount: document.querySelectorAll('meta[name="robots"]').length,
+        jsonLdCount: document.querySelectorAll('script[type="application/ld+json"]').length,
+      }));
+
+      expect(seo.title).toContain(expectedTitlePart);
+      expect(seo.titleCount).toBe(1);
+      expect(seo.descriptionCount).toBe(1);
+      expect(seo.ogTitleCount).toBe(1);
+      expect(seo.ogDescriptionCount).toBe(1);
+      expect(seo.robotsCount).toBe(1);
+      expect(seo.jsonLdCount).toBe(1);
+    };
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await assertSeo('WEST AFRICA');
+
+    await page.getByRole('link', { name: 'Notre carte', exact: true }).first().click();
+    await page.waitForURL('**/carte');
+    await assertSeo('Notre carte');
+
+    await page.getByRole('link', { name: 'À propos', exact: true }).first().click();
+    await page.waitForURL('**/a-propos');
+    await assertSeo('À propos & contact');
+
+    expect(pageErrors, 'browser pageerrors during client-side navigation').toEqual([]);
   });
 
   test('enforces landmarks, single H1, loaded images with alt text and accessible control names', async ({

@@ -46,6 +46,7 @@ export function ActionButton({
         asChild
       >
         <Pressable
+          onPress={onPress}
           accessibilityRole="link"
           accessibilityLabel={accessibilityLabel ?? label}
           style={StyleSheet.flatten(buttonStyle(false))}

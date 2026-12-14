@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Head from 'expo-router/head';
 import type { Href } from 'expo-router';
 import { PageShell } from '@/components/layout/PageShell';
 import { ActionButton } from '@/components/ui/ActionButton';
@@ -15,27 +14,6 @@ import { MenuHero } from '@/features/menu/MenuHero';
 import { MenuItemCard } from '@/features/menu/MenuItemCard';
 import { useResponsive } from '@/hooks/useResponsive';
 import { ANCHORS, ROUTES } from '@/lib/routes';
-
-const MENU_JSON_LD = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'Menu',
-  name: 'Carte du restaurant WEST AFRICA Dijon',
-  inLanguage: 'fr-FR',
-  hasMenuSection: MENU_CATEGORIES.map((category) => ({
-    '@type': 'MenuSection',
-    name: category.label,
-    hasMenuItem: MENU_ITEMS.filter((item) => item.category === category.id).map((item) => ({
-      '@type': 'MenuItem',
-      name: item.name,
-      description: item.description,
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'EUR',
-        price: (item.priceCents / 100).toFixed(2),
-      },
-    })),
-  })),
-});
 
 export default function MenuPage() {
   const { isTiny, isMobile, isDesktop, containerPadding } = useResponsive();
@@ -66,20 +44,6 @@ export default function MenuPage() {
 
   return (
     <>
-      <Head>
-        <title>Notre carte — WEST AFRICA | Dijon</title>
-        <meta
-          name="description"
-          content="Consultez toute la carte WEST AFRICA à Dijon : plats traditionnels (thieb, yassa, mafé, foutou, attiéké), entrées, plat végétarien, salades, desserts maison, bubble teas et boissons."
-        />
-        <meta property="og:title" content="Notre carte — WEST AFRICA | Dijon" />
-        <meta
-          property="og:description"
-          content="Plats traditionnels ouest-africains, entrées, accompagnements, desserts maison et jus frais préparés chaque jour à Dijon."
-        />
-        <script type="application/ld+json">{MENU_JSON_LD}</script>
-      </Head>
-
       <PageShell fullBleed>
         <MenuHero />
 

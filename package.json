@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build:web": "expo export --platform web && node -e \"require('node:fs').copyFileSync('dist/+not-found.html','dist/404.html')\"",
+    "build:web": "expo export --platform web && node scripts/inject-static-seo.mjs",
     "serve:web": "node scripts/serve-dist.mjs",
     "test:e2e": "NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost playwright test",
     "test:visual": "NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost playwright test tests/visual --pass-with-no-tests",

@@ -13,6 +13,9 @@ const GLOBAL_WEB_STYLES = `
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
+  [id] {
+    scroll-margin-top: 88px;
+  }
   a:focus-visible,
   button:focus-visible,
   [role="button"]:focus-visible,

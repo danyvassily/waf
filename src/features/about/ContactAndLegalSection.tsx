@@ -18,7 +18,7 @@ export function ContactAndLegalSection() {
         />
 
         <View style={[styles.contactGrid, !isDesktop && styles.contactGridStacked]}>
-          <View style={styles.contactCard}>
+          <View style={[styles.contactCard, !isDesktop && styles.contactCardStacked]}>
             <Text style={styles.contactKicker}>TÉLÉPHONE</Text>
             <Text style={styles.contactValue}>{RESTAURANT_INFO.phone}</Text>
             <Text style={styles.contactHint}>
@@ -31,7 +31,7 @@ export function ContactAndLegalSection() {
             />
           </View>
 
-          <View style={styles.contactCard}>
+          <View style={[styles.contactCard, !isDesktop && styles.contactCardStacked]}>
             <Text style={styles.contactKicker}>INSTAGRAM OFFICIEL</Text>
             <Text style={styles.contactValue}>@westafriica</Text>
             <Text style={styles.contactHint}>
@@ -45,7 +45,7 @@ export function ContactAndLegalSection() {
             />
           </View>
 
-          <View style={styles.contactCard}>
+          <View style={[styles.contactCard, !isDesktop && styles.contactCardStacked]}>
             <Text style={styles.contactKicker}>SUR PLACE</Text>
             <Text style={styles.contactValue}>{RESTAURANT_INFO.streetAddress}</Text>
             <Text style={styles.contactHint}>
@@ -63,7 +63,10 @@ export function ContactAndLegalSection() {
       </View>
 
       <View style={[styles.legalGrid, !isDesktop && styles.legalGridStacked]}>
-        <View nativeID="mentions-legales" style={styles.legalCard}>
+        <View
+          nativeID="mentions-legales"
+          style={[styles.legalCard, !isDesktop && styles.legalCardStacked]}
+        >
           <Text accessibilityRole="header" aria-level={2} style={styles.legalTitle}>
             Mentions légales
           </Text>
@@ -89,7 +92,10 @@ export function ContactAndLegalSection() {
           </Text>
         </View>
 
-        <View nativeID="confidentialite" style={styles.legalCard}>
+        <View
+          nativeID="confidentialite"
+          style={[styles.legalCard, !isDesktop && styles.legalCardStacked]}
+        >
           <Text accessibilityRole="header" aria-level={2} style={styles.legalTitle}>
             Politique de confidentialité
           </Text>
@@ -147,6 +153,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     minWidth: 0,
   },
+  contactCardStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+  },
   contactKicker: {
     fontFamily: FONTS.sans,
     fontSize: 11,
@@ -185,6 +196,11 @@ const styles = StyleSheet.create({
     padding: SPACING.lg,
     gap: SPACING.sm,
     minWidth: 0,
+  },
+  legalCardStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
   },
   legalTitle: {
     fontFamily: FONTS.display,

@@ -79,7 +79,14 @@ export function HomeMediaSections() {
             const asset = getAsset(news.imageId as AssetId);
             return (
               <Link key={news.id} href={news.sourceUrl as Href} asChild>
-                <Pressable accessibilityRole="link" style={styles.newsCard}>
+                <Pressable
+                  accessibilityRole="link"
+                  style={StyleSheet.flatten([
+                    styles.newsCard,
+                    !isMobile && styles.newsCardDesktop,
+                    isMobile && styles.newsCardMobile,
+                  ])}
+                >
                   <Image
                     source={asset.source}
                     accessibilityLabel={asset.alt}
@@ -197,7 +204,6 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   newsCard: {
-    flex: 1,
     flexDirection: 'row',
     flexWrap: 'wrap',
     backgroundColor: COLORS.creamElevated,
@@ -207,10 +213,21 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     minWidth: 0,
   },
+  newsCardDesktop: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    width: 0,
+  },
   newsImage: {
     width: 112,
     minHeight: 112,
     flexGrow: 0,
+  },
+  newsCardMobile: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
   },
   newsBody: {
     flex: 1,

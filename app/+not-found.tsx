@@ -1,5 +1,4 @@
 import { StyleSheet, Text, View } from 'react-native';
-import Head from 'expo-router/head';
 import { PageShell } from '@/components/layout/PageShell';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { AfricanFrieze } from '@/components/ui/AfricanFrieze';
@@ -12,10 +11,6 @@ export default function NotFoundPage() {
 
   return (
     <>
-      <Head>
-        <title>Page introuvable — WEST AFRICA | Dijon</title>
-        <meta name="robots" content="noindex" />
-      </Head>
       <PageShell fullBleed>
         <View style={styles.hero}>
           <View style={[styles.heroInner, { paddingHorizontal: containerPadding }]}>

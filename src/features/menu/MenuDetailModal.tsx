@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { CircularDishImage } from '@/components/ui/CircularDishImage';
@@ -15,6 +15,20 @@ interface MenuDetailModalProps {
 }
 
 export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
+  const openerRef = useRef<{ focus?: () => void } | null>(null);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') {
+      return;
+    }
+    if (item) {
+      openerRef.current = document.activeElement as unknown as { focus?: () => void } | null;
+    } else if (openerRef.current) {
+      openerRef.current.focus?.();
+      openerRef.current = null;
+    }
+  }, [item]);
+
   useEffect(() => {
     if (!item || Platform.OS !== 'web' || typeof window === 'undefined') {
       return;
@@ -50,7 +64,7 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
           accessibilityLabel="Fermer la fiche plat"
           accessibilityRole="button"
         />
-        <View style={styles.dialog} accessibilityRole="summary">
+        <View style={styles.dialog} role="dialog" aria-modal={true} aria-label={item.name}>
           <ScrollView contentContainerStyle={styles.dialogContent}>
             <View style={styles.topBar}>
               <Text style={styles.categoryTag}>{categoryLabel}</Text>
@@ -73,7 +87,7 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
                 />
               ) : null}
               <View style={styles.titleCol}>
-                <Text accessibilityRole="header" style={styles.title}>
+                <Text accessibilityRole="header" aria-level={2} style={styles.title}>
                   {item.name}
                 </Text>
                 <View style={styles.pricePill}>

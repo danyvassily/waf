@@ -21,6 +21,16 @@ const GLOBAL_WEB_STYLES = `
     outline: 3px solid #E47B28;
     outline-offset: 2px;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 `;
 
 export default function Root({ children }: PropsWithChildren) {

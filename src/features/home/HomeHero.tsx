@@ -44,6 +44,7 @@ export function HomeHero() {
           <Text style={styles.eyebrow}>CUISINE OUEST-AFRICAINE · DIJON</Text>
           <Text
             accessibilityRole="header"
+            aria-level={1}
             style={[
               styles.title,
               isTablet && styles.titleTablet,

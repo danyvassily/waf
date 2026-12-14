@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Link, usePathname, type Href } from 'expo-router';
 import { RESTAURANT_INFO } from '@/data/restaurant';
 import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
@@ -12,10 +12,27 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { isMobile, isDesktop, containerPadding } = useResponsive();
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<ComponentRef<typeof Pressable>>(null);
   const logo = getAsset('brand-logo');
+  const isDrawerOpen = isMobile && menuOpen;
+
+  useEffect(() => {
+    if (!isDrawerOpen || Platform.OS !== 'web' || typeof window === 'undefined') {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        const node = toggleRef.current as unknown as { focus?: () => void } | null;
+        node?.focus?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isDrawerOpen]);
 
   return (
-    <View style={styles.headerOuter} accessibilityRole="header">
+    <View style={styles.headerOuter} role="banner">
       <View style={[styles.headerInner, { paddingHorizontal: containerPadding }]}>
         <Link href={ROUTES.home} asChild>
           <Pressable
@@ -46,7 +63,7 @@ export function SiteHeader() {
 
         {!isMobile ? (
           <View style={styles.desktopRight}>
-            <View style={styles.navDesktop} accessibilityRole="menu">
+            <View style={styles.navDesktop} role="navigation" aria-label="Navigation principale">
               {PRIMARY_NAV_ITEMS.map((item) => {
                 const isActive = pathname === item.href;
                 return (
@@ -87,6 +104,7 @@ export function SiteHeader() {
           </View>
         ) : (
           <Pressable
+            ref={toggleRef}
             onPress={() => setMenuOpen((prev) => !prev)}
             style={styles.menuToggle}
             accessibilityRole="button"
@@ -99,7 +117,11 @@ export function SiteHeader() {
       </View>
 
       {isMobile && menuOpen ? (
-        <View style={[styles.mobileDrawer, { paddingHorizontal: containerPadding }]} accessibilityRole="menu">
+        <View
+          style={[styles.mobileDrawer, { paddingHorizontal: containerPadding }]}
+          role="navigation"
+          aria-label="Navigation mobile"
+        >
           {PRIMARY_NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
             return (

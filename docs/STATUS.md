@@ -76,3 +76,12 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
   - Toutes les ancres contractuelles présentes et vérifiées : `#histoire`, `#horaires`, `#contact`, `#mentions-legales`, `#confidentialite`.
   - Bandeau `PAS DE RÉSERVATION`, grille horaires mardi–dimanche (lundi fermé), adresse `64 rue d'Auxonne, 21000 Dijon`, téléphone `09 52 25 91 98`, itinéraire Google Maps, Instagram officiel `@westafriica`, JSON-LD `Restaurant`, page 404 stylée Réf. 01 avec `noindex` et retours vers les 3 routes.
 - **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (4 fichiers, 12/12 passés), `npm run build:web` (`dist/` statique), `npm run test:e2e` (**66/66 passés** sur Chromium, Firefox et WebKit).
+
+## Lot 06 — Matrice responsive 21 viewports, durcissement Sentinel et hydratation mobile, 14 décembre 2026
+
+- **Fichiers livrés :** `tests/e2e/responsive-matrix.spec.ts`, `src/hooks/useResponsive.ts`, `src/components/layout/{SiteHeader,PageShell,SiteFooter}.tsx`, `src/components/ui/SectionHeading.tsx`, `src/features/home/HomeHero.tsx`, `src/features/menu/{MenuHero,MenuDetailModal}.tsx`, `app/+html.tsx`, `scripts/serve-dist.mjs`.
+- **Améliorations & corrections :**
+  - `useResponsive.ts` : passage à `useSyncExternalStore` pour aligner le premier rendu client sur le SSR (`1440×900`) puis basculer immédiatement sur les dimensions réelles, éliminant l'erreur d'hydratation React `#418` détectée au chargement direct en `320 px`.
+  - `scripts/serve-dist.mjs` : durcissement path traversal (`distDir + path.sep` + `path.resolve`), en-têtes `Cache-Control` (`immutable` sur assets hashés, `no-cache` sur HTML) et `X-Content-Type-Options: nosniff`.
+  - Accessibilité & landmarks : `aria-level` strict (`h1`/`h2`/`h3`), landmarks WAI-ARIA (`banner`, `navigation`, `main`, `contentinfo`, `dialog`), fermeture `Escape` + restitution du focus sur le menu burger mobile et la modale détail plat, support `@media (prefers-reduced-motion: reduce)`.
+- **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (4 fichiers, 12/12 passés), `npm run build:web` (`dist/` statique), `npm run test:e2e` (**84/84 passés** sur Chromium, Firefox et WebKit — dont la matrice complète **21 viewports 320→2560 px × 3 routes × 3 moteurs**, menu burger Escape+focus, modale 320 px Escape et zoom texte 200 %).

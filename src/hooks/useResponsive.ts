@@ -1,5 +1,10 @@
-import { useWindowDimensions } from 'react-native';
+import { useSyncExternalStore } from 'react';
+import { Platform, useWindowDimensions } from 'react-native';
 import { BREAKPOINTS } from '@/design/tokens';
+
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export interface ResponsiveState {
   readonly width: number;
@@ -15,8 +20,14 @@ export interface ResponsiveState {
 
 export function useResponsive(): ResponsiveState {
   const { width, height } = useWindowDimensions();
-  const safeWidth = width > 0 ? width : 1440;
-  const safeHeight = height > 0 ? height : 900;
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
+  const useLiveDimensions = Platform.OS !== 'web' || isHydrated;
+  const safeWidth = useLiveDimensions && width > 0 ? width : 1440;
+  const safeHeight = useLiveDimensions && height > 0 ? height : 900;
 
   const isTiny = safeWidth < 375;
   const isMobile = safeWidth < BREAKPOINTS.md;

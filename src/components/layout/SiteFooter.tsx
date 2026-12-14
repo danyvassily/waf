@@ -12,7 +12,7 @@ export function SiteFooter() {
   const logo = getAsset('brand-logo');
 
   return (
-    <View style={styles.footerOuter}>
+    <View style={styles.footerOuter} role="contentinfo">
       <View style={[styles.footerInner, { paddingHorizontal: containerPadding }]}>
         <View style={[styles.columns, isMobile && styles.columnsMobile]}>
           <View style={styles.brandCol}>

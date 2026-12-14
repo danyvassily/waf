@@ -9,6 +9,7 @@ interface SectionHeadingProps {
   readonly actionHref?: Href;
   readonly actionExternal?: boolean;
   readonly light?: boolean;
+  readonly level?: 2 | 3;
 }
 
 export function SectionHeading({
@@ -18,6 +19,7 @@ export function SectionHeading({
   actionHref,
   actionExternal = false,
   light = false,
+  level = 2,
 }: SectionHeadingProps) {
   return (
     <View style={styles.container}>
@@ -25,6 +27,7 @@ export function SectionHeading({
         <View style={styles.titleBlock}>
           <Text
             accessibilityRole="header"
+            aria-level={level}
             style={[styles.title, light && styles.titleLight]}
           >
             {title}

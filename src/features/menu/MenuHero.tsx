@@ -15,6 +15,7 @@ export function MenuHero() {
         </View>
         <Text
           accessibilityRole="header"
+          aria-level={1}
           style={[styles.title, isMobile && styles.titleMobile, isTiny && styles.titleTiny]}
         >
           NOTRE CARTE

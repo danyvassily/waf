@@ -51,10 +51,12 @@ async function resolveTarget(urlPath) {
           path.join(distDir, relative, 'index.html'),
         ];
 
+  const distPrefix = `${distDir}${path.sep}`;
   for (const candidate of candidates) {
-    if (!candidate.startsWith(distDir)) continue;
-    if (await isFile(candidate)) {
-      return { status: 200, filePath: candidate };
+    const resolved = path.resolve(candidate);
+    if (!resolved.startsWith(distPrefix)) continue;
+    if (await isFile(resolved)) {
+      return { status: 200, filePath: resolved };
     }
   }
 
@@ -77,8 +79,21 @@ const server = http.createServer(async (req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] ?? 'application/octet-stream';
+    const isHashedAsset =
+      filePath.includes(`${path.sep}_expo${path.sep}static${path.sep}`) ||
+      filePath.includes(`${path.sep}assets${path.sep}`);
+    const cacheControl =
+      ext === '.html'
+        ? 'no-cache'
+        : isHashedAsset
+          ? 'public, max-age=31536000, immutable'
+          : 'public, max-age=3600';
     const content = await fs.readFile(filePath);
-    res.writeHead(status, { 'Content-Type': contentType });
+    res.writeHead(status, {
+      'Content-Type': contentType,
+      'Cache-Control': cacheControl,
+      'X-Content-Type-Options': 'nosniff',
+    });
     res.end(content);
   } catch {
     res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });

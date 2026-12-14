@@ -22,13 +22,14 @@ export function PageShell({ title, fullBleed = false, children }: PageShellProps
 
         <View
           nativeID="main-content"
+          role="main"
           style={[
             styles.mainBase,
             !fullBleed && [styles.mainContained, { paddingHorizontal: containerPadding }],
           ]}
         >
           {title ? (
-            <Text accessibilityRole="header" style={styles.pageTitle}>
+            <Text accessibilityRole="header" aria-level={1} style={styles.pageTitle}>
               {title}
             </Text>
           ) : null}

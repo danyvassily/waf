@@ -52,11 +52,6 @@ export function SiteHeader() {
                 {RESTAURANT_INFO.name}
               </Text>
               <Text style={styles.brandSub}>{RESTAURANT_INFO.subtitle}</Text>
-              <View style={styles.tricolor} accessible={false}>
-                <View style={[styles.tricolorBar, { backgroundColor: COLORS.tricolorGreen }]} />
-                <View style={[styles.tricolorBar, { backgroundColor: COLORS.tricolorYellow }]} />
-                <View style={[styles.tricolorBar, { backgroundColor: COLORS.tricolorRed }]} />
-              </View>
             </View>
           </Pressable>
         </Link>
@@ -223,16 +218,6 @@ const styles = StyleSheet.create({
     letterSpacing: 2.2,
     color: COLORS.goldAccent,
     marginTop: 2,
-  },
-  tricolor: {
-    flexDirection: 'row',
-    gap: 3,
-    marginTop: 5,
-  },
-  tricolorBar: {
-    width: 18,
-    height: 3,
-    borderRadius: 1.5,
   },
   desktopRight: {
     flexDirection: 'row',

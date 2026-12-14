@@ -102,4 +102,12 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
 - **Fichiers livrés :** `scripts/capture-qa.mjs`, `docs/RECETTE_QA.md`, mise à jour `package.json` (`qa:capture`) et `.gitignore` (`qa-screenshots/`).
 - **Captures & preuves QA :** 13 captures pleine page générées en local dans `qa-screenshots/` avec manifeste SHA-256 (`320×568`, `393×852`, `768×1024`, `1440×900` sur `/`, `/carte`, `/a-propos` + `/page-inexistante` HTTP 404) : **13/13 PASS**, `0 px` overflow, 100 % images chargées, 0 erreur JS.
 - **Transparence de recette :** distinction explicite consignée dans `docs/RECETTE_QA.md` (navigateurs émulés Playwright validés ; appareils physiques iOS/Android non testés ; réserves médias et mentions légales documentées).
-- **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (14/14), `npm run build:web`, `npm run test:e2e` (91 passés, 0 échec), `npm run test:visual` (0 erreur), `npm run qa:capture` (13/13 PASS).
+- **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (14/14), `npm run build:web`, `npm run test:e2e` (91 passés, 0 échec), `npm run test:visual` (commande sans erreur, aucun test visuel exécuté), `npm run qa:capture` (13/13 PASS).
+
+## Lot 09 — Déploiement et correctif logo, 14 décembre 2026
+
+- Retrait des trois barres vert/jaune/rouge à côté du logo dans l’en-tête. Les couleurs utilisées ailleurs sont conservées.
+- Configuration Vercel : export statique, copie de la page 404 et en-têtes HTTP. Déploiement `dpl_5xZiKPPXJPFTxUBB6ZcaUDrX2ZxD` : `READY`, alias `https://waf-west-africa.vercel.app`.
+- Vérifications en ligne : les trois pages et `robots.txt` répondent 200 ; une URL inconnue répond 404 ; en-têtes de sécurité et cache immutable d’un bundle vérifiés. Avec JavaScript exécuté dans Chromium, titres, descriptions, données structurées et noindex 404 sont présents ; aucune erreur JavaScript relevée dans ce parcours. Les métadonnées et JSON-LD ne sont pas présents dans le HTML initial reçu sans JavaScript : réserve SEO à corriger avant validation finale.
+- Après retrait du drapeau : lint, typecheck, 14 tests unitaires, build et 91 tests E2E réussis (2 ignorés) ; 13 captures QA locales réussies. Les empreintes du registre historique `RECETTE_QA.md` correspondent aux captures précédentes, remplacées localement depuis. Aucun test visuel comparatif n’a été exécuté.
+- Les réserves de `RECETTE_QA.md` restent ouvertes, notamment appareils physiques, médias et informations légales.

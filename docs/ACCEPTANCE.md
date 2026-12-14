@@ -1,4 +1,10 @@
 # Recette — Definition of Done
+## Périmètre et anti-doublons
+- Inventaire automatisé ou vérifié des routes : exactement /, /carte, /a-propos pour les pages commerciales. Aucun /contact, /notre-histoire, /notre-univers, /nous-trouver, route de détail ou page de variante en doublon ; 404 technique autorisée.
+- Navigation desktop, mobile et footer cohérente ; vidéos/actualités sur accueil, contact/horaires dans À propos. Vérifier les ancres et le retour navigateur.
+- Texte fondateurs identique caractère pour caractère à docs/CONTENT.md (hors mise en forme visuelle et retours à la ligne). Une seule source de données par contenu métier.
+- Revue de l'arborescence : une seule app, un lockfile, pas de pages V2, copies de composants, fichiers morts ou assets identiques non justifiés. Vérifier imports avant nettoyage, et conserver les preuves de QA.
+- Document Figcraft existant inspecté et mapping frames/routes approuvé, preuves jointes. Si non accessible, le lot UI est bloqué.
 ## Fidélité
 - Trois originaux verrouillés avec hash, mapping et mesures.
 - Aux viewports de référence approuvés : comparer captures normalisées section par section. Objectifs initiaux : écart géométrique <=2 CSS px sur ancres critiques ; écart couleur Delta E 2000 <=3 sur aplats ; aucune erreur textuelle ni substitution de photo non validée. Les maquettes raster/IA peuvent contenir incohérences ; chaque exception est documentée et validée humainement. Ces seuils ne prétendent pas garantir une identité inter-moteurs.
@@ -14,4 +20,3 @@ Matrice : Chromium Android simulé, WebKit iPhone/iPad simulé, Chromium/Firefox
 - Données validées par restaurant, droits des médias, mentions légales et politique de confidentialité vérifiées. Pas de placeholder public.
 ## Livrables de preuve
 Rapport par route/viewport avec capture, référence, diff, état pass/fail, navigateur, DPR, OS, commit, commande ; logs de CI, résultats manuels et liste des exceptions. Aucun test non réalisé ne peut être déclaré réussi.
-

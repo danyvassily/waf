@@ -1,33 +1,50 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Link } from 'expo-router';
+import { StyleSheet, Text, View } from 'react-native';
 import Head from 'expo-router/head';
 import { PageShell } from '@/components/layout/PageShell';
+import { ActionButton } from '@/components/ui/ActionButton';
+import { AfricanFrieze } from '@/components/ui/AfricanFrieze';
+import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
+import { useResponsive } from '@/hooks/useResponsive';
 import { ROUTES } from '@/lib/routes';
 
 export default function NotFoundPage() {
+  const { containerPadding } = useResponsive();
+
   return (
     <>
       <Head>
-        <title>Page introuvable — WEST AFRICA</title>
+        <title>Page introuvable — WEST AFRICA | Dijon</title>
         <meta name="robots" content="noindex" />
       </Head>
-      <PageShell title="Page introuvable (404)">
-        <View style={styles.section}>
-          <Text style={styles.bodyText}>
-            La page demandée n&apos;existe pas. Vous pouvez revenir à l&apos;accueil ou consulter
-            notre carte.
-          </Text>
-          <View style={styles.actions}>
-            <Link href={ROUTES.home} asChild>
-              <Pressable style={styles.primaryCta} accessibilityRole="link">
-                <Text style={styles.primaryCtaText}>Accueil</Text>
-              </Pressable>
-            </Link>
-            <Link href={ROUTES.menu} asChild>
-              <Pressable style={styles.secondaryCta} accessibilityRole="link">
-                <Text style={styles.secondaryCtaText}>Notre carte</Text>
-              </Pressable>
-            </Link>
+      <PageShell fullBleed>
+        <View style={styles.hero}>
+          <View style={[styles.heroInner, { paddingHorizontal: containerPadding }]}>
+            <Text style={styles.code}>404</Text>
+            <Text accessibilityRole="header" aria-level={1} style={styles.title}>
+              Page introuvable (404)
+            </Text>
+            <Text style={styles.lead}>
+              La page demandée n&apos;existe pas ou a été déplacée.
+            </Text>
+          </View>
+          <AfricanFrieze height={12} />
+        </View>
+
+        <View style={[styles.body, { paddingHorizontal: containerPadding }]}>
+          <View style={styles.card}>
+            <Text style={styles.bodyText}>
+              Retrouvez toute la cuisine ouest-africaine de WEST AFRICA à Dijon depuis notre page
+              d&apos;accueil, notre carte ou nos informations pratiques.
+            </Text>
+            <View style={styles.actions}>
+              <ActionButton label="Accueil" href={ROUTES.home} variant="primary" />
+              <ActionButton label="Notre carte" href={ROUTES.menu} variant="creamOutline" />
+              <ActionButton
+                label="À propos &amp; contact"
+                href={ROUTES.about}
+                variant="creamOutline"
+              />
+            </View>
           </View>
         </View>
       </PageShell>
@@ -36,52 +53,61 @@ export default function NotFoundPage() {
 }
 
 const styles = StyleSheet.create({
-  section: {
-    padding: 16,
+  hero: {
+    width: '100%',
+    backgroundColor: COLORS.headerBg,
+  },
+  heroInner: {
+    width: '100%',
+    maxWidth: LAYOUT.maxContentWidth,
+    alignSelf: 'center',
+    paddingVertical: SPACING.xl,
+    gap: SPACING.xs,
+  },
+  code: {
+    fontFamily: FONTS.display,
+    fontSize: 56,
+    lineHeight: 60,
+    fontWeight: '700',
+    color: COLORS.orangeCta,
+  },
+  title: {
+    fontFamily: FONTS.display,
+    fontSize: 34,
+    lineHeight: 38,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    color: COLORS.white,
+  },
+  lead: {
+    fontFamily: FONTS.sans,
+    fontSize: 16,
+    lineHeight: 24,
+    color: COLORS.whiteWarm,
+  },
+  body: {
+    width: '100%',
+    maxWidth: LAYOUT.maxContentWidth,
+    alignSelf: 'center',
+    paddingVertical: SPACING.xl,
+  },
+  card: {
+    backgroundColor: COLORS.creamElevated,
     borderWidth: 1,
-    borderColor: '#E5E5E5',
-    borderRadius: 4,
-    gap: 12,
-    minWidth: 0,
+    borderColor: COLORS.borderWarm,
+    borderRadius: RADII.lg,
+    padding: SPACING.lg,
+    gap: SPACING.md,
   },
   bodyText: {
+    fontFamily: FONTS.sans,
     fontSize: 15,
-    lineHeight: 22,
-    color: '#404040',
-    flexShrink: 1,
+    lineHeight: 23,
+    color: COLORS.inkSecondary,
   },
   actions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
-  },
-  primaryCta: {
-    minHeight: 44,
-    minWidth: 44,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 4,
-    backgroundColor: '#171717',
-    justifyContent: 'center',
-  },
-  primaryCtaText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#FFFFFF',
-  },
-  secondaryCta: {
-    minHeight: 44,
-    minWidth: 44,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#171717',
-    justifyContent: 'center',
-  },
-  secondaryCtaText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#171717',
+    gap: SPACING.sm,
   },
 });

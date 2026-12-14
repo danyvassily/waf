@@ -67,3 +67,12 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
   - `app/+html.tsx` : injection de `useServerDocumentContext()` (`htmlAttributes`, `headNodes`, `bodyAttributes`, `bodyNodes`) pour restaurer l'inclusion des scripts client et l'hydratation React dans les HTML statiques `dist/*.html`.
   - `SiteHeader.tsx`, `ActionButton.tsx`, `FeaturedDishesSection.tsx`, `HomeMediaSections.tsx` : aplatissement (`StyleSheet.flatten`) des styles sur tous les enfants directs de `<Link asChild>` (compatibilité Radix `Slot` sans erreur `CSSStyleDeclaration` en navigation SPA).
 - **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (4 fichiers, 12/12 passés), `npm run build:web` (`dist/` statique avec hydratation), `npm run test:e2e` (**66/66 passés** sur Chromium, Firefox et WebKit, 0 overflow dès 320 px).
+
+## Lot 05 — Page À propos & contact (/a-propos) et page 404 (+not-found), 14 décembre 2026
+
+- **Fichiers livrés :** `app/a-propos.tsx`, `app/+not-found.tsx`, `src/features/about/{AboutHero,FoundersStorySection,HoursAndAccessSection,ContactAndLegalSection}.tsx`, mise à jour `tests/e2e/smoke.spec.ts`.
+- **Contenu & conformité :**
+  - Texte officiel « Notre histoire » d'Ibrahim et Jean-Brice affiché caractère pour caractère depuis `RESTAURANT_INFO.foundersStory` (source unique de vérité), aucun e-mail inventé (`email: undefined`), aucune page `/contact` en doublon.
+  - Toutes les ancres contractuelles présentes et vérifiées : `#histoire`, `#horaires`, `#contact`, `#mentions-legales`, `#confidentialite`.
+  - Bandeau `PAS DE RÉSERVATION`, grille horaires mardi–dimanche (lundi fermé), adresse `64 rue d'Auxonne, 21000 Dijon`, téléphone `09 52 25 91 98`, itinéraire Google Maps, Instagram officiel `@westafriica`, JSON-LD `Restaurant`, page 404 stylée Réf. 01 avec `noindex` et retours vers les 3 routes.
+- **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (4 fichiers, 12/12 passés), `npm run build:web` (`dist/` statique), `npm run test:e2e` (**66/66 passés** sur Chromium, Firefox et WebKit).

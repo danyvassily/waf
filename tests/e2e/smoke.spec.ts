@@ -45,9 +45,16 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
 
-    await page.getByText('Notre histoire').click();
+    await page.getByText('Notre histoire').first().click();
     await expect(page).toHaveURL(/\/a-propos#histoire$/);
     await expect(page.getByText(EXPECTED_FOUNDERS_COPY)).toBeVisible();
+    await expect(page.locator('#histoire')).toBeVisible();
+    await expect(page.locator('#horaires')).toBeVisible();
+    await expect(page.locator('#contact')).toBeVisible();
+    await expect(page.locator('#mentions-legales')).toBeVisible();
+    await expect(page.locator('#confidentialite')).toBeVisible();
+    await expect(page.getByText('PAS DE RÉSERVATION').first()).toBeVisible();
+    await expect(page.getByText("64 rue d'Auxonne").first()).toBeVisible();
 
     const videosRes = await page.goto('/#videos');
     expect(videosRes?.status()).toBe(200);

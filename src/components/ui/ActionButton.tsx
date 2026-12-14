@@ -48,7 +48,7 @@ export function ActionButton({
         <Pressable
           accessibilityRole="link"
           accessibilityLabel={accessibilityLabel ?? label}
-          style={({ pressed }) => buttonStyle(pressed)}
+          style={StyleSheet.flatten(buttonStyle(false))}
         >
           <Text style={textStyle}>{label}</Text>
         </Pressable>

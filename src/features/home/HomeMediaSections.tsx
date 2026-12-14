@@ -36,11 +36,7 @@ export function HomeMediaSections() {
                 <Pressable
                   accessibilityRole="link"
                   accessibilityLabel={`Regarder la vidéo ${video.title} sur Instagram`}
-                  style={({ pressed }) => [
-                    styles.videoCard,
-                    { flexBasis: videoBasis },
-                    pressed && styles.pressed,
-                  ]}
+                  style={StyleSheet.flatten([styles.videoCard, { flexBasis: videoBasis }])}
                 >
                   <View style={styles.thumbFrame}>
                     <Image
@@ -83,10 +79,7 @@ export function HomeMediaSections() {
             const asset = getAsset(news.imageId as AssetId);
             return (
               <Link key={news.id} href={news.sourceUrl as Href} asChild>
-                <Pressable
-                  accessibilityRole="link"
-                  style={({ pressed }) => [styles.newsCard, pressed && styles.pressed]}
-                >
+                <Pressable accessibilityRole="link" style={styles.newsCard}>
                   <Image
                     source={asset.source}
                     accessibilityLabel={asset.alt}
@@ -134,9 +127,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: COLORS.surfaceDarkBorder,
-  },
-  pressed: {
-    opacity: 0.9,
   },
   thumbFrame: {
     width: '100%',

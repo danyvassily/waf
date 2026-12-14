@@ -52,7 +52,10 @@ export function SiteHeader() {
                 return (
                   <Link key={item.href} href={item.href} asChild>
                     <Pressable
-                      style={[styles.navLinkDesktop, isActive && styles.navLinkDesktopActive]}
+                      style={StyleSheet.flatten([
+                        styles.navLinkDesktop,
+                        isActive && styles.navLinkDesktopActive,
+                      ])}
                       accessibilityRole="link"
                       accessibilityState={{ selected: isActive }}
                     >
@@ -103,7 +106,10 @@ export function SiteHeader() {
               <Link key={item.href} href={item.href} asChild>
                 <Pressable
                   onPress={() => setMenuOpen(false)}
-                  style={[styles.mobileNavLink, isActive && styles.mobileNavLinkActive]}
+                  style={StyleSheet.flatten([
+                    styles.mobileNavLink,
+                    isActive && styles.mobileNavLinkActive,
+                  ])}
                   accessibilityRole="link"
                   accessibilityState={{ selected: isActive }}
                 >

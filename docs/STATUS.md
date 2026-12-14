@@ -59,3 +59,11 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
 - **Fichiers livrés :** `app/index.tsx`, `src/data/menu.ts`, `src/data/media.ts`, `src/features/home/{HomeHero,HomePromisesBar,FeaturedDishesSection,HomeMediaSections,PracticalSidebar}.tsx`, mise à jour `src/components/ui/SectionHeading.tsx` (liens externes sécurisés).
 - **Contenu & fidélité Ref 01 + 1834 :** Hero immersif avec titre display, accent script « à Dijon », CTA primaire `Découvrir notre carte` → `/carte` et `Notre histoire` → `/a-propos#histoire` ; bande d'engagements + bandeau rouge `PAS DE RÉSERVATION` ; grille 2 colonnes desktop (plats incontournables en médaillons circulaires + sections `#videos` et `#actualites` à gauche, bloc pratique sombre `Où nous trouver ?` avec adresse, horaires, téléphone, Google Maps et Instagram à droite) ; pile verticale propre sur mobile/tablette ; données structurées JSON-LD `Restaurant`.
 - **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (8/8 passés), `npm run build:web` (`dist/` statique), `npm run test:e2e` (66/66 passés sur Chromium, Firefox et WebKit).
+
+## Lot 04 — Page Carte complète (/carte) et hydratation statique Expo Router, 14 décembre 2026
+
+- **Fichiers livrés :** `app/carte.tsx`, `src/features/menu/{MenuHero,MenuFilterBar,MenuItemCard,MenuDetailModal}.tsx`, `tests/unit/menu-contract.test.ts`, mise à jour `tests/e2e/smoke.spec.ts` (filtrage catégorie, modale détail, fermeture).
+- **Corrections techniques critiques (Expo Router 58 / React Native Web) :**
+  - `app/+html.tsx` : injection de `useServerDocumentContext()` (`htmlAttributes`, `headNodes`, `bodyAttributes`, `bodyNodes`) pour restaurer l'inclusion des scripts client et l'hydratation React dans les HTML statiques `dist/*.html`.
+  - `SiteHeader.tsx`, `ActionButton.tsx`, `FeaturedDishesSection.tsx`, `HomeMediaSections.tsx` : aplatissement (`StyleSheet.flatten`) des styles sur tous les enfants directs de `<Link asChild>` (compatibilité Radix `Slot` sans erreur `CSSStyleDeclaration` en navigation SPA).
+- **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (4 fichiers, 12/12 passés), `npm run build:web` (`dist/` statique avec hydratation), `npm run test:e2e` (**66/66 passés** sur Chromium, Firefox et WebKit, 0 overflow dès 320 px).

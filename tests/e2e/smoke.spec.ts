@@ -27,9 +27,20 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.getByText('Découvrir notre carte')).toBeVisible();
 
-    await page.getByText('Découvrir notre carte').click();
+    await page.getByText('Découvrir notre carte').first().click();
     await expect(page).toHaveURL(/\/carte$/);
-    await expect(page.getByText('Structure de la carte interactive')).toBeVisible();
+    await expect(page.getByText('NOTRE CARTE', { exact: true })).toBeVisible();
+    await expect(page.getByText('Thieb rouge poulet')).toBeVisible();
+
+    await page.getByRole('tab', { name: 'Bubble Tea' }).click();
+    await expect(page.getByText('Bubble Tea Bissap')).toBeVisible();
+    await expect(page.getByText('Thieb rouge poulet')).toHaveCount(0);
+
+    await page.getByText('Bubble Tea Bissap').click();
+    await expect(page.getByText('Fermer les détails du plat')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Fermer les détails du plat' })).toBeVisible();
+    await page.getByRole('button', { name: 'Fermer les détails du plat' }).click();
+    await page.getByRole('tab', { name: 'Toute la carte' }).click();
 
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);

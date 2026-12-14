@@ -29,11 +29,7 @@ export function FeaturedDishesSection() {
             <Pressable
               accessibilityRole="link"
               accessibilityLabel={`${dish.name} — ${formatPrice(dish.priceCents)}, voir sur la carte`}
-              style={({ pressed }) => [
-                styles.card,
-                { flexBasis: cardBasis },
-                pressed && styles.cardPressed,
-              ]}
+              style={StyleSheet.flatten([styles.card, { flexBasis: cardBasis }])}
             >
               <View style={styles.photoWrap}>
                 {dish.imageId ? (
@@ -82,10 +78,6 @@ const styles = StyleSheet.create({
     padding: SPACING.md,
     alignItems: 'center',
     gap: SPACING.sm,
-  },
-  cardPressed: {
-    borderColor: COLORS.orangeCta,
-    opacity: 0.94,
   },
   photoWrap: {
     paddingTop: 2,

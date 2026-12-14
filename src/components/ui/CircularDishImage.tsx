@@ -1,29 +1,27 @@
 import { Image, StyleSheet, View } from 'react-native';
-import { COLORS } from '@/design/tokens';
+import { COLORS, SHADOWS } from '@/design/tokens';
 import { getAsset, type AssetId } from '@/lib/assetRegistry';
 
 interface CircularDishImageProps {
   readonly imageId: AssetId;
-  readonly size?: number;
+  readonly size: number;
   readonly ringColor?: string;
 }
 
-/**
- * Photo culinaire en médaillon circulaire 1:1 (consigne graphique Dany + FigCraft).
- * Dimensions réservées pour prévenir tout décalage de mise en page (CLS <= 0.1).
- */
 export function CircularDishImage({
   imageId,
-  size = 132,
+  size,
   ringColor = COLORS.orangeCta,
 }: CircularDishImageProps) {
   const asset = getAsset(imageId);
   const radius = size / 2;
+  const innerSize = size - 8;
 
   return (
     <View
       style={[
         styles.ring,
+        SHADOWS.dish,
         {
           width: size,
           height: size,
@@ -32,27 +30,41 @@ export function CircularDishImage({
         },
       ]}
     >
-      <Image
-        source={asset.source}
-        accessibilityLabel={asset.alt}
-        resizeMode="cover"
-        style={{
-          width: size - 6,
-          height: size - 6,
-          borderRadius: (size - 6) / 2,
-        }}
-      />
+      <View
+        style={[
+          styles.mat,
+          {
+            width: innerSize,
+            height: innerSize,
+            borderRadius: innerSize / 2,
+          },
+        ]}
+      >
+        <Image
+          source={asset.source}
+          accessibilityLabel={asset.alt}
+          resizeMode="cover"
+          style={{
+            width: innerSize,
+            height: innerSize,
+            borderRadius: innerSize / 2,
+          }}
+        />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   ring: {
-    borderWidth: 3,
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.creamCard,
-    overflow: 'hidden',
+    backgroundColor: COLORS.creamPure,
     flexShrink: 0,
+  },
+  mat: {
+    overflow: 'hidden',
+    backgroundColor: COLORS.creamCard,
   },
 });

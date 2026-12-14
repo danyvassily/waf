@@ -1,19 +1,19 @@
 import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { MENU_TAGLINE } from '@/data/menu';
-import { COLORS, FONTS, LAYOUT, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 import { getAsset } from '@/lib/assetRegistry';
 import { ANCHORS, ROUTES } from '@/lib/routes';
 import type { Href } from 'expo-router';
 
 const WEB_SCRIM =
-  'linear-gradient(90deg, rgba(22,14,9,0.92) 0%, rgba(22,14,9,0.78) 46%, rgba(22,14,9,0.30) 100%)';
+  'linear-gradient(95deg, rgba(18,11,7,0.95) 0%, rgba(22,14,9,0.86) 38%, rgba(22,14,9,0.48) 64%, rgba(22,14,9,0.14) 100%), linear-gradient(180deg, rgba(22,14,9,0.18) 0%, rgba(22,14,9,0) 35%, rgba(22,14,9,0.52) 100%)';
 
 // Mobile : l'image du plat est affichée en bandeau dédié, non recouverte par le scrim
 // (seul un léger fondu en bas la raccorde au bloc de texte opaque).
 const WEB_MOBILE_IMAGE_FADE =
-  'linear-gradient(180deg, rgba(22,14,9,0) 0%, rgba(22,14,9,0) 70%, rgba(22,14,9,1) 100%)';
+  'linear-gradient(180deg, rgba(22,14,9,0) 0%, rgba(22,14,9,0) 68%, rgba(22,14,9,1) 100%)';
 
 // Le plat occupe la partie droite de la photo (centre ≈ 73 % en x, ratio 1440×612).
 // On dimensionne l'image à la hauteur du bandeau et on la décale pour centrer le plat,
@@ -83,7 +83,10 @@ export function HomeHero() {
 
       <View style={[styles.heroInner, { paddingHorizontal: containerPadding }]}>
         <View style={styles.copyBlock}>
-          <Text style={styles.eyebrow}>CUISINE OUEST-AFRICAINE · DIJON</Text>
+          <View style={styles.eyebrowPill}>
+            <View style={styles.eyebrowDot} accessible={false} />
+            <Text style={styles.eyebrow}>CUISINE OUEST-AFRICAINE · DIJON</Text>
+          </View>
           <Text
             accessibilityRole="header"
             aria-level={1}
@@ -100,7 +103,10 @@ export function HomeHero() {
             <Text style={[styles.scriptAccent, isMobile && styles.scriptAccentMobile]}>
               à Dijon
             </Text>
-            <View style={styles.scriptUnderline} />
+            <View style={styles.scriptAccentLine} accessible={false}>
+              <View style={styles.scriptUnderline} />
+              <View style={styles.scriptUnderlineGold} />
+            </View>
           </View>
           <Text style={[styles.lead, isMobile && styles.leadMobile]}>{MENU_TAGLINE}</Text>
 
@@ -127,8 +133,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   heroDesktop: {
-    minHeight: 440,
-    paddingVertical: SPACING.xxl,
+    minHeight: 520,
+    paddingVertical: SPACING.xxxl,
   },
   heroMobile: {
     paddingBottom: SPACING.xl,
@@ -156,75 +162,104 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   copyBlock: {
-    maxWidth: 620,
+    maxWidth: 640,
     gap: SPACING.sm,
     minWidth: 0,
   },
+  eyebrowPill: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(22, 14, 9, 0.62)',
+    borderWidth: 1,
+    borderColor: COLORS.goldHairline,
+    borderRadius: RADII.pill,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+  },
+  eyebrowDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: COLORS.orangeCta,
+  },
   eyebrow: {
     fontFamily: FONTS.sans,
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '800',
-    letterSpacing: 2.2,
+    letterSpacing: 2.0,
     color: COLORS.goldAccent,
   },
   title: {
-    fontFamily: FONTS.sans,
-    fontSize: 50,
-    lineHeight: 55,
-    fontWeight: '900',
-    letterSpacing: -1.2,
+    fontFamily: FONTS.serif,
+    fontSize: 54,
+    lineHeight: 60,
+    fontWeight: '700',
+    letterSpacing: -0.8,
     color: COLORS.white,
     flexShrink: 1,
   },
   titleTablet: {
-    fontSize: 42,
-    lineHeight: 46,
+    fontSize: 44,
+    lineHeight: 50,
   },
   titleMobile: {
     fontSize: 34,
-    lineHeight: 38,
+    lineHeight: 40,
   },
   titleTiny: {
     fontSize: 28,
-    lineHeight: 33,
+    lineHeight: 34,
   },
   scriptRow: {
     alignSelf: 'flex-start',
-    gap: 4,
-    marginTop: -4,
+    gap: 6,
+    marginTop: -6,
   },
   scriptAccent: {
     fontFamily: FONTS.script,
-    fontSize: 44,
-    lineHeight: 50,
+    fontSize: 46,
+    lineHeight: 52,
     color: COLORS.orangeCta,
   },
   scriptAccentMobile: {
-    fontSize: 34,
-    lineHeight: 40,
+    fontSize: 36,
+    lineHeight: 42,
+  },
+  scriptAccentLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
   scriptUnderline: {
     height: 3,
-    width: 112,
+    width: 96,
     borderRadius: 2,
     backgroundColor: COLORS.orangeCta,
+  },
+  scriptUnderlineGold: {
+    height: 3,
+    width: 24,
+    borderRadius: 2,
+    backgroundColor: COLORS.goldAccent,
   },
   lead: {
     fontFamily: FONTS.sans,
     fontSize: 16,
-    lineHeight: 24,
+    lineHeight: 26,
     color: COLORS.whiteWarm,
-    maxWidth: 520,
-    marginTop: 4,
+    maxWidth: 530,
+    marginTop: 6,
   },
   leadMobile: {
     fontSize: 15,
-    lineHeight: 22,
+    lineHeight: 23,
   },
   ctaRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: SPACING.sm,
-    marginTop: SPACING.xs,
+    marginTop: SPACING.sm,
   },
 });

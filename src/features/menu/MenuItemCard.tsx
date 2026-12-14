@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { CircularDishImage } from '@/components/ui/CircularDishImage';
 import { formatPrice } from '@/data/menu';
 import type { MenuItem } from '@/data/types';
-import { COLORS, FONTS, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import type { AssetId } from '@/lib/assetRegistry';
 
 interface MenuItemCardProps {
@@ -12,7 +12,8 @@ interface MenuItemCardProps {
 }
 
 export function MenuItemCard({ item, compact = false, onSelect }: MenuItemCardProps) {
-  const dishSize = compact ? 76 : 92;
+  const dishSize = compact ? 78 : 96;
+  const webCardAttrs = Platform.OS === 'web' ? ({ dataSet: { wafCard: 'true' } } as object) : {};
   const initials = item.name
     .split(/\s+/)
     .slice(0, 2)
@@ -21,23 +22,25 @@ export function MenuItemCard({ item, compact = false, onSelect }: MenuItemCardPr
 
   return (
     <Pressable
+      {...webCardAttrs}
       onPress={() => onSelect(item)}
       accessibilityRole="button"
       accessibilityLabel={`${item.name}, ${formatPrice(item.priceCents)}. Voir les détails`}
-      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+      style={({ pressed }) => [styles.card, SHADOWS.card, pressed && styles.cardPressed]}
     >
       <View style={styles.mediaCol}>
         {item.imageId ? (
           <CircularDishImage
             imageId={item.imageId as AssetId}
             size={dishSize}
-            ringColor={COLORS.menuOrange}
+            ringColor={COLORS.goldAccent}
           />
         ) : (
           <View
             accessible={false}
             style={[
               styles.monogramRing,
+              SHADOWS.dish,
               { width: dishSize, height: dishSize, borderRadius: dishSize / 2 },
             ]}
           >
@@ -77,10 +80,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.md,
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    borderRadius: RADII.md,
+    borderRadius: RADII.lg,
     padding: SPACING.md,
     minWidth: 0,
   },
@@ -92,14 +95,14 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   monogramRing: {
-    borderWidth: 3,
-    borderColor: COLORS.borderWarm,
+    borderWidth: 2,
+    borderColor: COLORS.goldHairline,
     backgroundColor: COLORS.brownDark,
     alignItems: 'center',
     justifyContent: 'center',
   },
   monogramText: {
-    fontFamily: FONTS.display,
+    fontFamily: FONTS.serif,
     fontSize: 22,
     fontWeight: '700',
     letterSpacing: 1,
@@ -119,19 +122,17 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    fontFamily: FONTS.display,
-    fontSize: 20,
+    fontFamily: FONTS.serif,
+    fontSize: 19,
     lineHeight: 24,
     fontWeight: '700',
-    letterSpacing: 0.4,
-    textTransform: 'uppercase',
     color: COLORS.inkPrimary,
     flexShrink: 1,
   },
   priceBadge: {
     backgroundColor: COLORS.brownDark,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingHorizontal: 11,
+    paddingVertical: 5,
     borderRadius: RADII.pill,
     flexShrink: 0,
   },
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
   description: {
     fontFamily: FONTS.sans,
     fontSize: 13,
-    lineHeight: 19,
+    lineHeight: 20,
     color: COLORS.inkSecondary,
     flexShrink: 1,
   },
@@ -153,10 +154,13 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     alignItems: 'center',
     gap: SPACING.xs,
-    marginTop: 2,
+    marginTop: 4,
+    paddingTop: 6,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
   },
   vegBadge: {
-    backgroundColor: 'rgba(23, 132, 84, 0.14)',
+    backgroundColor: 'rgba(23, 132, 84, 0.12)',
     borderWidth: 1,
     borderColor: COLORS.tricolorGreen,
     paddingHorizontal: 8,

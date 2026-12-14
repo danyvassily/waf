@@ -3,7 +3,7 @@ import { ActionButton } from '@/components/ui/ActionButton';
 import { CircularDishImage } from '@/components/ui/CircularDishImage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { RESTAURANT_INFO } from '@/data/restaurant';
-import { COLORS, FONTS, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 import { getAsset } from '@/lib/assetRegistry';
 import { ROUTES } from '@/lib/routes';
@@ -11,7 +11,7 @@ import { ROUTES } from '@/lib/routes';
 export function FoundersStorySection() {
   const { isDesktop, isTiny } = useResponsive();
   const heroVisual = getAsset('hero-west-africa');
-  const dishSize = isTiny ? 76 : 92;
+  const dishSize = isTiny ? 76 : 94;
 
   return (
     <View nativeID="histoire" style={styles.section}>
@@ -21,14 +21,18 @@ export function FoundersStorySection() {
       />
 
       <View style={[styles.grid, !isDesktop && styles.gridStacked]}>
-        <View style={[styles.storyCard, !isDesktop && styles.storyCardStacked]}>
-          <View style={styles.quoteAccentBar} accessible={false}>
-            <View style={[styles.accentSeg, { backgroundColor: COLORS.tricolorGreen }]} />
-            <View style={[styles.accentSeg, { backgroundColor: COLORS.tricolorYellow }]} />
-            <View style={[styles.accentSeg, { backgroundColor: COLORS.tricolorRed }]} />
+        <View style={[styles.storyCard, SHADOWS.card, !isDesktop && styles.storyCardStacked]}>
+          <View style={styles.storyHeader}>
+            <Text style={styles.storyKicker}>LE MOT DES FONDATEURS</Text>
+            <View style={styles.quoteAccentBar} accessible={false}>
+              <View style={[styles.accentSeg, { backgroundColor: COLORS.orangeCta }]} />
+              <View style={[styles.accentSeg, { backgroundColor: COLORS.goldAccent }]} />
+            </View>
           </View>
 
-          <Text style={styles.storyText}>{RESTAURANT_INFO.foundersStory}</Text>
+          <View style={styles.quoteBody}>
+            <Text style={styles.storyText}>{RESTAURANT_INFO.foundersStory}</Text>
+          </View>
 
           <View style={styles.signatureRow}>
             <Text style={styles.signatureText}>Ibrahim &amp; Jean-Brice — WEST AFRICA, Dijon</Text>
@@ -40,7 +44,7 @@ export function FoundersStorySection() {
         </View>
 
         <View style={[styles.visualColumn, !isDesktop && styles.visualColumnFull]}>
-          <View style={styles.bannerCard}>
+          <View style={[styles.bannerCard, SHADOWS.darkCard]}>
             <Image
               source={heroVisual.source}
               accessibilityLabel={heroVisual.alt}
@@ -55,7 +59,7 @@ export function FoundersStorySection() {
             </View>
           </View>
 
-          <View style={styles.medallionsRow}>
+          <View style={[styles.medallionsRow, SHADOWS.card]}>
             <CircularDishImage
               imageId="food-thieb-poulet"
               size={dishSize}
@@ -94,11 +98,11 @@ const styles = StyleSheet.create({
   },
   storyCard: {
     flex: 1.4,
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
     borderRadius: RADII.lg,
-    padding: SPACING.lg,
+    padding: SPACING.xl,
     gap: SPACING.md,
     justifyContent: 'space-between',
     minWidth: 0,
@@ -107,27 +111,45 @@ const styles = StyleSheet.create({
     flexGrow: 0,
     flexShrink: 0,
     flexBasis: 'auto',
+    padding: SPACING.lg,
+  },
+  storyHeader: {
+    gap: 8,
+  },
+  storyKicker: {
+    fontFamily: FONTS.sans,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.6,
+    color: COLORS.orangeTextOnCream,
   },
   quoteAccentBar: {
     flexDirection: 'row',
-    width: 72,
-    height: 4,
+    width: 64,
+    height: 3,
     borderRadius: 2,
     overflow: 'hidden',
+    gap: 4,
   },
   accentSeg: {
     flex: 1,
+    borderRadius: 2,
+  },
+  quoteBody: {
+    borderLeftWidth: 3,
+    borderLeftColor: COLORS.goldAccent,
+    paddingLeft: SPACING.md,
   },
   storyText: {
     fontFamily: FONTS.serif,
     fontSize: 18,
-    lineHeight: 30,
+    lineHeight: 31,
     color: COLORS.inkPrimary,
     flexShrink: 1,
   },
   signatureRow: {
     borderTopWidth: 1,
-    borderTopColor: COLORS.borderWarm,
+    borderTopColor: COLORS.borderSubtle,
     paddingTop: SPACING.sm,
   },
   signatureText: {
@@ -158,7 +180,7 @@ const styles = StyleSheet.create({
     borderRadius: RADII.lg,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: COLORS.surfaceDarkBorder,
+    borderColor: COLORS.surfaceDarkGoldBorder,
   },
   bannerImage: {
     width: '100%',
@@ -169,10 +191,10 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   bannerCaptionTitle: {
-    fontFamily: FONTS.display,
+    fontFamily: FONTS.serif,
     fontSize: 18,
     fontWeight: '700',
-    letterSpacing: 0.8,
+    letterSpacing: 0.4,
     color: COLORS.goldAccent,
   },
   bannerCaptionSub: {
@@ -187,10 +209,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     gap: SPACING.sm,
-    backgroundColor: COLORS.creamCard,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    borderRadius: RADII.md,
+    borderRadius: RADII.lg,
     padding: SPACING.md,
   },
 });

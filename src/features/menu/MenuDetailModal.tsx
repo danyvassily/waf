@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ActionButton } from '@/components/ui/ActionButton';
+import { AfricanFrieze } from '@/components/ui/AfricanFrieze';
 import { CircularDishImage } from '@/components/ui/CircularDishImage';
 import { formatPrice, MENU_CATEGORIES } from '@/data/menu';
 import type { MenuItem } from '@/data/types';
-import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, LAYOUT, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import type { AssetId } from '@/lib/assetRegistry';
 import { ANCHORS } from '@/lib/routes';
 import type { Href } from 'expo-router';
@@ -17,6 +18,8 @@ interface MenuDetailModalProps {
 export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
   const openerRef = useRef<{ focus?: () => void } | null>(null);
   const closeButtonRef = useRef<{ focus?: () => void } | null>(null);
+  const webBackdropAttrs =
+    Platform.OS === 'web' ? ({ dataSet: { wafModalBackdrop: 'true' } } as object) : {};
 
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') {
@@ -63,14 +66,20 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
       onRequestClose={onClose}
       accessibilityViewIsModal
     >
-      <View style={styles.backdrop}>
+      <View {...webBackdropAttrs} style={styles.backdrop}>
         <Pressable
           style={StyleSheet.absoluteFill}
           onPress={onClose}
           accessibilityLabel="Fermer la fiche plat"
           accessibilityRole="button"
         />
-        <View style={styles.dialog} role="dialog" aria-modal={true} aria-label={item.name}>
+        <View
+          style={[styles.dialog, SHADOWS.cardStrong]}
+          role="dialog"
+          aria-modal={true}
+          aria-label={item.name}
+        >
+          <AfricanFrieze height={8} />
           <ScrollView contentContainerStyle={styles.dialogContent}>
             <View style={styles.topBar}>
               <Text style={styles.categoryTag}>{categoryLabel}</Text>
@@ -151,7 +160,7 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(18, 11, 7, 0.72)',
+    backgroundColor: 'rgba(14, 8, 5, 0.78)',
     alignItems: 'center',
     justifyContent: 'center',
     padding: SPACING.md,
@@ -160,10 +169,10 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 560,
     maxHeight: '90%',
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderRadius: RADII.lg,
-    borderWidth: 2,
-    borderColor: COLORS.menuOrange,
+    borderWidth: 1.5,
+    borderColor: COLORS.goldHairline,
     overflow: 'hidden',
   },
   dialogContent: {
@@ -178,9 +187,9 @@ const styles = StyleSheet.create({
   },
   categoryTag: {
     fontFamily: FONTS.sans,
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '800',
-    letterSpacing: 1,
+    letterSpacing: 1.4,
     textTransform: 'uppercase',
     color: COLORS.orangeTextOnCream,
     flexShrink: 1,
@@ -191,7 +200,7 @@ const styles = StyleSheet.create({
     borderRadius: RADII.pill,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    backgroundColor: COLORS.creamCard,
+    backgroundColor: COLORS.creamElevated,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -216,11 +225,10 @@ const styles = StyleSheet.create({
     gap: SPACING.xs,
   },
   title: {
-    fontFamily: FONTS.display,
+    fontFamily: FONTS.serif,
     fontSize: 28,
-    lineHeight: 32,
+    lineHeight: 33,
     fontWeight: '700',
-    textTransform: 'uppercase',
     color: COLORS.inkPrimary,
   },
   pricePill: {

@@ -1,10 +1,13 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import type { Href } from 'expo-router';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { AfricanFrieze } from '@/components/ui/AfricanFrieze';
 import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 import { ANCHORS } from '@/lib/routes';
+
+const WEB_HERO_GLOW =
+  'radial-gradient(circle at 86% 18%, rgba(228, 123, 40, 0.20) 0%, rgba(228, 173, 67, 0.06) 36%, rgba(22, 14, 9, 0) 68%)';
 
 const QUICK_ANCHORS: readonly { label: string; href: string }[] = [
   { label: 'Notre histoire', href: ANCHORS.story },
@@ -18,9 +21,17 @@ export function AboutHero() {
   const { isMobile, isTiny, containerPadding } = useResponsive();
 
   return (
-    <View style={styles.outer}>
+    <View
+      style={[
+        styles.outer,
+        Platform.OS === 'web'
+          ? ({ backgroundImage: WEB_HERO_GLOW } as unknown as Record<string, string>)
+          : null,
+      ]}
+    >
       <View style={[styles.inner, { paddingHorizontal: containerPadding }]}>
         <View style={styles.badge}>
+          <View style={styles.badgeDot} accessible={false} />
           <Text style={styles.badgeText}>À PROPOS &amp; CONTACT · DIJON</Text>
         </View>
         <Text
@@ -30,6 +41,10 @@ export function AboutHero() {
         >
           À PROPOS &amp; CONTACT
         </Text>
+        <View style={styles.accentLine} accessible={false}>
+          <View style={styles.accentPrimary} />
+          <View style={styles.accentGold} />
+        </View>
         <Text style={styles.subtitle}>
           L&apos;histoire d&apos;Ibrahim et Jean-Brice à Dijon, nos horaires d&apos;ouverture, notre
           adresse rue d&apos;Auxonne et nos coordonnées officielles.
@@ -45,7 +60,7 @@ export function AboutHero() {
           ))}
         </View>
       </View>
-      <AfricanFrieze height={12} />
+      <AfricanFrieze height={10} />
     </View>
   );
 }
@@ -59,48 +74,75 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: LAYOUT.maxContentWidth,
     alignSelf: 'center',
-    paddingTop: SPACING.xl,
-    paddingBottom: SPACING.xl,
+    paddingTop: SPACING.xxl,
+    paddingBottom: SPACING.xxl,
     gap: SPACING.sm,
   },
   badge: {
     alignSelf: 'flex-start',
-    backgroundColor: 'rgba(228, 123, 40, 0.16)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(228, 173, 67, 0.10)',
     borderWidth: 1,
-    borderColor: COLORS.orangeCta,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
+    borderColor: COLORS.goldHairline,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
     borderRadius: RADII.pill,
+  },
+  badgeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: COLORS.orangeCta,
   },
   badgeText: {
     fontFamily: FONTS.sans,
     fontSize: 11,
     fontWeight: '800',
-    letterSpacing: 1.6,
+    letterSpacing: 1.8,
     color: COLORS.goldAccent,
   },
   title: {
-    fontFamily: FONTS.display,
+    fontFamily: FONTS.serif,
     fontSize: 48,
-    lineHeight: 52,
+    lineHeight: 54,
     fontWeight: '700',
-    letterSpacing: 1.2,
+    letterSpacing: 0.6,
     color: COLORS.white,
   },
   titleMobile: {
     fontSize: 38,
-    lineHeight: 42,
+    lineHeight: 44,
   },
   titleTiny: {
-    fontSize: 32,
+    fontSize: 30,
     lineHeight: 36,
+  },
+  accentLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  accentPrimary: {
+    width: 56,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: COLORS.orangeCta,
+  },
+  accentGold: {
+    width: 16,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: COLORS.goldAccent,
   },
   subtitle: {
     fontFamily: FONTS.sans,
     fontSize: 16,
-    lineHeight: 24,
+    lineHeight: 25,
     color: COLORS.whiteWarm,
     maxWidth: 680,
+    marginTop: 2,
   },
   anchorsRow: {
     flexDirection: 'row',

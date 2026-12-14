@@ -4,7 +4,7 @@ import { ActionButton } from '@/components/ui/ActionButton';
 import { NoReservationBanner } from '@/components/ui/NoReservationBanner';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { RESTAURANT_INFO } from '@/data/restaurant';
-import { COLORS, FONTS, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 
 export function HoursAndAccessSection() {
@@ -20,13 +20,22 @@ export function HoursAndAccessSection() {
       <NoReservationBanner />
 
       <View style={[styles.grid, !isDesktop && styles.gridStacked]}>
-        <View style={[styles.hoursCard, !isDesktop && styles.hoursCardStacked]}>
-          <Text accessibilityRole="header" aria-level={3} style={styles.cardHeading}>
-            Horaires d&apos;ouverture
-          </Text>
+        <View style={[styles.hoursCard, SHADOWS.card, !isDesktop && styles.hoursCardStacked]}>
+          <View style={styles.cardHeaderBlock}>
+            <Text style={styles.cardKicker}>OUVERTURE HEBDOMADAIRE</Text>
+            <Text accessibilityRole="header" aria-level={3} style={styles.cardHeading}>
+              Horaires d&apos;ouverture
+            </Text>
+          </View>
           <View style={styles.hoursTable}>
-            {RESTAURANT_INFO.hours.map((slot) => (
-              <View key={slot.day} style={styles.hourRow}>
+            {RESTAURANT_INFO.hours.map((slot, index) => (
+              <View
+                key={slot.day}
+                style={[
+                  styles.hourRow,
+                  index === RESTAURANT_INFO.hours.length - 1 && styles.hourRowLast,
+                ]}
+              >
                 <Text style={styles.dayLabel}>{slot.day}</Text>
                 {slot.closed ? (
                   <View style={styles.closedBadge}>
@@ -51,10 +60,13 @@ export function HoursAndAccessSection() {
           </Text>
         </View>
 
-        <View style={[styles.accessCard, !isDesktop && styles.accessCardStacked]}>
-          <Text accessibilityRole="header" aria-level={3} style={styles.accessHeading}>
-            Adresse &amp; itinéraire
-          </Text>
+        <View style={[styles.accessCard, SHADOWS.darkCard, !isDesktop && styles.accessCardStacked]}>
+          <View style={styles.cardHeaderBlock}>
+            <Text style={styles.accessKicker}>NOUS TROUVER À DIJON</Text>
+            <Text accessibilityRole="header" aria-level={3} style={styles.accessHeading}>
+              Adresse &amp; itinéraire
+            </Text>
+          </View>
           <Text style={styles.addressMain}>{RESTAURANT_INFO.streetAddress}</Text>
           <Text style={styles.addressCity}>
             {RESTAURANT_INFO.postalCode} {RESTAURANT_INFO.city}, France
@@ -114,11 +126,11 @@ const styles = StyleSheet.create({
   },
   hoursCard: {
     flex: 1.1,
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
     borderRadius: RADII.lg,
-    padding: SPACING.lg,
+    padding: SPACING.xl,
     gap: SPACING.md,
     minWidth: 0,
   },
@@ -127,15 +139,25 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     flexBasis: 'auto',
   },
+  cardHeaderBlock: {
+    gap: 4,
+  },
+  cardKicker: {
+    fontFamily: FONTS.sans,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.6,
+    color: COLORS.orangeTextOnCream,
+  },
   cardHeading: {
-    fontFamily: FONTS.display,
-    fontSize: 22,
+    fontFamily: FONTS.serif,
+    fontSize: 24,
+    lineHeight: 29,
     fontWeight: '700',
-    textTransform: 'uppercase',
     color: COLORS.inkPrimary,
   },
   hoursTable: {
-    gap: SPACING.xs,
+    gap: 2,
   },
   hourRow: {
     flexDirection: 'row',
@@ -143,9 +165,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: SPACING.xs,
-    paddingVertical: 10,
+    paddingVertical: 11,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.borderWarm,
+    borderBottomColor: COLORS.borderSubtle,
+  },
+  hourRowLast: {
+    borderBottomWidth: 0,
   },
   dayLabel: {
     fontFamily: FONTS.sans,
@@ -164,9 +189,9 @@ const styles = StyleSheet.create({
     color: COLORS.inkSecondary,
   },
   closedBadge: {
-    backgroundColor: 'rgba(151, 24, 23, 0.12)',
+    backgroundColor: 'rgba(151, 24, 23, 0.10)',
     borderWidth: 1,
-    borderColor: COLORS.redAlert,
+    borderColor: 'rgba(151, 24, 23, 0.35)',
     paddingHorizontal: 10,
     paddingVertical: 3,
     borderRadius: RADII.pill,
@@ -180,16 +205,16 @@ const styles = StyleSheet.create({
   hoursNote: {
     fontFamily: FONTS.sans,
     fontSize: 12,
-    lineHeight: 18,
+    lineHeight: 19,
     color: COLORS.inkMuted,
   },
   accessCard: {
     flex: 1,
     backgroundColor: COLORS.surfaceDark,
     borderWidth: 1,
-    borderColor: COLORS.surfaceDarkBorder,
+    borderColor: COLORS.surfaceDarkGoldBorder,
     borderRadius: RADII.lg,
-    padding: SPACING.lg,
+    padding: SPACING.xl,
     gap: SPACING.md,
     justifyContent: 'space-between',
     minWidth: 0,
@@ -199,18 +224,25 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     flexBasis: 'auto',
   },
+  accessKicker: {
+    fontFamily: FONTS.sans,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.8,
+    color: COLORS.orangeCta,
+  },
   accessHeading: {
-    fontFamily: FONTS.display,
-    fontSize: 22,
+    fontFamily: FONTS.serif,
+    fontSize: 24,
+    lineHeight: 29,
     fontWeight: '700',
-    textTransform: 'uppercase',
     color: COLORS.goldAccent,
   },
   addressMain: {
-    fontFamily: FONTS.sans,
-    fontSize: 22,
-    lineHeight: 28,
-    fontWeight: '800',
+    fontFamily: FONTS.serif,
+    fontSize: 25,
+    lineHeight: 31,
+    fontWeight: '700',
     color: COLORS.white,
   },
   addressCity: {

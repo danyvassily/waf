@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text } from 'react-native';
 import { Link, type Href } from 'expo-router';
-import { COLORS, FONTS, LAYOUT, RADII } from '@/design/tokens';
+import { COLORS, FONTS, LAYOUT, RADII, SHADOWS } from '@/design/tokens';
 
 type ButtonVariant = 'primary' | 'darkOutline' | 'creamOutline';
 
@@ -21,9 +21,12 @@ export function ActionButton({
   variant = 'primary',
   accessibilityLabel,
 }: ActionButtonProps) {
+  const webAttrs = Platform.OS === 'web' ? ({ dataSet: { wafBtn: variant } } as object) : {};
+
   const buttonStyle = (pressed: boolean) => [
     styles.base,
     variant === 'primary' && styles.primary,
+    variant === 'primary' && SHADOWS.ctaPrimary,
     variant === 'primary' && pressed && styles.primaryPressed,
     variant === 'darkOutline' && styles.darkOutline,
     variant === 'creamOutline' && styles.creamOutline,
@@ -46,6 +49,7 @@ export function ActionButton({
         asChild
       >
         <Pressable
+          {...webAttrs}
           onPress={onPress}
           accessibilityRole="link"
           accessibilityLabel={accessibilityLabel ?? label}
@@ -59,6 +63,7 @@ export function ActionButton({
 
   return (
     <Pressable
+      {...webAttrs}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
@@ -73,7 +78,7 @@ const styles = StyleSheet.create({
   base: {
     minHeight: LAYOUT.minTouchTarget,
     minWidth: LAYOUT.minTouchTarget,
-    paddingHorizontal: 22,
+    paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: RADII.pill,
     alignItems: 'center',
@@ -83,6 +88,8 @@ const styles = StyleSheet.create({
   },
   primary: {
     backgroundColor: COLORS.orangeCta,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 232, 198, 0.28)',
   },
   primaryPressed: {
     backgroundColor: COLORS.orangeCtaPressed,
@@ -93,7 +100,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.goldAccent,
   },
   creamOutline: {
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1.5,
     borderColor: COLORS.brownDark,
   },
@@ -102,7 +109,8 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: FONTS.sans,
-    fontSize: 15,
+    fontSize: 14,
+    letterSpacing: 0.2,
     fontWeight: '700',
     textAlign: 'center',
     flexShrink: 1,

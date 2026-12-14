@@ -1,9 +1,9 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Link } from 'expo-router';
 import { CircularDishImage } from '@/components/ui/CircularDishImage';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { FEATURED_MENU_ITEMS, formatPrice } from '@/data/menu';
-import { COLORS, FONTS, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 import type { AssetId } from '@/lib/assetRegistry';
 import { ROUTES } from '@/lib/routes';
@@ -12,7 +12,8 @@ export function FeaturedDishesSection() {
   const { isTiny, isMobile, isWide } = useResponsive();
 
   const cardBasis = isTiny ? '100%' : isMobile ? '47%' : isWide ? '31%' : '47%';
-  const imageSize = isTiny ? 116 : isMobile ? 104 : 118;
+  const imageSize = isTiny ? 116 : isMobile ? 106 : 124;
+  const webCardAttrs = Platform.OS === 'web' ? ({ dataSet: { wafCard: 'true' } } as object) : {};
 
   return (
     <View style={styles.section}>
@@ -27,16 +28,17 @@ export function FeaturedDishesSection() {
         {FEATURED_MENU_ITEMS.map((dish) => (
           <Link key={dish.id} href={ROUTES.menu} asChild>
             <Pressable
+              {...webCardAttrs}
               accessibilityRole="link"
               accessibilityLabel={`${dish.name} — ${formatPrice(dish.priceCents)}, voir sur la carte`}
-              style={StyleSheet.flatten([styles.card, { flexBasis: cardBasis }])}
+              style={StyleSheet.flatten([styles.card, SHADOWS.card, { flexBasis: cardBasis }])}
             >
               <View style={styles.photoWrap}>
                 {dish.imageId ? (
                   <CircularDishImage
                     imageId={dish.imageId as AssetId}
                     size={imageSize}
-                    ringColor={COLORS.orangeCta}
+                    ringColor={COLORS.goldAccent}
                   />
                 ) : null}
               </View>
@@ -47,7 +49,12 @@ export function FeaturedDishesSection() {
                     {dish.description}
                   </Text>
                 ) : null}
-                <Text style={styles.dishPrice}>{formatPrice(dish.priceCents)}</Text>
+              </View>
+              <View style={styles.cardFooter}>
+                <View style={styles.pricePill}>
+                  <Text style={styles.dishPrice}>{formatPrice(dish.priceCents)}</Text>
+                </View>
+                <Text style={styles.cardHint}>À la carte →</Text>
               </View>
             </Pressable>
           </Link>
@@ -65,34 +72,35 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: SPACING.sm,
+    gap: SPACING.md,
     minWidth: 0,
   },
   card: {
     flexGrow: 1,
     minWidth: 140,
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    borderRadius: RADII.md,
+    borderRadius: RADII.lg,
     padding: SPACING.md,
     alignItems: 'center',
+    justifyContent: 'space-between',
     gap: SPACING.sm,
   },
   photoWrap: {
-    paddingTop: 2,
+    paddingTop: 4,
   },
   cardBody: {
     width: '100%',
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
     minWidth: 0,
   },
   dishName: {
-    fontFamily: FONTS.sans,
-    fontSize: 16,
-    lineHeight: 20,
-    fontWeight: '800',
+    fontFamily: FONTS.serif,
+    fontSize: 18,
+    lineHeight: 23,
+    fontWeight: '700',
     color: COLORS.inkPrimary,
     textAlign: 'center',
     flexShrink: 1,
@@ -100,16 +108,39 @@ const styles = StyleSheet.create({
   dishDesc: {
     fontFamily: FONTS.sans,
     fontSize: 13,
-    lineHeight: 18,
+    lineHeight: 19,
     color: COLORS.inkSecondary,
     textAlign: 'center',
     flexShrink: 1,
   },
+  cardFooter: {
+    width: '100%',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingTop: SPACING.sm,
+    marginTop: 2,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderSubtle,
+  },
+  pricePill: {
+    backgroundColor: COLORS.brownDark,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: RADII.pill,
+  },
   dishPrice: {
-    fontFamily: FONTS.display,
-    fontSize: 15,
+    fontFamily: FONTS.sans,
+    fontSize: 13,
+    fontWeight: '800',
+    color: COLORS.goldAccent,
+  },
+  cardHint: {
+    fontFamily: FONTS.sans,
+    fontSize: 12,
     fontWeight: '700',
     color: COLORS.orangeTextOnCream,
-    marginTop: 2,
   },
 });

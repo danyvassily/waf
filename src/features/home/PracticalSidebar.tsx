@@ -1,27 +1,44 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Link, type Href } from 'expo-router';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { RESTAURANT_INFO } from '@/data/restaurant';
-import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, LAYOUT, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { ANCHORS } from '@/lib/routes';
 
+const WEB_DARK_CARD_GLOW =
+  'radial-gradient(circle at 92% 6%, rgba(228, 173, 67, 0.12) 0%, rgba(228, 173, 67, 0) 50%)';
+
 export function PracticalSidebar() {
+  const webLinkAttrs = Platform.OS === 'web' ? ({ dataSet: { wafLink: 'true' } } as object) : {};
+
   return (
     <View style={styles.sidebar}>
-      <View style={styles.darkCard}>
+      <View
+        style={[
+          styles.darkCard,
+          SHADOWS.darkCard,
+          Platform.OS === 'web'
+            ? ({ backgroundImage: WEB_DARK_CARD_GLOW } as unknown as Record<string, string>)
+            : null,
+        ]}
+      >
         <View style={styles.block}>
+          <Text style={styles.kicker}>LOCALISATION · DIJON</Text>
           <Text accessibilityRole="header" aria-level={2} style={styles.cardHeading}>
-            📍 Où nous trouver ?
+            Où nous trouver ?
           </Text>
           <Text style={styles.placeName}>{RESTAURANT_INFO.name} Restaurant Dijon</Text>
           <Text style={styles.placeAddress}>{RESTAURANT_INFO.address}</Text>
 
           <View style={styles.mapPreview} accessible={false}>
             <View style={styles.mapRoadHorizontal} />
+            <View style={styles.mapRoadSecondary} />
             <View style={styles.mapRoadVertical} />
             <View style={styles.mapPark} />
-            <View style={styles.mapPin}>
-              <View style={styles.mapPinDot} />
+            <View style={styles.mapPinHalo}>
+              <View style={styles.mapPin}>
+                <View style={styles.mapPinDot} />
+              </View>
             </View>
             <View style={styles.mapChip}>
               <Text style={styles.mapChipText}>Dijon · Rue d&apos;Auxonne</Text>
@@ -38,7 +55,11 @@ export function PracticalSidebar() {
           </View>
 
           <Link href={RESTAURANT_INFO.phoneHref as Href} asChild>
-            <Pressable style={styles.phoneLink} accessibilityRole="link">
+            <Pressable
+              {...webLinkAttrs}
+              style={StyleSheet.flatten([styles.phoneLink])}
+              accessibilityRole="link"
+            >
               <Text style={styles.phoneText}>Appeler · {RESTAURANT_INFO.phone}</Text>
             </Pressable>
           </Link>
@@ -47,8 +68,9 @@ export function PracticalSidebar() {
         <View style={styles.divider} />
 
         <View style={styles.block}>
+          <Text style={styles.kicker}>SERVICE MIDI &amp; SOIR</Text>
           <Text accessibilityRole="header" aria-level={2} style={styles.cardHeading}>
-            🕒 Horaires d&apos;ouverture
+            Horaires d&apos;ouverture
           </Text>
 
           <View style={styles.hoursList}>
@@ -68,19 +90,27 @@ export function PracticalSidebar() {
           </View>
 
           <Link href={ANCHORS.hours as Href} asChild>
-            <Pressable style={styles.moreLink} accessibilityRole="link">
+            <Pressable
+              {...webLinkAttrs}
+              style={StyleSheet.flatten([styles.moreLink])}
+              accessibilityRole="link"
+            >
               <Text style={styles.moreLinkText}>Toutes les infos &amp; accès →</Text>
             </Pressable>
           </Link>
         </View>
       </View>
 
-      <View style={styles.socialCard}>
+      <View style={[styles.socialCard, SHADOWS.card]}>
+        <Text style={styles.socialKicker}>INSTAGRAM OFFICIEL</Text>
         <View style={styles.socialHeadingWrap}>
           <Text accessibilityRole="header" aria-level={2} style={styles.socialHeading}>
             Suivez-nous !
           </Text>
-          <View style={styles.socialUnderline} />
+          <View style={styles.socialUnderlineRow} accessible={false}>
+            <View style={styles.socialUnderline} />
+            <View style={styles.socialUnderlineGold} />
+          </View>
         </View>
         <Text style={styles.socialCopy}>
           Retrouvez nos plats, nos coulisses en cuisine et toute notre actualité sur Instagram.
@@ -105,7 +135,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surfaceDark,
     borderRadius: RADII.lg,
     borderWidth: 1,
-    borderColor: COLORS.surfaceDarkBorder,
+    borderColor: COLORS.surfaceDarkGoldBorder,
     padding: SPACING.lg,
     gap: SPACING.lg,
     minWidth: 0,
@@ -114,15 +144,24 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
     minWidth: 0,
   },
-  cardHeading: {
+  kicker: {
     fontFamily: FONTS.sans,
-    fontSize: 19,
+    fontSize: 10,
     fontWeight: '800',
+    letterSpacing: 1.8,
+    color: COLORS.goldAccent,
+  },
+  cardHeading: {
+    fontFamily: FONTS.serif,
+    fontSize: 23,
+    lineHeight: 28,
+    fontWeight: '700',
     color: COLORS.white,
+    marginTop: -2,
   },
   placeName: {
     fontFamily: FONTS.sans,
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '700',
     color: COLORS.goldAccent,
   },
@@ -133,9 +172,11 @@ const styles = StyleSheet.create({
     color: COLORS.whiteWarm,
   },
   mapPreview: {
-    height: 120,
+    height: 128,
     borderRadius: RADII.md,
-    backgroundColor: '#E5DCCB',
+    backgroundColor: '#E7DEC9',
+    borderWidth: 1,
+    borderColor: COLORS.surfaceDarkGoldBorder,
     position: 'relative',
     overflow: 'hidden',
     marginVertical: 4,
@@ -144,9 +185,17 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    top: 48,
+    top: 50,
     height: 12,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.creamPure,
+  },
+  mapRoadSecondary: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 90,
+    height: 6,
+    backgroundColor: 'rgba(255, 253, 249, 0.72)',
   },
   mapRoadVertical: {
     position: 'absolute',
@@ -154,22 +203,30 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: '62%',
     width: 10,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.creamPure,
   },
   mapPark: {
     position: 'absolute',
     left: 16,
     top: 68,
-    width: 56,
+    width: 62,
     height: 30,
     borderRadius: 6,
-    backgroundColor: '#C2D4AC',
+    backgroundColor: '#C5D4AF',
   },
-  mapPin: {
+  mapPinHalo: {
     position: 'absolute',
     left: '62%',
-    top: 34,
-    marginLeft: -9,
+    top: 28,
+    marginLeft: -15,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(151, 24, 23, 0.22)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mapPin: {
     width: 26,
     height: 26,
     borderRadius: 13,
@@ -189,10 +246,12 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 10,
     bottom: 10,
-    backgroundColor: 'rgba(22, 14, 9, 0.86)',
-    paddingHorizontal: 8,
+    backgroundColor: 'rgba(22, 14, 9, 0.90)',
+    borderWidth: 1,
+    borderColor: 'rgba(228, 173, 67, 0.35)',
+    paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 4,
+    borderRadius: RADII.pill,
   },
   mapChipText: {
     fontFamily: FONTS.sans,
@@ -217,7 +276,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: COLORS.surfaceDarkBorder,
+    backgroundColor: COLORS.surfaceDarkGoldBorder,
   },
   hoursList: {
     gap: 8,
@@ -227,7 +286,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     gap: 6,
-    paddingBottom: 8,
+    paddingBottom: 9,
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(228, 173, 67, 0.14)',
   },
@@ -260,32 +319,51 @@ const styles = StyleSheet.create({
     color: COLORS.goldAccent,
   },
   socialCard: {
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderRadius: RADII.lg,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
     padding: SPACING.lg,
     gap: SPACING.sm,
   },
+  socialKicker: {
+    fontFamily: FONTS.sans,
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 1.6,
+    color: COLORS.orangeTextOnCream,
+  },
   socialHeadingWrap: {
-    gap: 6,
+    gap: 7,
   },
   socialHeading: {
-    fontFamily: FONTS.sans,
-    fontSize: 22,
-    fontWeight: '800',
+    fontFamily: FONTS.serif,
+    fontSize: 24,
+    lineHeight: 29,
+    fontWeight: '700',
     color: COLORS.inkPrimary,
   },
+  socialUnderlineRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   socialUnderline: {
-    width: 56,
-    height: 4,
+    width: 44,
+    height: 3,
     borderRadius: 2,
     backgroundColor: COLORS.orangeCta,
+  },
+  socialUnderlineGold: {
+    width: 12,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: COLORS.goldAccent,
   },
   socialCopy: {
     fontFamily: FONTS.sans,
     fontSize: 14,
-    lineHeight: 20,
+    lineHeight: 21,
     color: COLORS.inkSecondary,
   },
 });

@@ -7,15 +7,20 @@ export const COLORS = {
   headerBg: '#160E09',
   brownDark: '#2A1B12',
   surfaceDark: '#1E140E',
+  surfaceDarkElevated: '#241810',
   surfaceDarkBorder: '#3C2A1E',
+  surfaceDarkGoldBorder: 'rgba(228, 173, 67, 0.24)',
   footerBg: '#120B07',
 
   // Fonds clairs (corps éditorial crème)
   cream: '#F4EBE2',
   creamCard: '#EFE3D5',
   creamElevated: '#FAF5EE',
+  creamPure: '#FFFDF9',
   borderWarm: '#DCCBB8',
   borderSubtle: '#E7DACB',
+  goldHairline: 'rgba(228, 173, 67, 0.42)',
+  goldSoftBg: 'rgba(228, 173, 67, 0.12)',
 
   // Accents marque & menu
   orangeCta: '#E47B28',
@@ -48,7 +53,45 @@ export const FONTS = {
   sans: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
   display: '"Oswald", "Impact", "Arial Narrow", sans-serif',
   script: '"Kaushan Script", "Brush Script MT", cursive',
-  serif: '"Georgia", "Times New Roman", serif',
+  serif: '"Playfair Display", "Georgia", "Times New Roman", serif',
+} as const;
+
+export const SHADOWS = {
+  card: {
+    shadowColor: '#160E09',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.07,
+    shadowRadius: 18,
+    elevation: 3,
+  },
+  cardStrong: {
+    shadowColor: '#160E09',
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.14,
+    shadowRadius: 32,
+    elevation: 6,
+  },
+  darkCard: {
+    shadowColor: '#0A0502',
+    shadowOffset: { width: 0, height: 16 },
+    shadowOpacity: 0.28,
+    shadowRadius: 32,
+    elevation: 8,
+  },
+  ctaPrimary: {
+    shadowColor: '#C76417',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.28,
+    shadowRadius: 16,
+    elevation: 4,
+  },
+  dish: {
+    shadowColor: '#160E09',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.16,
+    shadowRadius: 16,
+    elevation: 4,
+  },
 } as const;
 
 export const SPACING = {

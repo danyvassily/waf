@@ -1,15 +1,20 @@
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Link, type Href } from 'expo-router';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { NEWS_ITEMS, VIDEO_ITEMS } from '@/data/media';
 import { RESTAURANT_INFO } from '@/data/restaurant';
-import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, LAYOUT, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 import { getAsset, type AssetId } from '@/lib/assetRegistry';
+
+const WEB_THUMB_GRADIENT =
+  'linear-gradient(180deg, rgba(22,14,9,0.08) 0%, rgba(22,14,9,0.22) 55%, rgba(18,11,7,0.72) 100%)';
 
 export function HomeMediaSections() {
   const { isTiny, isMobile } = useResponsive();
   const videoBasis = isTiny ? '100%' : isMobile ? '47%' : '23%';
+  const webMediaAttrs = Platform.OS === 'web' ? ({ dataSet: { wafMedia: 'true' } } as object) : {};
+  const webCardAttrs = Platform.OS === 'web' ? ({ dataSet: { wafCard: 'true' } } as object) : {};
 
   return (
     <View style={styles.wrapper}>
@@ -34,9 +39,14 @@ export function HomeMediaSections() {
                 asChild
               >
                 <Pressable
+                  {...webMediaAttrs}
                   accessibilityRole="link"
                   accessibilityLabel={`Regarder la vidéo ${video.title} sur Instagram`}
-                  style={StyleSheet.flatten([styles.videoCard, { flexBasis: videoBasis }])}
+                  style={StyleSheet.flatten([
+                    styles.videoCard,
+                    SHADOWS.card,
+                    { flexBasis: videoBasis },
+                  ])}
                 >
                   <View style={styles.thumbFrame}>
                     <Image
@@ -45,7 +55,18 @@ export function HomeMediaSections() {
                       resizeMode="cover"
                       style={styles.thumbImage}
                     />
-                    <View style={styles.thumbOverlay} accessible={false}>
+                    <View
+                      style={[
+                        styles.thumbOverlay,
+                        Platform.OS === 'web'
+                          ? ({
+                              backgroundImage: WEB_THUMB_GRADIENT,
+                              backgroundColor: 'transparent',
+                            } as unknown as Record<string, string>)
+                          : null,
+                      ]}
+                      accessible={false}
+                    >
                       <View style={styles.playCircle}>
                         <Text style={styles.playTriangle}>▶</Text>
                       </View>
@@ -80,9 +101,11 @@ export function HomeMediaSections() {
             return (
               <Link key={news.id} href={news.sourceUrl as Href} asChild>
                 <Pressable
+                  {...webCardAttrs}
                   accessibilityRole="link"
                   style={StyleSheet.flatten([
                     styles.newsCard,
+                    SHADOWS.card,
                     !isMobile && styles.newsCardDesktop,
                     isMobile && styles.newsCardMobile,
                   ])}
@@ -95,7 +118,9 @@ export function HomeMediaSections() {
                   />
                   <View style={styles.newsBody}>
                     {news.publishedAt ? (
-                      <Text style={styles.newsTag}>{news.publishedAt}</Text>
+                      <View style={styles.newsTagPill}>
+                        <Text style={styles.newsTag}>{news.publishedAt}</Text>
+                      </View>
                     ) : null}
                     <Text style={styles.newsTitle}>{news.title}</Text>
                     <Text style={styles.newsSummary}>{news.summary}</Text>
@@ -113,7 +138,7 @@ export function HomeMediaSections() {
 
 const styles = StyleSheet.create({
   wrapper: {
-    gap: SPACING.xl,
+    gap: SPACING.xxl,
     minWidth: 0,
   },
   section: {
@@ -130,10 +155,10 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     minWidth: 140,
     backgroundColor: COLORS.surfaceDark,
-    borderRadius: RADII.md,
+    borderRadius: RADII.lg,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: COLORS.surfaceDarkBorder,
+    borderColor: COLORS.surfaceDarkGoldBorder,
   },
   thumbFrame: {
     width: '100%',
@@ -159,34 +184,38 @@ const styles = StyleSheet.create({
     width: LAYOUT.minTouchTarget,
     height: LAYOUT.minTouchTarget,
     borderRadius: 22,
-    backgroundColor: 'rgba(22, 14, 9, 0.78)',
-    borderWidth: 2,
-    borderColor: COLORS.white,
+    backgroundColor: 'rgba(22, 14, 9, 0.72)',
+    borderWidth: 1.5,
+    borderColor: COLORS.goldAccent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   playTriangle: {
-    color: COLORS.white,
-    fontSize: 15,
+    color: COLORS.goldAccent,
+    fontSize: 14,
     marginLeft: 2,
   },
   durationBadge: {
     position: 'absolute',
     right: 8,
     bottom: 8,
-    backgroundColor: 'rgba(18, 11, 7, 0.85)',
+    backgroundColor: 'rgba(18, 11, 7, 0.86)',
+    borderWidth: 1,
+    borderColor: 'rgba(228, 173, 67, 0.32)',
     paddingHorizontal: 8,
     paddingVertical: 3,
-    borderRadius: 4,
+    borderRadius: RADII.pill,
   },
   durationText: {
     fontFamily: FONTS.sans,
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '700',
-    color: COLORS.white,
+    letterSpacing: 0.5,
+    color: COLORS.whiteWarm,
   },
   videoInfo: {
     padding: SPACING.sm,
+    paddingVertical: 12,
   },
   videoTitle: {
     fontFamily: FONTS.sans,
@@ -206,10 +235,10 @@ const styles = StyleSheet.create({
   newsCard: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    borderRadius: RADII.md,
+    borderRadius: RADII.lg,
     overflow: 'hidden',
     minWidth: 0,
   },
@@ -220,8 +249,8 @@ const styles = StyleSheet.create({
     width: 0,
   },
   newsImage: {
-    width: 112,
-    minHeight: 112,
+    width: 120,
+    minHeight: 120,
     flexGrow: 0,
   },
   newsCardMobile: {
@@ -233,27 +262,36 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 160,
     padding: SPACING.md,
-    gap: 6,
+    gap: 8,
+  },
+  newsTagPill: {
+    alignSelf: 'flex-start',
+    backgroundColor: COLORS.creamCard,
+    borderWidth: 1,
+    borderColor: COLORS.borderWarm,
+    borderRadius: RADII.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
   },
   newsTag: {
     fontFamily: FONTS.sans,
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '800',
-    letterSpacing: 1,
+    letterSpacing: 1.1,
     textTransform: 'uppercase',
     color: COLORS.orangeTextOnCream,
   },
   newsTitle: {
-    fontFamily: FONTS.sans,
-    fontSize: 16,
-    lineHeight: 21,
-    fontWeight: '800',
+    fontFamily: FONTS.serif,
+    fontSize: 18,
+    lineHeight: 23,
+    fontWeight: '700',
     color: COLORS.inkPrimary,
   },
   newsSummary: {
     fontFamily: FONTS.sans,
     fontSize: 13,
-    lineHeight: 19,
+    lineHeight: 20,
     color: COLORS.inkSecondary,
   },
   newsCta: {

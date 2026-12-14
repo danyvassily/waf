@@ -3,7 +3,7 @@ import type { Href } from 'expo-router';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { RESTAURANT_INFO } from '@/data/restaurant';
-import { COLORS, FONTS, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 
 export function ContactAndLegalSection() {
@@ -18,7 +18,7 @@ export function ContactAndLegalSection() {
         />
 
         <View style={[styles.contactGrid, !isDesktop && styles.contactGridStacked]}>
-          <View style={[styles.contactCard, !isDesktop && styles.contactCardStacked]}>
+          <View style={[styles.contactCard, SHADOWS.card, !isDesktop && styles.contactCardStacked]}>
             <Text style={styles.contactKicker}>TÉLÉPHONE</Text>
             <Text style={styles.contactValue}>{RESTAURANT_INFO.phone}</Text>
             <Text style={styles.contactHint}>
@@ -31,7 +31,7 @@ export function ContactAndLegalSection() {
             />
           </View>
 
-          <View style={[styles.contactCard, !isDesktop && styles.contactCardStacked]}>
+          <View style={[styles.contactCard, SHADOWS.card, !isDesktop && styles.contactCardStacked]}>
             <Text style={styles.contactKicker}>INSTAGRAM OFFICIEL</Text>
             <Text style={styles.contactValue}>@westafriica</Text>
             <Text style={styles.contactHint}>
@@ -45,7 +45,7 @@ export function ContactAndLegalSection() {
             />
           </View>
 
-          <View style={[styles.contactCard, !isDesktop && styles.contactCardStacked]}>
+          <View style={[styles.contactCard, SHADOWS.card, !isDesktop && styles.contactCardStacked]}>
             <Text style={styles.contactKicker}>SUR PLACE</Text>
             <Text style={styles.contactValue}>{RESTAURANT_INFO.streetAddress}</Text>
             <Text style={styles.contactHint}>
@@ -144,10 +144,10 @@ const styles = StyleSheet.create({
   },
   contactCard: {
     flex: 1,
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    borderRadius: RADII.md,
+    borderRadius: RADII.lg,
     padding: SPACING.lg,
     gap: SPACING.sm,
     justifyContent: 'space-between',
@@ -160,15 +160,15 @@ const styles = StyleSheet.create({
   },
   contactKicker: {
     fontFamily: FONTS.sans,
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '800',
-    letterSpacing: 1.4,
+    letterSpacing: 1.6,
     color: COLORS.orangeTextOnCream,
   },
   contactValue: {
-    fontFamily: FONTS.display,
-    fontSize: 22,
-    lineHeight: 26,
+    fontFamily: FONTS.serif,
+    fontSize: 23,
+    lineHeight: 28,
     fontWeight: '700',
     color: COLORS.inkPrimary,
   },
@@ -189,10 +189,10 @@ const styles = StyleSheet.create({
   },
   legalCard: {
     flex: 1,
-    backgroundColor: COLORS.creamCard,
+    backgroundColor: COLORS.creamElevated,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    borderRadius: RADII.md,
+    borderRadius: RADII.lg,
     padding: SPACING.lg,
     gap: SPACING.sm,
     minWidth: 0,
@@ -203,10 +203,9 @@ const styles = StyleSheet.create({
     flexBasis: 'auto',
   },
   legalTitle: {
-    fontFamily: FONTS.display,
+    fontFamily: FONTS.serif,
     fontSize: 22,
     fontWeight: '700',
-    textTransform: 'uppercase',
     color: COLORS.inkPrimary,
   },
   legalBody: {

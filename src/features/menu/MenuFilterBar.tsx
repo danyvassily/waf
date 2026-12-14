@@ -1,7 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { MENU_CATEGORIES } from '@/data/menu';
 import type { MenuCategoryId } from '@/data/types';
-import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, LAYOUT, RADII, SHADOWS, SPACING } from '@/design/tokens';
 
 export type MenuFilterValue = 'all' | MenuCategoryId;
 
@@ -20,12 +20,15 @@ export function MenuFilterBar({
   onSelectCategory,
   onToggleVegetarian,
 }: MenuFilterBarProps) {
+  const webChipAttrs = Platform.OS === 'web' ? ({ dataSet: { wafChip: 'true' } } as object) : {};
+
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, SHADOWS.card]}>
       <View style={styles.topRow}>
         <Text style={styles.label}>Filtrer par catégorie</Text>
         <View style={styles.rightControls}>
           <Pressable
+            {...webChipAttrs}
             onPress={onToggleVegetarian}
             accessibilityRole="button"
             accessibilityState={{ selected: vegetarianOnly }}
@@ -39,9 +42,11 @@ export function MenuFilterBar({
               {vegetarianOnly ? '✓ Végétarien uniquement' : 'Option végétarienne'}
             </Text>
           </Pressable>
-          <Text style={styles.counter} accessibilityLiveRegion="polite">
-            {resultCount} {resultCount > 1 ? 'éléments' : 'élément'}
-          </Text>
+          <View style={styles.counterPill}>
+            <Text style={styles.counter} accessibilityLiveRegion="polite">
+              {resultCount} {resultCount > 1 ? 'éléments' : 'élément'}
+            </Text>
+          </View>
         </View>
       </View>
 
@@ -51,6 +56,7 @@ export function MenuFilterBar({
         aria-label="Catégories de la carte"
       >
         <Pressable
+          {...webChipAttrs}
           onPress={() => onSelectCategory('all')}
           accessibilityRole="tab"
           accessibilityState={{ selected: activeCategory === 'all' }}
@@ -69,6 +75,7 @@ export function MenuFilterBar({
           const isSelected = activeCategory === category.id;
           return (
             <Pressable
+              {...webChipAttrs}
               key={category.id}
               onPress={() => onSelectCategory(category.id)}
               accessibilityRole="tab"
@@ -92,12 +99,12 @@ export function MenuFilterBar({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    borderRadius: RADII.md,
-    padding: SPACING.md,
-    gap: SPACING.sm,
+    borderRadius: RADII.lg,
+    padding: SPACING.lg,
+    gap: SPACING.md,
     minWidth: 0,
   },
   topRow: {
@@ -106,14 +113,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: SPACING.sm,
+    paddingBottom: SPACING.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.borderSubtle,
   },
   label: {
     fontFamily: FONTS.sans,
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: '800',
-    letterSpacing: 0.8,
+    letterSpacing: 1.4,
     textTransform: 'uppercase',
-    color: COLORS.inkSecondary,
+    color: COLORS.orangeTextOnCream,
   },
   rightControls: {
     flexDirection: 'row',
@@ -123,16 +133,17 @@ const styles = StyleSheet.create({
   },
   vegChip: {
     minHeight: LAYOUT.minTouchTarget,
-    paddingHorizontal: 14,
+    paddingHorizontal: 15,
     paddingVertical: 8,
     borderRadius: RADII.pill,
     borderWidth: 1.5,
     borderColor: COLORS.tricolorGreen,
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     justifyContent: 'center',
   },
   vegChipActive: {
     backgroundColor: COLORS.greenTextOnCream,
+    borderColor: COLORS.greenTextOnCream,
   },
   vegChipText: {
     fontFamily: FONTS.sans,
@@ -143,11 +154,17 @@ const styles = StyleSheet.create({
   vegChipTextActive: {
     color: COLORS.white,
   },
+  counterPill: {
+    backgroundColor: COLORS.creamCard,
+    borderRadius: RADII.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
   counter: {
     fontFamily: FONTS.sans,
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '700',
-    color: COLORS.inkMuted,
+    color: COLORS.inkSecondary,
   },
   chipRow: {
     flexDirection: 'row',
@@ -157,12 +174,12 @@ const styles = StyleSheet.create({
   },
   chip: {
     minHeight: LAYOUT.minTouchTarget,
-    paddingHorizontal: 14,
+    paddingHorizontal: 15,
     paddingVertical: 10,
     borderRadius: RADII.pill,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    backgroundColor: COLORS.creamCard,
+    backgroundColor: COLORS.creamElevated,
     justifyContent: 'center',
     maxWidth: '100%',
   },
@@ -178,7 +195,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   chipTextActive: {
-    color: COLORS.white,
+    color: COLORS.goldAccent,
   },
   pressed: {
     opacity: 0.88,

@@ -7,7 +7,7 @@ import { NoReservationBanner } from '@/components/ui/NoReservationBanner';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { MENU_CATEGORIES, MENU_ITEMS, MENU_PRICE_NOTE } from '@/data/menu';
 import type { MenuItem } from '@/data/types';
-import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, LAYOUT, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { MenuDetailModal } from '@/features/menu/MenuDetailModal';
 import { MenuFilterBar, type MenuFilterValue } from '@/features/menu/MenuFilterBar';
 import { MenuHero } from '@/features/menu/MenuHero';
@@ -152,18 +152,19 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   emptyState: {
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    borderRadius: RADII.md,
+    borderRadius: RADII.lg,
     padding: SPACING.xl,
     gap: SPACING.sm,
     alignItems: 'flex-start',
+    ...SHADOWS.card,
   },
   emptyTitle: {
-    fontFamily: FONTS.sans,
-    fontSize: 20,
-    fontWeight: '800',
+    fontFamily: FONTS.serif,
+    fontSize: 22,
+    fontWeight: '700',
     color: COLORS.inkPrimary,
   },
   emptyBody: {
@@ -177,12 +178,13 @@ const styles = StyleSheet.create({
     marginTop: SPACING.sm,
   },
   noticeCard: {
-    backgroundColor: COLORS.creamElevated,
+    backgroundColor: COLORS.creamPure,
     borderWidth: 1,
     borderColor: COLORS.borderWarm,
-    borderRadius: RADII.md,
-    padding: SPACING.md,
+    borderRadius: RADII.lg,
+    padding: SPACING.lg,
     gap: SPACING.md,
+    ...SHADOWS.card,
   },
   noticeText: {
     fontFamily: FONTS.sans,

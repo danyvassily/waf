@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Link, type Href } from 'expo-router';
 import { COLORS, FONTS, SPACING } from '@/design/tokens';
 
@@ -21,6 +21,8 @@ export function SectionHeading({
   light = false,
   level = 2,
 }: SectionHeadingProps) {
+  const webLinkAttrs = Platform.OS === 'web' ? ({ dataSet: { wafLink: 'true' } } as object) : {};
+
   return (
     <View style={styles.container}>
       <View style={styles.topRow}>
@@ -32,7 +34,10 @@ export function SectionHeading({
           >
             {title}
           </Text>
-          <View style={styles.underline} />
+          <View style={styles.underlineRow} accessible={false}>
+            <View style={styles.underlinePrimary} />
+            <View style={styles.underlineGold} />
+          </View>
         </View>
         {actionLabel && actionHref ? (
           <Link
@@ -41,7 +46,11 @@ export function SectionHeading({
             rel={actionExternal ? 'noopener noreferrer' : undefined}
             asChild
           >
-            <Pressable style={styles.actionBtn} accessibilityRole="link">
+            <Pressable
+              {...webLinkAttrs}
+              style={StyleSheet.flatten([styles.actionBtn])}
+              accessibilityRole="link"
+            >
               <Text style={[styles.actionText, light && styles.actionTextLight]}>
                 {actionLabel} →
               </Text>
@@ -70,32 +79,43 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   titleBlock: {
-    gap: 6,
+    gap: 8,
     flexShrink: 1,
     minWidth: 0,
   },
   title: {
-    fontFamily: FONTS.sans,
-    fontSize: 28,
-    lineHeight: 33,
-    fontWeight: '800',
-    letterSpacing: -0.5,
+    fontFamily: FONTS.serif,
+    fontSize: 30,
+    lineHeight: 36,
+    fontWeight: '700',
+    letterSpacing: -0.3,
     color: COLORS.inkPrimary,
     flexShrink: 1,
   },
   titleLight: {
     color: COLORS.white,
   },
-  underline: {
-    width: 68,
-    height: 4,
+  underlineRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  underlinePrimary: {
+    width: 48,
+    height: 3,
     borderRadius: 2,
     backgroundColor: COLORS.orangeCta,
+  },
+  underlineGold: {
+    width: 14,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: COLORS.goldAccent,
   },
   subtitle: {
     fontFamily: FONTS.sans,
     fontSize: 15,
-    lineHeight: 22,
+    lineHeight: 23,
     color: COLORS.inkSecondary,
     flexShrink: 1,
   },
@@ -113,6 +133,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     color: COLORS.redLink,
+    letterSpacing: 0.2,
   },
   actionTextLight: {
     color: COLORS.goldAccent,

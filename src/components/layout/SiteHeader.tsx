@@ -16,6 +16,11 @@ export function SiteHeader() {
   const logo = getAsset('brand-logo');
   const isDrawerOpen = isMobile && menuOpen;
 
+  const webHeaderAttrs = Platform.OS === 'web' ? ({ dataSet: { wafHeader: 'true' } } as object) : {};
+  const webNavAttrs = Platform.OS === 'web' ? ({ dataSet: { wafNav: 'true' } } as object) : {};
+  const webIgAttrs =
+    Platform.OS === 'web' ? ({ dataSet: { wafBtn: 'darkOutline' } } as object) : {};
+
   useEffect(() => {
     if (!isDrawerOpen || Platform.OS !== 'web' || typeof window === 'undefined') {
       return;
@@ -32,21 +37,23 @@ export function SiteHeader() {
   }, [isDrawerOpen]);
 
   return (
-    <View style={styles.headerOuter} role="banner">
+    <View {...webHeaderAttrs} style={styles.headerOuter} role="banner">
       <View style={[styles.headerInner, { paddingHorizontal: containerPadding }]}>
         <Link href={ROUTES.home} asChild>
           <Pressable
             onPress={() => setMenuOpen(false)}
-            style={styles.brandLink}
+            style={StyleSheet.flatten([styles.brandLink])}
             accessibilityRole="link"
             accessibilityLabel="WEST AFRICA — Retour à l'accueil"
           >
-            <Image
-              source={logo.source}
-              accessibilityLabel={logo.alt}
-              style={[styles.logoImage, isMobile && styles.logoImageMobile]}
-              resizeMode="contain"
-            />
+            <View style={[styles.logoRing, isMobile && styles.logoRingMobile]}>
+              <Image
+                source={logo.source}
+                accessibilityLabel={logo.alt}
+                style={[styles.logoImage, isMobile && styles.logoImageMobile]}
+                resizeMode="contain"
+              />
+            </View>
             <View style={styles.brandTextWrap}>
               <Text style={[styles.brandName, isMobile && styles.brandNameMobile]}>
                 {RESTAURANT_INFO.name}
@@ -64,6 +71,7 @@ export function SiteHeader() {
                 return (
                   <Link key={item.href} href={item.href} asChild>
                     <Pressable
+                      {...webNavAttrs}
                       style={StyleSheet.flatten([
                         styles.navLinkDesktop,
                         isActive && styles.navLinkDesktopActive,
@@ -87,7 +95,8 @@ export function SiteHeader() {
               asChild
             >
               <Pressable
-                style={styles.instagramPill}
+                {...webIgAttrs}
+                style={StyleSheet.flatten([styles.instagramPill])}
                 accessibilityRole="link"
                 accessibilityLabel="Instagram officiel West Africa"
               >
@@ -103,7 +112,9 @@ export function SiteHeader() {
             onPress={() => setMenuOpen((prev) => !prev)}
             style={styles.menuToggle}
             accessibilityRole="button"
-            accessibilityLabel={menuOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'}
+            accessibilityLabel={
+              menuOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'
+            }
             accessibilityState={{ expanded: menuOpen }}
           >
             <Text style={styles.menuToggleText}>{menuOpen ? '✕' : '☰'}</Text>
@@ -145,7 +156,7 @@ export function SiteHeader() {
           >
             <Pressable
               onPress={() => setMenuOpen(false)}
-              style={styles.mobileInstagramLink}
+              style={StyleSheet.flatten([styles.mobileInstagramLink])}
               accessibilityRole="link"
             >
               <Text style={styles.instagramPillText}>Instagram @westafriica ↗</Text>
@@ -162,8 +173,8 @@ const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: COLORS.headerBg,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.surfaceDarkBorder,
-    zIndex: 20,
+    borderBottomColor: COLORS.surfaceDarkGoldBorder,
+    zIndex: 40,
   },
   headerInner: {
     width: '100%',
@@ -179,21 +190,37 @@ const styles = StyleSheet.create({
   brandLink: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
     minHeight: LAYOUT.minTouchTarget,
     flexShrink: 1,
     minWidth: 0,
   },
+  logoRing: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    borderWidth: 1.5,
+    borderColor: 'rgba(228, 173, 67, 0.48)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.surfaceDark,
+    flexShrink: 0,
+  },
+  logoRingMobile: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+  },
   logoImage: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
+    width: 50,
+    height: 50,
+    borderRadius: 25,
     flexShrink: 0,
   },
   logoImageMobile: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
   },
   brandTextWrap: {
     minWidth: 0,
@@ -202,20 +229,20 @@ const styles = StyleSheet.create({
   brandName: {
     fontFamily: FONTS.serif,
     fontSize: 22,
-    lineHeight: 24,
-    fontWeight: '900',
-    letterSpacing: -0.3,
+    lineHeight: 25,
+    fontWeight: '800',
+    letterSpacing: 0.4,
     color: COLORS.white,
   },
   brandNameMobile: {
     fontSize: 18,
-    lineHeight: 20,
+    lineHeight: 21,
   },
   brandSub: {
     fontFamily: FONTS.sans,
     fontSize: 9,
     fontWeight: '700',
-    letterSpacing: 2.2,
+    letterSpacing: 2.6,
     color: COLORS.goldAccent,
     marginTop: 2,
   },
@@ -228,22 +255,25 @@ const styles = StyleSheet.create({
   navDesktop: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: SPACING.md,
+    gap: SPACING.sm,
   },
   navLinkDesktop: {
     minHeight: LAYOUT.minTouchTarget,
-    paddingHorizontal: 10,
+    paddingHorizontal: 14,
     paddingVertical: 8,
+    borderRadius: RADII.sm,
     justifyContent: 'center',
-    borderBottomWidth: 3,
+    borderBottomWidth: 2,
     borderBottomColor: 'transparent',
   },
   navLinkDesktopActive: {
     borderBottomColor: COLORS.orangeCta,
+    backgroundColor: 'rgba(228, 173, 67, 0.08)',
   },
   navText: {
     fontFamily: FONTS.sans,
-    fontSize: 15,
+    fontSize: 14,
+    letterSpacing: 0.2,
     fontWeight: '600',
     color: COLORS.whiteWarm,
   },
@@ -253,25 +283,28 @@ const styles = StyleSheet.create({
   },
   instagramPill: {
     minHeight: LAYOUT.minTouchTarget,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: RADII.pill,
     borderWidth: 1,
-    borderColor: COLORS.goldAccent,
+    borderColor: COLORS.goldHairline,
+    backgroundColor: 'rgba(228, 173, 67, 0.08)',
     justifyContent: 'center',
   },
   instagramPillText: {
     fontFamily: FONTS.sans,
     fontSize: 13,
     fontWeight: '700',
+    letterSpacing: 0.2,
     color: COLORS.goldAccent,
   },
   menuToggle: {
     width: LAYOUT.minTouchTarget,
     height: LAYOUT.minTouchTarget,
     borderRadius: RADII.sm,
-    borderWidth: 1.5,
-    borderColor: COLORS.goldAccent,
+    borderWidth: 1,
+    borderColor: COLORS.goldHairline,
+    backgroundColor: 'rgba(228, 173, 67, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
@@ -284,13 +317,13 @@ const styles = StyleSheet.create({
   mobileDrawer: {
     backgroundColor: COLORS.brownDark,
     borderTopWidth: 1,
-    borderTopColor: COLORS.surfaceDarkBorder,
-    paddingVertical: SPACING.sm,
+    borderTopColor: COLORS.surfaceDarkGoldBorder,
+    paddingVertical: SPACING.md,
     gap: SPACING.xs,
   },
   mobileNavLink: {
     minHeight: LAYOUT.minTouchTarget,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: RADII.sm,
     justifyContent: 'center',
@@ -312,9 +345,10 @@ const styles = StyleSheet.create({
     marginTop: SPACING.xs,
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: RADII.sm,
+    borderRadius: RADII.pill,
     borderWidth: 1,
-    borderColor: COLORS.goldAccent,
+    borderColor: COLORS.goldHairline,
+    backgroundColor: 'rgba(228, 173, 67, 0.08)',
     justifyContent: 'center',
     alignItems: 'center',
   },

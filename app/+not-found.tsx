@@ -1,10 +1,13 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { PageShell } from '@/components/layout/PageShell';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { AfricanFrieze } from '@/components/ui/AfricanFrieze';
-import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, LAYOUT, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 import { ROUTES } from '@/lib/routes';
+
+const WEB_HERO_GLOW =
+  'radial-gradient(circle at 86% 18%, rgba(228, 123, 40, 0.20) 0%, rgba(228, 173, 67, 0.06) 36%, rgba(22, 14, 9, 0) 68%)';
 
 export default function NotFoundPage() {
   const { containerPadding } = useResponsive();
@@ -12,7 +15,14 @@ export default function NotFoundPage() {
   return (
     <>
       <PageShell fullBleed>
-        <View style={styles.hero}>
+        <View
+          style={[
+            styles.hero,
+            Platform.OS === 'web'
+              ? ({ backgroundImage: WEB_HERO_GLOW } as unknown as Record<string, string>)
+              : null,
+          ]}
+        >
           <View style={[styles.heroInner, { paddingHorizontal: containerPadding }]}>
             <Text style={styles.code}>404</Text>
             <Text accessibilityRole="header" aria-level={1} style={styles.title}>
@@ -22,11 +32,11 @@ export default function NotFoundPage() {
               La page demandée n&apos;existe pas ou a été déplacée.
             </Text>
           </View>
-          <AfricanFrieze height={12} />
+          <AfricanFrieze height={10} />
         </View>
 
         <View style={[styles.body, { paddingHorizontal: containerPadding }]}>
-          <View style={styles.card}>
+          <View style={[styles.card, SHADOWS.card]}>
             <Text style={styles.bodyText}>
               Retrouvez toute la cuisine ouest-africaine de WEST AFRICA à Dijon depuis notre page
               d&apos;accueil, notre carte ou nos informations pratiques.

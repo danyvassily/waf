@@ -1,4 +1,4 @@
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Link, type Href } from 'expo-router';
 import { RESTAURANT_INFO } from '@/data/restaurant';
 import { COLORS, FONTS, LAYOUT, SPACING } from '@/design/tokens';
@@ -10,6 +10,7 @@ import { AfricanFrieze } from '@/components/ui/AfricanFrieze';
 export function SiteFooter() {
   const { isMobile, containerPadding } = useResponsive();
   const logo = getAsset('brand-logo');
+  const webLinkAttrs = Platform.OS === 'web' ? ({ dataSet: { wafLink: 'true' } } as object) : {};
 
   return (
     <View style={styles.footerOuter} role="contentinfo">
@@ -17,12 +18,14 @@ export function SiteFooter() {
         <View style={[styles.columns, isMobile && styles.columnsMobile]}>
           <View style={[styles.brandCol, isMobile && styles.colMobileAuto]}>
             <View style={styles.brandRow}>
-              <Image
-                source={logo.source}
-                accessibilityLabel={logo.alt}
-                style={styles.logo}
-                resizeMode="contain"
-              />
+              <View style={styles.logoRing}>
+                <Image
+                  source={logo.source}
+                  accessibilityLabel={logo.alt}
+                  style={styles.logo}
+                  resizeMode="contain"
+                />
+              </View>
               <View style={styles.brandTextCol}>
                 <Text style={styles.brandName}>{RESTAURANT_INFO.name}</Text>
                 <Text style={styles.brandSub}>{RESTAURANT_INFO.subtitle}</Text>
@@ -33,7 +36,11 @@ export function SiteFooter() {
             </Text>
             <Text style={styles.addressLine}>{RESTAURANT_INFO.address}</Text>
             <Link href={RESTAURANT_INFO.phoneHref as Href} asChild>
-              <Pressable style={styles.inlineLink} accessibilityRole="link">
+              <Pressable
+                {...webLinkAttrs}
+                style={StyleSheet.flatten([styles.inlineLink])}
+                accessibilityRole="link"
+              >
                 <Text style={styles.phoneText}>Tél. {RESTAURANT_INFO.phone}</Text>
               </Pressable>
             </Link>
@@ -43,18 +50,30 @@ export function SiteFooter() {
             <Text style={styles.colTitle}>Navigation</Text>
             {PRIMARY_NAV_ITEMS.map((item) => (
               <Link key={item.href} href={item.href} asChild>
-                <Pressable style={styles.footerLink} accessibilityRole="link">
+                <Pressable
+                  {...webLinkAttrs}
+                  style={StyleSheet.flatten([styles.footerLink])}
+                  accessibilityRole="link"
+                >
                   <Text style={styles.footerLinkText}>{item.label}</Text>
                 </Pressable>
               </Link>
             ))}
             <Link href={ANCHORS.videos as Href} asChild>
-              <Pressable style={styles.footerLink} accessibilityRole="link">
+              <Pressable
+                {...webLinkAttrs}
+                style={StyleSheet.flatten([styles.footerLink])}
+                accessibilityRole="link"
+              >
                 <Text style={styles.footerLinkText}>Nos vidéos</Text>
               </Pressable>
             </Link>
             <Link href={ANCHORS.news as Href} asChild>
-              <Pressable style={styles.footerLink} accessibilityRole="link">
+              <Pressable
+                {...webLinkAttrs}
+                style={StyleSheet.flatten([styles.footerLink])}
+                accessibilityRole="link"
+              >
                 <Text style={styles.footerLinkText}>Actualités</Text>
               </Pressable>
             </Link>
@@ -63,22 +82,38 @@ export function SiteFooter() {
           <View style={[styles.linkCol, isMobile && styles.colMobileAuto]}>
             <Text style={styles.colTitle}>Informations</Text>
             <Link href={ANCHORS.hours as Href} asChild>
-              <Pressable style={styles.footerLink} accessibilityRole="link">
+              <Pressable
+                {...webLinkAttrs}
+                style={StyleSheet.flatten([styles.footerLink])}
+                accessibilityRole="link"
+              >
                 <Text style={styles.footerLinkText}>Horaires</Text>
               </Pressable>
             </Link>
             <Link href={ANCHORS.contact as Href} asChild>
-              <Pressable style={styles.footerLink} accessibilityRole="link">
+              <Pressable
+                {...webLinkAttrs}
+                style={StyleSheet.flatten([styles.footerLink])}
+                accessibilityRole="link"
+              >
                 <Text style={styles.footerLinkText}>Contact</Text>
               </Pressable>
             </Link>
             <Link href={ANCHORS.legal as Href} asChild>
-              <Pressable style={styles.footerLink} accessibilityRole="link">
+              <Pressable
+                {...webLinkAttrs}
+                style={StyleSheet.flatten([styles.footerLink])}
+                accessibilityRole="link"
+              >
                 <Text style={styles.footerLinkText}>Mentions légales</Text>
               </Pressable>
             </Link>
             <Link href={ANCHORS.privacy as Href} asChild>
-              <Pressable style={styles.footerLink} accessibilityRole="link">
+              <Pressable
+                {...webLinkAttrs}
+                style={StyleSheet.flatten([styles.footerLink])}
+                accessibilityRole="link"
+              >
                 <Text style={styles.footerLinkText}>Confidentialité</Text>
               </Pressable>
             </Link>
@@ -88,7 +123,11 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               asChild
             >
-              <Pressable style={styles.footerLink} accessibilityRole="link">
+              <Pressable
+                {...webLinkAttrs}
+                style={StyleSheet.flatten([styles.footerLink])}
+                accessibilityRole="link"
+              >
                 <Text style={styles.footerLinkAccent}>Instagram @westafriica ↗</Text>
               </Pressable>
             </Link>
@@ -96,12 +135,13 @@ export function SiteFooter() {
         </View>
       </View>
 
-      <AfricanFrieze height={12} />
+      <AfricanFrieze height={10} />
 
       <View style={[styles.bottomBar, { paddingHorizontal: containerPadding }]}>
         <View style={styles.bottomInner}>
           <Text style={styles.bottomText}>
-            © {new Date().getFullYear()} {RESTAURANT_INFO.name} Dijon — Sans réservation.
+            © {new Date().getFullYear()} {RESTAURANT_INFO.name} Dijon — Cuisine d&apos;Afrique de
+            l&apos;Ouest · Sans réservation.
           </Text>
         </View>
       </View>
@@ -114,13 +154,13 @@ const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: COLORS.footerBg,
     borderTopWidth: 1,
-    borderTopColor: COLORS.surfaceDarkBorder,
+    borderTopColor: COLORS.surfaceDarkGoldBorder,
   },
   footerInner: {
     width: '100%',
     maxWidth: LAYOUT.maxContentWidth,
     alignSelf: 'center',
-    paddingVertical: SPACING.xl,
+    paddingVertical: SPACING.xxl,
   },
   columns: {
     flexDirection: 'row',
@@ -146,12 +186,22 @@ const styles = StyleSheet.create({
   brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
+  },
+  logoRing: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    borderWidth: 1.5,
+    borderColor: 'rgba(228, 173, 67, 0.45)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.surfaceDark,
   },
   logo: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
   },
   brandTextCol: {
     minWidth: 0,
@@ -159,30 +209,31 @@ const styles = StyleSheet.create({
   },
   brandName: {
     fontFamily: FONTS.serif,
-    fontSize: 19,
-    fontWeight: '900',
+    fontSize: 20,
+    fontWeight: '800',
+    letterSpacing: 0.4,
     color: COLORS.white,
   },
   brandSub: {
     fontFamily: FONTS.sans,
     fontSize: 9,
     fontWeight: '700',
-    letterSpacing: 2,
+    letterSpacing: 2.4,
     color: COLORS.goldAccent,
   },
   tagline: {
     fontFamily: FONTS.sans,
     fontSize: 14,
-    lineHeight: 20,
+    lineHeight: 22,
     color: COLORS.whiteMuted,
-    marginTop: 4,
+    marginTop: 6,
     maxWidth: 360,
   },
   addressLine: {
     fontFamily: FONTS.sans,
     fontSize: 13,
     color: COLORS.whiteWarm,
-    marginTop: 4,
+    marginTop: 6,
   },
   inlineLink: {
     minHeight: LAYOUT.minTouchTarget,
@@ -202,12 +253,12 @@ const styles = StyleSheet.create({
   },
   colTitle: {
     fontFamily: FONTS.sans,
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: '800',
-    letterSpacing: 1,
+    letterSpacing: 1.6,
     textTransform: 'uppercase',
     color: COLORS.goldAccent,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   footerLink: {
     minHeight: LAYOUT.minTouchTarget,
@@ -228,7 +279,7 @@ const styles = StyleSheet.create({
   bottomBar: {
     width: '100%',
     backgroundColor: '#0C0704',
-    paddingVertical: 12,
+    paddingVertical: 14,
   },
   bottomInner: {
     width: '100%',

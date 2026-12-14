@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { RESTAURANT_INFO } from '@/data/restaurant';
-import { COLORS, FONTS, RADII, SPACING } from '@/design/tokens';
+import { COLORS, FONTS, RADII, SHADOWS, SPACING } from '@/design/tokens';
 
 interface NoReservationBannerProps {
   readonly compact?: boolean;
@@ -10,7 +10,7 @@ export function NoReservationBanner({ compact = false }: NoReservationBannerProp
   return (
     <View
       accessibilityRole="summary"
-      style={[styles.card, compact && styles.cardCompact]}
+      style={[styles.card, SHADOWS.card, compact && styles.cardCompact]}
     >
       <View style={styles.titleRow}>
         <View style={styles.badge}>
@@ -28,16 +28,16 @@ export function NoReservationBanner({ compact = false }: NoReservationBannerProp
 const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.redAlert,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: COLORS.redAlertBorder,
     borderRadius: RADII.md,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
-    gap: 4,
+    gap: 5,
     minWidth: 0,
   },
   cardCompact: {
-    paddingVertical: 10,
+    paddingVertical: 11,
   },
   titleRow: {
     flexDirection: 'row',
@@ -49,28 +49,30 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: 'rgba(255,255,255,0.18)',
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.30)',
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
   },
   badgeMark: {
     color: COLORS.white,
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '900',
   },
   title: {
     fontFamily: FONTS.sans,
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '900',
-    letterSpacing: 0.7,
+    letterSpacing: 1.1,
     color: COLORS.white,
     flexShrink: 1,
   },
   body: {
     fontFamily: FONTS.sans,
     fontSize: 13,
-    lineHeight: 18,
+    lineHeight: 19,
     color: COLORS.whiteWarm,
     flexShrink: 1,
   },

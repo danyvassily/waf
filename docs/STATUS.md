@@ -22,3 +22,20 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
 - **Inventaire des médias locaux (`assets/MANIFEST.md`) :** empreintes SHA-256 et dimensions calculées en lecture seule pour les 3 références PNG, 2 affiches de menu (`1600×1131`), 7 assets logo/marque, 5 vidéos/vignettes Instagram + planche, 5 ressources du site historique (dont photo fondateurs et film), et 30 photos de plats (`550×550`). Anomalie confirmée : `Pastels Thon.jpeg` et `Pastels Viande Hachée.jpeg` sont identiques octet pour octet (`e0ec8eb7...`). **Zéro binaire publié dans le dépôt public.**
 - **Prérequis techniques relevés :** Node `v22.23.1`, npm `10.9.8`, `vercel` CLI connecté, `playwright` disponible.
 - **Gate bloquant inchangé :** LOT 02–05 (habillage graphique, tokens visuels, création des 2 frames web manquantes `/carte` et `/a-propos` dans FigCraft, publication de médias et données commerciales) restent bloqués dans l'attente de l'arbitrage explicite de Dany. Prochaine étape autorisée : **LOT 01 — Infrastructure technique neutre** (Expo + React Native Web + Expo Router + TypeScript strict + tests + CI).
+
+## Lot 01 — Infrastructure Expo, React Native Web, Expo Router, tests et CI, 14 décembre 2026
+
+- **Responsable :** Antigravity (rôles Software Architect, Frontend/Expo Engineer, Test Engineer, DevOps, Code Reviewer, Quality Committee) ; **branche :** `feature/rnw-handoff`.
+- **Fichiers livrés :**
+  - Configuration & outillage : `.gitignore`, `package.json`, `package-lock.json` (lockfile unique), `app.json` (`expo.web.output = "static"`, `typedRoutes: true`), `tsconfig.json` (TypeScript strict), `eslint.config.mjs` (interdiction `no-explicit-any`), `vitest.config.mts`, `playwright.config.ts`, `scripts/serve-dist.mjs`, `.github/workflows/ci.yml`.
+  - Domaine & architecture partagée sans doublon : `src/data/types.ts`, `src/data/restaurant.ts` (texte officiel fondateurs de `docs/CONTENT.md`, aucune coordonnée/horaire/tarif non validé inventé), `src/lib/routes.ts`, `src/components/layout/PageShell.tsx`.
+  - Routes Expo Router : `app/+html.tsx`, `app/_layout.tsx`, `app/index.tsx` (`/`), `app/carte.tsx` (`/carte`), `app/a-propos.tsx` (`/a-propos`), `app/+not-found.tsx` (404 technique hors navigation).
+  - Tests : `tests/unit/routes-inventory.test.ts`, `tests/unit/content-contract.test.ts`, `tests/e2e/smoke.spec.ts`.
+- **Commandes exécutées et résultats après dernière édition :**
+  - `npm run lint` → 0 erreur, 0 warning.
+  - `npm run typecheck` (`tsc --noEmit`) → 0 erreur.
+  - `npm test` (`vitest run`) → 2 fichiers, 6/6 tests passés (inventaire routes, anti-doublon, exactitude caractère pour caractère du texte fondateurs, absence de données inventées).
+  - `npm run build:web` (`expo export --platform web`) → export statique `dist/` généré (`index.html`, `carte.html`, `a-propos.html`, `+not-found.html`).
+  - `npm run test:e2e` (`playwright test` contre `scripts/serve-dist.mjs`) → 66/66 tests passés sur Chromium, Firefox et WebKit (navigation 3 routes, ancres `/#videos`, `/#actualites`, `/a-propos#histoire`, `/a-propos#contact`, retour navigateur, statut HTTP 404, 0 `pageerror`, `scrollWidth <= clientWidth + 1` aux largeurs `320`, `375`, `393`, `667×375` paysage, `768`, `1440`, `2560`).
+  - `npm run test:visual` → 0 erreur (`--pass-with-no-tests` en attente de validation des baselines graphiques).
+- **Limites & gate bloquant :** squelette visuel neutre uniquement ; aucun test sur appareil physique iOS/Android réalisé ; aucune donnée commerciale non validée ni média privé publié. **Arrêt au Gate Graphique** : validation de Dany requise sur la direction Réf. 01, les 2 frames FigCraft manquantes (`/carte` et `/a-propos`), les polices web, les droits médias publics et les coordonnées/tarifs avant LOT 02–09.

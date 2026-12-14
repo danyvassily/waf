@@ -1,0 +1,84 @@
+import { expect, test } from '@playwright/test';
+
+const VIEWPORTS = [
+  { name: 'mobile-320', width: 320, height: 568 },
+  { name: 'mobile-375', width: 375, height: 812 },
+  { name: 'mobile-393', width: 393, height: 852 },
+  { name: 'mobile-landscape-667x375', width: 667, height: 375 },
+  { name: 'tablet-768', width: 768, height: 1024 },
+  { name: 'desktop-1440', width: 1440, height: 900 },
+  { name: 'desktop-2560', width: 2560, height: 1440 },
+] as const;
+
+const ROUTES = ['/', '/carte', '/a-propos'] as const;
+
+const EXPECTED_FOUNDERS_COPY =
+  "Chers amis, derrière chaque plat que vous dégustez chez WEST AFRICA, il y a l'histoire de deux jeunes passionnés de Dijon : Ibrahim et Jean-Brice. Ils ont voulu partager avec vous les saveurs authentiques et riches de l'Afrique de l'Ouest, qu'ils affectionnent tant. En créant ce lieu chaleureux, ils avaient en tête de vous offrir bien plus qu'un simple repas, mais une véritable expérience culinaire. Chaque bouchée est préparée avec soin pour vous faire voyager, et c'est un plaisir pour eux de vous accueillir jour après jour. Alors, installez-vous et laissez-vous guider par leurs passions et découvertes.";
+
+test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => {
+  test('navigates across the three commercial routes, anchors, back button, and 404 without errors', async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    const homeRes = await page.goto('/');
+    expect(homeRes?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.getByText('Découvrir notre carte')).toBeVisible();
+
+    await page.getByText('Découvrir notre carte').click();
+    await expect(page).toHaveURL(/\/carte$/);
+    await expect(page.getByText('Structure de la carte interactive')).toBeVisible();
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+
+    await page.getByText('Notre histoire').click();
+    await expect(page).toHaveURL(/\/a-propos#histoire$/);
+    await expect(page.getByText(EXPECTED_FOUNDERS_COPY)).toBeVisible();
+
+    const videosRes = await page.goto('/#videos');
+    expect(videosRes?.status()).toBe(200);
+    await expect(page.locator('#videos')).toBeVisible();
+
+    const contactRes = await page.goto('/a-propos#contact');
+    expect(contactRes?.status()).toBe(200);
+    await expect(page.locator('#contact')).toBeVisible();
+
+    const newsRes = await page.goto('/#actualites');
+    expect(newsRes?.status()).toBe(200);
+    await expect(page.locator('#actualites')).toBeVisible();
+
+    const instagramLink = page.locator('a[href="https://www.instagram.com/westafriica/"]').first();
+    await expect(instagramLink).toBeVisible();
+
+    const missingRes = await page.goto('/page-inexistante');
+    expect(missingRes?.status()).toBe(404);
+    await expect(page.getByText('Page introuvable (404)')).toBeVisible();
+
+    expect(pageErrors).toEqual([]);
+  });
+
+  for (const route of ROUTES) {
+    for (const vp of VIEWPORTS) {
+      test(`zero horizontal overflow on ${route} at ${vp.name} (${vp.width}x${vp.height})`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        const response = await page.goto(route);
+        expect(response?.status()).toBe(200);
+
+        const metrics = await page.evaluate(() => ({
+          docScrollWidth: document.documentElement.scrollWidth,
+          docClientWidth: document.documentElement.clientWidth,
+          bodyScrollWidth: document.body.scrollWidth,
+          bodyClientWidth: document.body.clientWidth,
+        }));
+
+        expect(metrics.docScrollWidth).toBeLessThanOrEqual(metrics.docClientWidth + 1);
+        expect(metrics.bodyScrollWidth).toBeLessThanOrEqual(metrics.bodyClientWidth + 1);
+      });
+    }
+  }
+});

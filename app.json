@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "West Africa",
+    "slug": "waf-west-africa",
+    "version": "0.1.0",
+    "scheme": "waf",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

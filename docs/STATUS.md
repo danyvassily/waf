@@ -96,3 +96,10 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
   - **SEO & sécurité** : ajout `public/robots.txt` (`Allow: /`, `Disallow: /_sitemap`), ajout JSON-LD `Menu` sur `/carte` (en plus de `Restaurant` sur `/` et `/a-propos`), vérification automatisée zéro secret dans `app/` et `src/`.
 - **Transfert mesuré (`dist/`) :** HTML gzippé `14–16 Ko`/page ; total JS gzippé `~329 Ko` ; 35 images optimisées (`~1,0 Mo` au total, chargées selon route).
 - **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (5 fichiers, **14/14 passés**), `npm run build:web` (`dist/` statique), `npm run test:e2e` (**91 passés, 0 échec** sur Chromium, Firefox et WebKit ; 2 skipped Chromium-only CLS).
+
+## Lot 08 — Recette QA finale et registre des captures multi-viewports, 14 décembre 2026
+
+- **Fichiers livrés :** `scripts/capture-qa.mjs`, `docs/RECETTE_QA.md`, mise à jour `package.json` (`qa:capture`) et `.gitignore` (`qa-screenshots/`).
+- **Captures & preuves QA :** 13 captures pleine page générées en local dans `qa-screenshots/` avec manifeste SHA-256 (`320×568`, `393×852`, `768×1024`, `1440×900` sur `/`, `/carte`, `/a-propos` + `/page-inexistante` HTTP 404) : **13/13 PASS**, `0 px` overflow, 100 % images chargées, 0 erreur JS.
+- **Transparence de recette :** distinction explicite consignée dans `docs/RECETTE_QA.md` (navigateurs émulés Playwright validés ; appareils physiques iOS/Android non testés ; réserves médias et mentions légales documentées).
+- **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (14/14), `npm run build:web`, `npm run test:e2e` (91 passés, 0 échec), `npm run test:visual` (0 erreur), `npm run qa:capture` (13/13 PASS).

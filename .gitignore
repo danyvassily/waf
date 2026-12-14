@@ -4,6 +4,7 @@ dist/
 web-build/
 playwright-report/
 test-results/
+qa-screenshots/
 coverage/
 .DS_Store
 *.log

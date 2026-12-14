@@ -9,14 +9,27 @@ export const FOUNDERS_STORY =
 
 export const RESTAURANT_INFO: RestaurantInfo = {
   name: 'WEST AFRICA',
+  subtitle: 'AFRO STREET FOOD',
+  city: 'Dijon',
   foundersStory: FOUNDERS_STORY,
-  address: undefined,
-  hours: undefined,
-  phone: undefined,
+  address: "64 rue d'Auxonne, 21000 Dijon",
+  streetAddress: "64 rue d'Auxonne",
+  postalCode: '21000',
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=64+rue+d%27Auxonne+21000+Dijon",
+  hours: [
+    { day: 'Lundi', closed: true },
+    { day: 'Mardi – Jeudi', midday: '11h30 – 14h30', evening: '18h30 – 23h00' },
+    { day: 'Vendredi', evening: '18h30 – 23h00' },
+    { day: 'Samedi', midday: '11h30 – 14h30', evening: '18h30 – 23h00' },
+    { day: 'Dimanche', evening: '18h30 – 23h00' },
+  ],
+  phone: '09 52 25 91 98',
+  phoneHref: 'tel:+33952259198',
   email: undefined,
   socialLinks: {
     instagram: 'https://www.instagram.com/westafriica/',
   },
-  reservationPolicy: undefined,
-  verifiedAt: undefined,
+  reservationPolicyTitle: 'PAS DE RÉSERVATION',
+  reservationPolicy: 'Le restaurant ne prend pas de réservations. Venez directement nous rendre visite.',
+  verifiedAt: '2026-12-14',
 };

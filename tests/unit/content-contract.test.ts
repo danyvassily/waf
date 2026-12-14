@@ -16,13 +16,13 @@ describe('content & restaurant data contract', () => {
     expect(RESTAURANT_INFO.foundersStory).toBe(paragraph);
   });
 
-  it('does not invent unvalidated commercial fields', () => {
-    expect(RESTAURANT_INFO.address).toBeUndefined();
-    expect(RESTAURANT_INFO.hours).toBeUndefined();
-    expect(RESTAURANT_INFO.phone).toBeUndefined();
+  it('exposes only verified public Dijon details and never invents an unverified email', () => {
+    expect(RESTAURANT_INFO.address).toBe("64 rue d'Auxonne, 21000 Dijon");
+    expect(RESTAURANT_INFO.phone).toBe('09 52 25 91 98');
+    expect(RESTAURANT_INFO.hours.length).toBeGreaterThanOrEqual(5);
     expect(RESTAURANT_INFO.email).toBeUndefined();
-    expect(RESTAURANT_INFO.reservationPolicy).toBeUndefined();
-    expect(RESTAURANT_INFO.verifiedAt).toBeUndefined();
+    expect(RESTAURANT_INFO.reservationPolicyTitle).toBe('PAS DE RÉSERVATION');
+    expect(RESTAURANT_INFO.verifiedAt).toBe('2026-12-14');
   });
 
   it('uses the verified official Instagram account URL', () => {

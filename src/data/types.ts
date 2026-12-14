@@ -15,15 +15,18 @@ export type AssetRightsStatus =
   | 'approved-public'
   | 'restricted';
 
-export interface Asset {
-  readonly id: string;
-  readonly uri: string;
-  readonly alt: string;
-  readonly rightsStatus: AssetRightsStatus;
-  readonly dimensions: {
-    readonly width: number;
-    readonly height: number;
-  };
+export interface OpeningHourSlot {
+  readonly day: string;
+  readonly midday?: string;
+  readonly evening?: string;
+  readonly closed?: boolean;
+}
+
+export interface MenuCategoryMeta {
+  readonly id: MenuCategoryId;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly subtitle: string;
 }
 
 export interface MenuItem {
@@ -32,31 +35,43 @@ export interface MenuItem {
   readonly name: string;
   readonly category: MenuCategoryId;
   readonly imageId?: string;
+  readonly imageNote?: string;
   readonly description?: string;
-  readonly priceCents?: number;
+  readonly priceCents: number;
   readonly allergens?: readonly string[];
+  readonly isFeatured?: boolean;
+  readonly isVegetarian?: boolean;
   readonly availability: 'available' | 'pending-validation';
 }
 
 export interface RestaurantInfo {
   readonly name: string;
+  readonly subtitle: string;
+  readonly city: string;
   readonly foundersStory: string;
-  readonly address?: string;
-  readonly hours?: readonly string[];
-  readonly phone?: string;
+  readonly address: string;
+  readonly streetAddress: string;
+  readonly postalCode: string;
+  readonly mapsUrl: string;
+  readonly hours: readonly OpeningHourSlot[];
+  readonly phone: string;
+  readonly phoneHref: string;
   readonly email?: string;
   readonly socialLinks: {
     readonly instagram: string;
   };
-  readonly reservationPolicy?: string;
-  readonly verifiedAt?: string;
+  readonly reservationPolicyTitle: string;
+  readonly reservationPolicy: string;
+  readonly verifiedAt: string;
 }
 
 export interface MediaItem {
   readonly id: string;
   readonly type: 'video' | 'news';
   readonly title: string;
-  readonly sourceUrl?: string;
-  readonly imageId?: string;
+  readonly summary: string;
+  readonly duration?: string;
+  readonly sourceUrl: string;
+  readonly imageId: string;
   readonly publishedAt?: string;
 }

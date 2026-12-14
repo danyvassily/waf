@@ -38,4 +38,18 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
   - `npm run build:web` (`expo export --platform web`) → export statique `dist/` généré (`index.html`, `carte.html`, `a-propos.html`, `+not-found.html`).
   - `npm run test:e2e` (`playwright test` contre `scripts/serve-dist.mjs`) → 66/66 tests passés sur Chromium, Firefox et WebKit (navigation 3 routes, ancres `/#videos`, `/#actualites`, `/a-propos#histoire`, `/a-propos#contact`, retour navigateur, statut HTTP 404, 0 `pageerror`, `scrollWidth <= clientWidth + 1` aux largeurs `320`, `375`, `393`, `667×375` paysage, `768`, `1440`, `2560`).
   - `npm run test:visual` → 0 erreur (`--pass-with-no-tests` en attente de validation des baselines graphiques).
-- **Limites & gate bloquant :** squelette visuel neutre uniquement ; aucun test sur appareil physique iOS/Android réalisé ; aucune donnée commerciale non validée ni média privé publié. **Arrêt au Gate Graphique** : validation de Dany requise sur la direction Réf. 01, les 2 frames FigCraft manquantes (`/carte` et `/a-propos`), les polices web, les droits médias publics et les coordonnées/tarifs avant LOT 02–09.
+- **Limites & gate bloquant :** squelette visuel neutre uniquement ; aucun test sur appareil physique iOS/Android réalisé ; aucune donnée commerciale non validée ni média privé publié.
+
+## Arbitrage propriétaire — 14 décembre 2026
+
+- Dany a donné mandat d'arbitrage autonome (« c'est bon tu décide ») pour lever le Gate Graphique et exécuter LOT 02 à LOT 09.
+- **Décisions consignées :**
+  - Direction graphique retenue : **Référence 01** (`#160E09`, `#2A1B12`, `#F4EBE2`, `#E47B28`, `#971817`) complétée par la structure longue `1834` et les codes orange/médaillons circulaires `6618`/`6763` sur `/carte`.
+  - Polices web libres (Google Fonts OFL) : `Inter`, `Kaushan Script` (accent « à Dijon »), `Oswald` (titres carte), `Georgia` (éditorial).
+  - Coordonnées vérifiées publiquement (Eatbu officiel `west-africa-dijon.eatbu.com`, Apple Maps, Le Bonbon) : `64 rue d'Auxonne, 21000 Dijon`, téléphone `09 52 25 91 98`, horaires mardi–dimanche (fermé lundi), sans réservation ; **aucun e-mail non vérifié inventé**.
+  - Médias publics optimisés : 35 images web optimisées (~1,0 Mo total, zéro doublon SHA-256, zéro MP4 lourd, zéro PNG original verrouillé ni portrait privé dans le dépôt public).
+
+## Lot 02 — Design system, médias optimisés et composants partagés, 14 décembre 2026
+
+- **Fichiers livrés :** `src/design/tokens.ts`, `src/hooks/useResponsive.ts`, `src/types/assets.d.ts`, `src/lib/assetRegistry.ts`, `src/components/ui/{AfricanFrieze,SectionHeading,ActionButton,CircularDishImage,NoReservationBanner}.tsx`, `src/components/layout/{SiteHeader,SiteFooter,PageShell}.tsx`, `app/+html.tsx`, `src/data/{types,restaurant}.ts`, 35 assets optimisés dans `assets/{brand,food,media}/`, icônes/OG dans `public/`, `tests/unit/assets-and-tokens.test.ts`.
+- **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (8/8 passés), `npm run build:web` (`dist/` statique), `npm run test:e2e` (66/66 passés sur Chromium, Firefox et WebKit).

@@ -107,7 +107,8 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   labelPrimary: {
-    color: COLORS.white,
+    color: COLORS.headerBg,
+    fontWeight: '800',
   },
   labelDarkOutline: {
     color: COLORS.goldAccent,

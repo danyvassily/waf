@@ -128,13 +128,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   vegChipActive: {
-    backgroundColor: COLORS.tricolorGreen,
+    backgroundColor: COLORS.greenTextOnCream,
   },
   vegChipText: {
     fontFamily: FONTS.sans,
     fontSize: 13,
     fontWeight: '700',
-    color: COLORS.tricolorGreen,
+    color: COLORS.greenTextOnCream,
   },
   vegChipTextActive: {
     color: COLORS.white,

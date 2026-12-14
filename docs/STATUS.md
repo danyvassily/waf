@@ -85,3 +85,14 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
   - `scripts/serve-dist.mjs` : durcissement path traversal (`distDir + path.sep` + `path.resolve`), en-têtes `Cache-Control` (`immutable` sur assets hashés, `no-cache` sur HTML) et `X-Content-Type-Options: nosniff`.
   - Accessibilité & landmarks : `aria-level` strict (`h1`/`h2`/`h3`), landmarks WAI-ARIA (`banner`, `navigation`, `main`, `contentinfo`, `dialog`), fermeture `Escape` + restitution du focus sur le menu burger mobile et la modale détail plat, support `@media (prefers-reduced-motion: reduce)`.
 - **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (4 fichiers, 12/12 passés), `npm run build:web` (`dist/` statique), `npm run test:e2e` (**84/84 passés** sur Chromium, Firefox et WebKit — dont la matrice complète **21 viewports 320→2560 px × 3 routes × 3 moteurs**, menu burger Escape+focus, modale 320 px Escape et zoom texte 200 %).
+
+## Lot 07 — Performance, SEO, accessibilité WCAG 2.2 AA et sécurité bundle, 14 décembre 2026
+
+- **Fichiers livrés :** `public/robots.txt`, `src/design/tokens.ts`, `src/components/ui/ActionButton.tsx`, `src/hooks/useResponsive.ts`, `src/features/home/PracticalSidebar.tsx`, `src/features/menu/{MenuDetailModal,MenuItemCard,MenuFilterBar}.tsx`, `app/carte.tsx`, `tests/unit/accessibility-and-security.test.ts`, `tests/e2e/seo-a11y-perf.spec.ts`.
+- **Corrections réelles issues de l'audit :**
+  - **Contrastes WCAG 2.2 AA (`>= 4.5:1`)** : passage du texte des CTA primaires (`ActionButton`) en `#160E09` sur `#E47B28` (au lieu de `#FFFFFF` à `2.93:1` → désormais `>= 6.0:1`), ajustement `orangeTextOnCream` (`#A44B0A`) et ajout `greenTextOnCream` (`#136D45`) pour badges/filtres végétariens.
+  - **Hiérarchie de titres** : ajout de `aria-level={2}` sur les 3 titres de `PracticalSidebar` → exactement **1 seul `<h1>`** par route (`/`, `/carte`, `/a-propos`).
+  - **CLS mobile** : passage de la baseline SSR `useResponsive` en mobile-first (`390×844` conforme à `rules/RESPONSIVE.md`), réduisant le CLS laboratoire mobile de `0.937` à **`<= 0.1`** sur les 3 routes.
+  - **SEO & sécurité** : ajout `public/robots.txt` (`Allow: /`, `Disallow: /_sitemap`), ajout JSON-LD `Menu` sur `/carte` (en plus de `Restaurant` sur `/` et `/a-propos`), vérification automatisée zéro secret dans `app/` et `src/`.
+- **Transfert mesuré (`dist/`) :** HTML gzippé `14–16 Ko`/page ; total JS gzippé `~329 Ko` ; 35 images optimisées (`~1,0 Mo` au total, chargées selon route).
+- **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (5 fichiers, **14/14 passés**), `npm run build:web` (`dist/` statique), `npm run test:e2e` (**91 passés, 0 échec** sur Chromium, Firefox et WebKit ; 2 skipped Chromium-only CLS).

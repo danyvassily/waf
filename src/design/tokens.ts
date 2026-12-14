@@ -20,7 +20,8 @@ export const COLORS = {
   // Accents marque & menu
   orangeCta: '#E47B28',
   orangeCtaPressed: '#C76417',
-  orangeTextOnCream: '#B3530C',
+  orangeTextOnCream: '#A44B0A',
+  greenTextOnCream: '#136D45',
   menuOrange: '#E97419',
   goldAccent: '#E4AD43',
 

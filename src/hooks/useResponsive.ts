@@ -26,8 +26,10 @@ export function useResponsive(): ResponsiveState {
     getServerSnapshot,
   );
   const useLiveDimensions = Platform.OS !== 'web' || isHydrated;
-  const safeWidth = useLiveDimensions && width > 0 ? width : 1440;
-  const safeHeight = useLiveDimensions && height > 0 ? height : 900;
+  // Mobile-first SSR baseline (rules/RESPONSIVE.md) : garantit zéro overflow
+  // et CLS minimal sur mobile avant hydratation client.
+  const safeWidth = useLiveDimensions && width > 0 ? width : 390;
+  const safeHeight = useLiveDimensions && height > 0 ? height : 844;
 
   const isTiny = safeWidth < 375;
   const isMobile = safeWidth < BREAKPOINTS.md;

@@ -10,7 +10,7 @@ export function PracticalSidebar() {
     <View style={styles.sidebar}>
       <View style={styles.darkCard}>
         <View style={styles.block}>
-          <Text accessibilityRole="header" style={styles.cardHeading}>
+          <Text accessibilityRole="header" aria-level={2} style={styles.cardHeading}>
             📍 Où nous trouver ?
           </Text>
           <Text style={styles.placeName}>{RESTAURANT_INFO.name} Restaurant Dijon</Text>
@@ -47,7 +47,7 @@ export function PracticalSidebar() {
         <View style={styles.divider} />
 
         <View style={styles.block}>
-          <Text accessibilityRole="header" style={styles.cardHeading}>
+          <Text accessibilityRole="header" aria-level={2} style={styles.cardHeading}>
             🕒 Horaires d&apos;ouverture
           </Text>
 
@@ -77,7 +77,7 @@ export function PracticalSidebar() {
 
       <View style={styles.socialCard}>
         <View style={styles.socialHeadingWrap}>
-          <Text accessibilityRole="header" style={styles.socialHeading}>
+          <Text accessibilityRole="header" aria-level={2} style={styles.socialHeading}>
             Suivez-nous !
           </Text>
           <View style={styles.socialUnderline} />

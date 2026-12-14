@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.sans,
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.tricolorGreen,
+    color: COLORS.greenTextOnCream,
   },
   description: {
     fontFamily: FONTS.sans,

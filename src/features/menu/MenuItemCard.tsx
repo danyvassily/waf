@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.sans,
     fontSize: 11,
     fontWeight: '800',
-    color: COLORS.tricolorGreen,
+    color: COLORS.greenTextOnCream,
   },
   allergenText: {
     fontFamily: FONTS.sans,

@@ -60,7 +60,7 @@ export default function HomePage() {
             !isDesktop && styles.contentOuterStacked,
           ]}
         >
-          <View style={styles.leftColumn}>
+          <View style={[styles.leftColumn, !isDesktop && styles.leftColumnStacked]}>
             <FeaturedDishesSection />
             <HomeMediaSections />
           </View>
@@ -92,6 +92,13 @@ const styles = StyleSheet.create({
     flex: 2.1,
     gap: SPACING.xl,
     minWidth: 0,
+  },
+  // Colonne unique (< desktop) : `flex: 2.1` => flexBasis 0 écrasait la hauteur du bloc
+  // et la sidebar « Où nous trouver ? » recouvrait la fin des actualités à 320 px.
+  leftColumnStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
   },
   rightColumn: {
     flex: 1,

@@ -1,0 +1,132 @@
+import { expect, test } from '@playwright/test';
+
+const MOBILE_VIEWPORTS = [
+  { width: 320, height: 568 },
+  { width: 375, height: 812 },
+  { width: 393, height: 852 },
+] as const;
+
+test.describe('Accueil mobile — image du hero visible et bas de page sans chevauchement', () => {
+  for (const vp of MOBILE_VIEWPORTS) {
+    test(`image du plat visible et non assombrie à ${vp.width}px`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await page.goto('/', { waitUntil: 'networkidle' });
+
+      const band = page.getByTestId('hero-dish-image');
+      await expect(band).toBeVisible();
+      const box = await band.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(vp.width - 1);
+      expect(box!.height).toBeGreaterThanOrEqual(200);
+
+      // L'image est réellement chargée et utilise la photo du hero desktop.
+      const img = band.locator('img').first();
+      await expect(img).toBeVisible();
+      expect(await img.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+
+      // Luminance moyenne de la zone haute (hors fondu final) : le plat doit se voir,
+      // contrairement à l'ancien scrim 0.45→0.95 qui rendait le fond quasi noir.
+      const png = await page.screenshot({
+        clip: { x: box!.x, y: box!.y, width: box!.width, height: Math.floor(box!.height * 0.65) },
+      });
+      const luminance = await page.evaluate(async (b64) => {
+        const image = new window.Image();
+        image.src = `data:image/png;base64,${b64}`;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(image, 0, 0);
+        const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        let sum = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          sum += 0.2126 * (data[i] ?? 0) + 0.7152 * (data[i + 1] ?? 0) + 0.0722 * (data[i + 2] ?? 0);
+        }
+        return sum / (data.length / 4);
+      }, png.toString('base64'));
+      expect(luminance).toBeGreaterThan(55);
+
+      // Titre h1 toujours lisible : fond opaque sous le texte (hors image).
+      const h1 = page.getByRole('heading', { level: 1 });
+      const h1Box = await h1.boundingBox();
+      expect(h1Box?.y ?? 0).toBeGreaterThanOrEqual(box!.y + box!.height - 1);
+    });
+
+    test(`aucun chevauchement de textes/liens en bas d'accueil à ${vp.width}px`, async ({ page }) => {
+      await page.setViewportSize(vp);
+      await page.goto('/', { waitUntil: 'networkidle' });
+
+      const overlaps = await page.evaluate(() => {
+        const footer = document.querySelector('[role="contentinfo"]');
+        const main = document.querySelector('[role="main"]');
+        const out: string[] = [];
+        if (!footer) out.push('MISSING footer [role="contentinfo"]');
+        if (!main) out.push('MISSING main [role="main"]');
+        if (!footer || !main) return out;
+        const leavesOf = (root: Element) =>
+          Array.from(root.querySelectorAll('*')).filter(
+            (el) => el.children.length === 0 && (el.textContent ?? '').trim().length > 0,
+          );
+        // Comparaisons internes (footer, main) puis croisées (main vs footer).
+        const groups: Element[][] = [leavesOf(footer), leavesOf(main), [...leavesOf(main), ...leavesOf(footer)]];
+        for (const leaves of groups) {
+          const rects = leaves.map((el) => ({
+            text: (el.textContent ?? '').trim().slice(0, 30),
+            r: el.getBoundingClientRect(),
+          }));
+          for (let i = 0; i < rects.length; i++) {
+            for (let j = i + 1; j < rects.length; j++) {
+              const ra = rects[i];
+              const rb = rects[j];
+              if (!ra || !rb) continue;
+              const a = ra.r;
+              const b = rb.r;
+              if (a.width === 0 || b.width === 0 || a.height === 0 || b.height === 0) continue;
+              const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+              const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+              if (w > 2 && h > 2) out.push(`${ra.text} <> ${rb.text}`);
+            }
+          }
+        }
+        return [...new Set(out)];
+      });
+      expect(overlaps).toEqual([]);
+
+      const noHScroll = await page.evaluate(
+        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+      );
+      expect(noHScroll).toBe(true);
+    });
+  }
+
+  test('l\'image du hero mobile est la même source que celle du desktop', async ({ page }) => {
+    const heroSrc = async () =>
+      page.evaluate(() => {
+        const main = document.querySelector('[role="main"]');
+        const imgs = Array.from((main ?? document).querySelectorAll('img')) as HTMLImageElement[];
+        const hero = imgs.find((i) => i.naturalWidth > 1000) ?? imgs[0];
+        return hero?.currentSrc || hero?.src || '';
+      });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const desktopSrc = await heroSrc();
+    expect(desktopSrc).not.toBe('');
+
+    await page.setViewportSize({ width: 393, height: 852 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('hero-dish-image')).toBeVisible();
+    const mobileSrc = await page.getByTestId('hero-dish-image').locator('img').first().evaluate(
+      (el) => (el as HTMLImageElement).currentSrc || (el as HTMLImageElement).src,
+    );
+    expect(mobileSrc).toBe(desktopSrc);
+  });
+
+  test('desktop 1440px : hero conserve le scrim latéral sans bandeau mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('hero-dish-image')).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+});

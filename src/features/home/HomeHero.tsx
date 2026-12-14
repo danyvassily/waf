@@ -10,34 +10,76 @@ import type { Href } from 'expo-router';
 const WEB_SCRIM =
   'linear-gradient(90deg, rgba(22,14,9,0.92) 0%, rgba(22,14,9,0.78) 46%, rgba(22,14,9,0.30) 100%)';
 
-const WEB_SCRIM_MOBILE =
-  'linear-gradient(180deg, rgba(22,14,9,0.45) 0%, rgba(22,14,9,0.82) 48%, rgba(22,14,9,0.95) 100%)';
+// Mobile : l'image du plat est affichée en bandeau dédié, non recouverte par le scrim
+// (seul un léger fondu en bas la raccorde au bloc de texte opaque).
+const WEB_MOBILE_IMAGE_FADE =
+  'linear-gradient(180deg, rgba(22,14,9,0) 0%, rgba(22,14,9,0) 70%, rgba(22,14,9,1) 100%)';
+
+// Le plat occupe la partie droite de la photo (centre ≈ 73 % en x, ratio 1440×612).
+// On dimensionne l'image à la hauteur du bandeau et on la décale pour centrer le plat,
+// de façon portable (react-native-web rend <Image> en background-image : objectPosition inopérant).
+const MOBILE_BAND_HEIGHT = 240;
+const HERO_RATIO = 1440 / 612;
+const DISH_CENTER_X = 0.73;
+
+export function getMobileHeroImageFrame(viewportWidth: number): { width: number; left: number } {
+  const width = Math.max(viewportWidth, Math.round(MOBILE_BAND_HEIGHT * HERO_RATIO));
+  const left = Math.min(0, Math.max(viewportWidth - width, viewportWidth / 2 - width * DISH_CENTER_X));
+  return { width, left };
+}
 
 export function HomeHero() {
-  const { isTiny, isMobile, isTablet, containerPadding } = useResponsive();
+  const { width, isTiny, isMobile, isTablet, containerPadding } = useResponsive();
   const hero = getAsset('hero-west-africa');
+  const mobileFrame = getMobileHeroImageFrame(width);
 
   return (
     <View style={[styles.heroOuter, isMobile ? styles.heroMobile : styles.heroDesktop]}>
-      <Image
-        source={hero.source}
-        accessibilityLabel={hero.alt}
-        resizeMode="cover"
-        style={StyleSheet.absoluteFill}
-      />
-      <View
-        accessible={false}
-        style={[
-          StyleSheet.absoluteFill,
-          styles.scrimFallback,
-          Platform.OS === 'web'
-            ? ({
-                backgroundImage: isMobile ? WEB_SCRIM_MOBILE : WEB_SCRIM,
-                backgroundColor: 'transparent',
-              } as unknown as Record<string, string>)
-            : null,
-        ]}
-      />
+      {isMobile ? (
+        <View key="hero-mobile-band" testID="hero-dish-image" style={styles.mobileImageBand}>
+          <Image
+            source={hero.source}
+            accessibilityLabel={hero.alt}
+            resizeMode="cover"
+            style={[styles.mobileImage, { width: mobileFrame.width, left: mobileFrame.left }]}
+          />
+          <View
+            accessible={false}
+            style={[
+              StyleSheet.absoluteFill,
+              Platform.OS === 'web'
+                ? ({
+                    backgroundImage: WEB_MOBILE_IMAGE_FADE,
+                  } as unknown as Record<string, string>)
+                : null,
+            ]}
+          />
+        </View>
+      ) : (
+        <>
+          <Image
+            key="hero-desktop-image"
+            source={hero.source}
+            accessibilityLabel={hero.alt}
+            resizeMode="cover"
+            style={StyleSheet.absoluteFill}
+          />
+          <View
+            key="hero-desktop-scrim"
+            accessible={false}
+            style={[
+              StyleSheet.absoluteFill,
+              styles.scrimFallback,
+              Platform.OS === 'web'
+                ? ({
+                    backgroundImage: WEB_SCRIM,
+                    backgroundColor: 'transparent',
+                  } as unknown as Record<string, string>)
+                : null,
+            ]}
+          />
+        </>
+      )}
 
       <View style={[styles.heroInner, { paddingHorizontal: containerPadding }]}>
         <View style={styles.copyBlock}>
@@ -89,10 +131,20 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.xxl,
   },
   heroMobile: {
-    minHeight: 410,
-    paddingTop: SPACING.xl,
     paddingBottom: SPACING.xl,
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-start',
+  },
+  mobileImage: {
+    position: 'absolute',
+    top: 0,
+    height: MOBILE_BAND_HEIGHT,
+  },
+  mobileImageBand: {
+    width: '100%',
+    height: MOBILE_BAND_HEIGHT,
+    marginBottom: SPACING.md,
+    overflow: 'hidden',
+    backgroundColor: COLORS.headerBg,
   },
   scrimFallback: {
     backgroundColor: 'rgba(22, 14, 9, 0.72)',

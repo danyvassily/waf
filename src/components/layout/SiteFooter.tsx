@@ -15,7 +15,7 @@ export function SiteFooter() {
     <View style={styles.footerOuter} role="contentinfo">
       <View style={[styles.footerInner, { paddingHorizontal: containerPadding }]}>
         <View style={[styles.columns, isMobile && styles.columnsMobile]}>
-          <View style={styles.brandCol}>
+          <View style={[styles.brandCol, isMobile && styles.colMobileAuto]}>
             <View style={styles.brandRow}>
               <Image
                 source={logo.source}
@@ -39,7 +39,7 @@ export function SiteFooter() {
             </Link>
           </View>
 
-          <View style={styles.linkCol}>
+          <View style={[styles.linkCol, isMobile && styles.colMobileAuto]}>
             <Text style={styles.colTitle}>Navigation</Text>
             {PRIMARY_NAV_ITEMS.map((item) => (
               <Link key={item.href} href={item.href} asChild>
@@ -60,7 +60,7 @@ export function SiteFooter() {
             </Link>
           </View>
 
-          <View style={styles.linkCol}>
+          <View style={[styles.linkCol, isMobile && styles.colMobileAuto]}>
             <Text style={styles.colTitle}>Informations</Text>
             <Link href={ANCHORS.hours as Href} asChild>
               <Pressable style={styles.footerLink} accessibilityRole="link">
@@ -130,6 +130,13 @@ const styles = StyleSheet.create({
   columnsMobile: {
     flexDirection: 'column',
     gap: SPACING.lg,
+  },
+  // En colonne, `flex: n` (flexBasis 0) écrasait la hauteur des blocs et provoquait
+  // le chevauchement « Actualités » / « INFORMATIONS » à 320–393 px.
+  colMobileAuto: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
   },
   brandCol: {
     flex: 1.5,

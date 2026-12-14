@@ -53,3 +53,9 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
 
 - **Fichiers livrés :** `src/design/tokens.ts`, `src/hooks/useResponsive.ts`, `src/types/assets.d.ts`, `src/lib/assetRegistry.ts`, `src/components/ui/{AfricanFrieze,SectionHeading,ActionButton,CircularDishImage,NoReservationBanner}.tsx`, `src/components/layout/{SiteHeader,SiteFooter,PageShell}.tsx`, `app/+html.tsx`, `src/data/{types,restaurant}.ts`, 35 assets optimisés dans `assets/{brand,food,media}/`, icônes/OG dans `public/`, `tests/unit/assets-and-tokens.test.ts`.
 - **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (8/8 passés), `npm run build:web` (`dist/` statique), `npm run test:e2e` (66/66 passés sur Chromium, Firefox et WebKit).
+
+## Lot 03 — Page d'accueil complète (/), 14 décembre 2026
+
+- **Fichiers livrés :** `app/index.tsx`, `src/data/menu.ts`, `src/data/media.ts`, `src/features/home/{HomeHero,HomePromisesBar,FeaturedDishesSection,HomeMediaSections,PracticalSidebar}.tsx`, mise à jour `src/components/ui/SectionHeading.tsx` (liens externes sécurisés).
+- **Contenu & fidélité Ref 01 + 1834 :** Hero immersif avec titre display, accent script « à Dijon », CTA primaire `Découvrir notre carte` → `/carte` et `Notre histoire` → `/a-propos#histoire` ; bande d'engagements + bandeau rouge `PAS DE RÉSERVATION` ; grille 2 colonnes desktop (plats incontournables en médaillons circulaires + sections `#videos` et `#actualites` à gauche, bloc pratique sombre `Où nous trouver ?` avec adresse, horaires, téléphone, Google Maps et Instagram à droite) ; pile verticale propre sur mobile/tablette ; données structurées JSON-LD `Restaurant`.
+- **Vérification :** `npm run lint` (0 erreur), `npm run typecheck` (0 erreur), `npm test` (8/8 passés), `npm run build:web` (`dist/` statique), `npm run test:e2e` (66/66 passés sur Chromium, Firefox et WebKit).

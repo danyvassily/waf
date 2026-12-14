@@ -7,6 +7,7 @@ interface SectionHeadingProps {
   readonly subtitle?: string;
   readonly actionLabel?: string;
   readonly actionHref?: Href;
+  readonly actionExternal?: boolean;
   readonly light?: boolean;
 }
 
@@ -15,6 +16,7 @@ export function SectionHeading({
   subtitle,
   actionLabel,
   actionHref,
+  actionExternal = false,
   light = false,
 }: SectionHeadingProps) {
   return (
@@ -30,7 +32,12 @@ export function SectionHeading({
           <View style={styles.underline} />
         </View>
         {actionLabel && actionHref ? (
-          <Link href={actionHref} asChild>
+          <Link
+            href={actionHref}
+            target={actionExternal ? '_blank' : undefined}
+            rel={actionExternal ? 'noopener noreferrer' : undefined}
+            asChild
+          >
             <Pressable style={styles.actionBtn} accessibilityRole="link">
               <Text style={[styles.actionText, light && styles.actionTextLight]}>
                 {actionLabel} →

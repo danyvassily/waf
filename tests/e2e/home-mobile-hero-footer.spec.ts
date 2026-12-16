@@ -14,6 +14,41 @@ const LOT10_VIEWPORTS = [
 ] as const;
 
 test.describe('Accueil mobile — image du hero visible et bas de page sans chevauchement', () => {
+  test('actualités • photos proportionnées et liens vers la carte et les horaires', async ({
+    page,
+  }) => {
+    await page.goto('/#actualites', { waitUntil: 'networkidle' });
+    const news = page.locator('#actualites');
+    const photos = news.locator('#actualite-bissap, #actualite-veggie');
+    await expect(news).toBeInViewport();
+    await expect(photos).toHaveCount(2);
+
+    for (const width of [320, 393, 639, 640, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(() =>
+        photos.evaluateAll((images) =>
+          images.every((photo) => {
+            const frame = photo.getBoundingClientRect();
+            const image = photo.querySelector('img');
+            if (!image?.naturalWidth) return false;
+            const rect = image.getBoundingClientRect();
+            return frame.width > 100 && frame.width <= innerWidth &&
+              frame.height >= frame.width * 0.8 && frame.height <= frame.width * 1.2 &&
+              rect.width >= frame.width - 16 && rect.height >= frame.height - 16 &&
+              rect.width <= frame.width * 1.2 && rect.height <= frame.height * 1.2;
+          }),
+        ),
+      ).toBe(true);
+    }
+
+    await news.getByRole('link', { name: 'Découvrir la carte' }).click();
+    await expect(page).toHaveURL(/\/carte$/);
+    await page.goBack();
+    await page.setViewportSize({ width: 393, height: 852 });
+    await news.getByRole('link', { name: 'Horaires et accès' }).click();
+    await expect(page.locator('#horaires')).toBeInViewport();
+  });
+
   for (const vp of MOBILE_VIEWPORTS) {
     test(`image du plat visible et non assombrie à ${vp.width}px`, async ({ page }) => {
       await page.setViewportSize(vp);

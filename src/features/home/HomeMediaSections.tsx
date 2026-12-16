@@ -1,7 +1,7 @@
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Link, type Href } from 'expo-router';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { NEWS_ITEMS, VIDEO_ITEMS } from '@/data/media';
+import { HOME_NEWS, VIDEO_ITEMS } from '@/data/media';
 import { RESTAURANT_INFO } from '@/data/restaurant';
 import { COLORS, FONTS, LAYOUT, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
@@ -11,10 +11,14 @@ const WEB_THUMB_GRADIENT =
   'linear-gradient(180deg, rgba(22,14,9,0.08) 0%, rgba(22,14,9,0.22) 55%, rgba(18,11,7,0.72) 100%)';
 
 export function HomeMediaSections() {
-  const { isTiny, isMobile } = useResponsive();
+  const { width, isTiny, isMobile, isDesktop } = useResponsive();
   const videoBasis = isTiny ? '100%' : isMobile ? '47%' : '23%';
   const webMediaAttrs = Platform.OS === 'web' ? ({ dataSet: { wafMedia: 'true' } } as object) : {};
-  const webCardAttrs = Platform.OS === 'web' ? ({ dataSet: { wafCard: 'true' } } as object) : {};
+  const { feature, visit } = HOME_NEWS;
+  const tea = getAsset(feature.tea);
+  const plate = getAsset(feature.plate);
+  const stacked = width < 640;
+  const compact = isMobile || (isDesktop && width < 1200);
 
   return (
     <View style={styles.wrapper}>
@@ -89,50 +93,66 @@ export function HomeMediaSections() {
         </View>
       </View>
 
-      <View nativeID="actualites" style={styles.section}>
-        <SectionHeading
-          title="Nos dernières actualités"
-          subtitle="Nouveautés de la carte, conseils de visite et vie du restaurant à Dijon."
-        />
+      <View nativeID="actualites" style={[styles.news, isDesktop && styles.newsDesktop]}>
+        <SectionHeading title="Nos actualités" />
+        <View style={[styles.story, compact && styles.compactStory, stacked && styles.stacked]}>
+          <View style={[styles.stillLife, stacked && styles.stillLifeMobile]}>
+            <View nativeID="actualite-bissap" style={styles.tea}>
+              <Image
+                source={tea.source}
+                accessibilityLabel={tea.alt}
+                resizeMode="cover"
+                style={styles.teaPhoto}
+              />
+            </View>
+            <View nativeID="actualite-veggie" style={styles.veggie}>
+              <Image
+                source={plate.source}
+                accessibilityLabel={plate.alt}
+                resizeMode="cover"
+                style={styles.thumbImage}
+              />
+            </View>
+          </View>
+          <View style={[styles.storyText, stacked ? styles.mobileStoryText : styles.storyColumn]}>
+            <Text
+              accessibilityRole="header"
+              aria-level={3}
+              style={[styles.headline, compact && styles.compactHeadline]}
+            >
+              {feature.title}
+              {'\n'}
+              <Text style={styles.italic}>{feature.accent}</Text>
+            </Text>
+            <Text style={styles.copy}>{feature.summary}</Text>
+            <NewsLink href={feature.sourceUrl} label="Découvrir la carte" />
+          </View>
+        </View>
 
-        <View style={[styles.newsGrid, isMobile && styles.newsGridMobile]}>
-          {NEWS_ITEMS.map((news) => {
-            const asset = getAsset(news.imageId as AssetId);
-            return (
-              <Link key={news.id} href={news.sourceUrl as Href} asChild>
-                <Pressable
-                  {...webCardAttrs}
-                  accessibilityRole="link"
-                  style={StyleSheet.flatten([
-                    styles.newsCard,
-                    SHADOWS.card,
-                    !isMobile && styles.newsCardDesktop,
-                    isMobile && styles.newsCardMobile,
-                  ])}
-                >
-                  <Image
-                    source={asset.source}
-                    accessibilityLabel={asset.alt}
-                    resizeMode="cover"
-                    style={styles.newsImage}
-                  />
-                  <View style={styles.newsBody}>
-                    {news.publishedAt ? (
-                      <View style={styles.newsTagPill}>
-                        <Text style={styles.newsTag}>{news.publishedAt}</Text>
-                      </View>
-                    ) : null}
-                    <Text style={styles.newsTitle}>{news.title}</Text>
-                    <Text style={styles.newsSummary}>{news.summary}</Text>
-                    <Text style={styles.newsCta}>En savoir plus →</Text>
-                  </View>
-                </Pressable>
-              </Link>
-            );
-          })}
+        <View style={[styles.visit, stacked && styles.visitStacked]}>
+          <View style={[styles.visitText, !stacked && styles.storyColumn]}>
+            <Text accessibilityRole="header" aria-level={3} style={styles.visitTitle}>
+              {visit.title}
+            </Text>
+            <Text style={styles.visitCopy}>{visit.summary}</Text>
+          </View>
+          <NewsLink href={visit.sourceUrl} label="Horaires et accès" />
         </View>
       </View>
     </View>
+  );
+}
+
+function NewsLink({ href, label }: { href: Href; label: string }) {
+  return (
+    <Link href={href} asChild>
+      <Pressable accessibilityRole="link" accessibilityLabel={label} style={styles.newsLink}>
+        <Text style={styles.linkLabel}>{label}</Text>
+        <Text aria-hidden style={styles.arrow}>
+          →
+        </Text>
+      </Pressable>
+    </Link>
   );
 }
 
@@ -224,81 +244,73 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: COLORS.whiteWarm,
   },
-  newsGrid: {
-    flexDirection: 'row',
-    gap: SPACING.md,
-    minWidth: 0,
+  news: { minWidth: 0, gap: SPACING.lg },
+  newsDesktop: { gap: SPACING.xl, marginTop: SPACING.xs },
+  story: { flexDirection: 'row', alignItems: 'center', minWidth: 0, gap: SPACING.xl },
+  compactStory: { gap: SPACING.lg },
+  stacked: { flexDirection: 'column', alignItems: 'stretch' },
+  stillLife: { width: '48%', aspectRatio: 1.04, position: 'relative' },
+  stillLifeMobile: { width: '100%', maxWidth: 440, alignSelf: 'center', aspectRatio: 1.13 },
+  tea: { position: 'absolute', top: 0, left: 0, width: '84%', height: '90%', overflow: 'hidden' },
+  veggie: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    width: '44%',
+    aspectRatio: 1,
+    padding: 7,
+    backgroundColor: COLORS.cream,
   },
-  newsGridMobile: {
-    flexDirection: 'column',
-  },
-  newsCard: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    backgroundColor: COLORS.creamPure,
-    borderWidth: 1,
-    borderColor: COLORS.borderWarm,
-    borderRadius: RADII.lg,
-    overflow: 'hidden',
-    minWidth: 0,
-  },
-  newsCardDesktop: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 0,
-    width: 0,
-  },
-  newsImage: {
-    width: 120,
-    minHeight: 120,
-    flexGrow: 0,
-  },
-  newsCardMobile: {
-    flexGrow: 0,
-    flexShrink: 0,
-    flexBasis: 'auto',
-  },
-  newsBody: {
-    flex: 1,
-    minWidth: 160,
-    padding: SPACING.md,
-    gap: 8,
-  },
-  newsTagPill: {
-    alignSelf: 'flex-start',
-    backgroundColor: COLORS.creamCard,
-    borderWidth: 1,
-    borderColor: COLORS.borderWarm,
-    borderRadius: RADII.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-  },
-  newsTag: {
-    fontFamily: FONTS.sans,
-    fontSize: 10,
-    fontWeight: '800',
-    letterSpacing: 1.1,
-    textTransform: 'uppercase',
-    color: COLORS.orangeTextOnCream,
-  },
-  newsTitle: {
+  // Décentrer le verre pour garder son bord visible derrière le détail de l’assiette.
+  teaPhoto: { position: 'absolute', width: '113%', height: '113%', left: '-13%', top: '-13%' },
+  storyText: { gap: SPACING.md, alignItems: 'flex-start', minWidth: 0 },
+  mobileStoryText: { width: '100%', maxWidth: 440, alignSelf: 'center' },
+  storyColumn: { flex: 1, minWidth: 0 },
+  headline: {
+    fontSize: 44,
+    lineHeight: 52,
     fontFamily: FONTS.serif,
-    fontSize: 18,
-    lineHeight: 23,
     fontWeight: '700',
+    letterSpacing: -1.3,
     color: COLORS.inkPrimary,
   },
-  newsSummary: {
-    fontFamily: FONTS.sans,
-    fontSize: 13,
-    lineHeight: 20,
-    color: COLORS.inkSecondary,
+  compactHeadline: { fontSize: 36, lineHeight: 43 },
+  italic: { fontStyle: 'italic', fontWeight: '600', color: COLORS.redLink },
+  copy: { fontFamily: FONTS.sans, fontSize: 16, lineHeight: 25, color: COLORS.inkSecondary },
+  visit: {
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderWarm,
+    paddingTop: SPACING.xl,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: SPACING.md,
   },
-  newsCta: {
-    fontFamily: FONTS.sans,
-    fontSize: 13,
+  visitStacked: {
+    paddingTop: SPACING.lg,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: SPACING.xs,
+  },
+  visitText: { gap: 5 },
+  visitTitle: {
+    fontFamily: FONTS.serif,
     fontWeight: '700',
-    color: COLORS.redLink,
-    marginTop: 2,
+    fontSize: 23,
+    lineHeight: 30,
+    color: COLORS.inkPrimary,
   },
+  visitCopy: { fontFamily: FONTS.sans, fontSize: 15, lineHeight: 23, color: COLORS.inkSecondary },
+  newsLink: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: LAYOUT.minTouchTarget,
+    gap: 12,
+    paddingRight: 4,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.redLink,
+  },
+  linkLabel: { fontFamily: FONTS.sans, fontWeight: '700', fontSize: 14, color: COLORS.redLink },
+  arrow: { fontSize: 21, lineHeight: 23, color: COLORS.redLink },
 });

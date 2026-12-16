@@ -34,14 +34,12 @@ const GLOBAL_WEB_STYLES = `
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
-  [data-waf-card="true"] {
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
-    will-change: transform;
+  #actualites a:is(:hover, :focus-visible) {
+    box-shadow: inset 0 -1px 0 #9E2A1C;
   }
-  [data-waf-card="true"]:hover {
-    transform: translateY(-3px);
-    border-color: #E47B28;
-    box-shadow: 0 14px 30px rgba(22, 14, 9, 0.11);
+  @media (prefers-reduced-motion: no-preference) {
+    #actualites a:is(:hover, :focus-visible) > :last-child { transform: translateX(4px); }
+    #actualites a > :last-child { transition: transform 160ms ease; }
   }
   [data-waf-media="true"] {
     transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;

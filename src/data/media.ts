@@ -1,3 +1,4 @@
+import { ANCHORS, ROUTES } from '@/lib/routes';
 import type { MediaItem } from './types';
 
 export const VIDEO_ITEMS: readonly MediaItem[] = [
@@ -39,25 +40,19 @@ export const VIDEO_ITEMS: readonly MediaItem[] = [
   },
 ] as const;
 
-export const NEWS_ITEMS: readonly MediaItem[] = [
-  {
-    id: 'news-afro-veggie',
-    type: 'news',
-    title: 'Assiette Afro Veggie & Bubble Teas maison',
+export const HOME_NEWS = {
+  feature: {
+    title: 'Afro Veggie',
+    accent: '& bubble teas',
     summary:
-      'Découvrez notre assiette 100 % végétarienne (riz, alloco, légumes et sauce au choix) ainsi que nos bubble teas au bissap et au gingembre maison.',
-    sourceUrl: '/carte',
-    imageId: 'food-bubble-tea-bissap',
-    publishedAt: 'À la carte',
+      'Riz, alloco, légumes et sauce au choix pour l’assiette végétarienne. Et pour le bubble tea maison, bissap ou gingembre ?',
+    sourceUrl: ROUTES.menu,
+    tea: 'food-bubble-tea-bissap',
+    plate: 'food-afro-veggie',
   },
-  {
-    id: 'news-accueil-sans-reservation',
-    type: 'news',
-    title: 'Accueil direct sans réservation à Dijon',
-    summary:
-      'Nous vous accueillons du mardi au dimanche au 64 rue d’Auxonne, sans réservation préalable, sur place ou à emporter.',
-    sourceUrl: '/a-propos#horaires',
-    imageId: 'food-yassa-poulet',
-    publishedAt: 'Infos pratiques',
+  visit: {
+    title: 'Sans réservation',
+    summary: 'Du mardi au dimanche, sur place ou à emporter.',
+    sourceUrl: ANCHORS.hours,
   },
-] as const;
+} as const;

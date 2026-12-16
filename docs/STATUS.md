@@ -140,3 +140,11 @@ Sur `feature/rnw-handoff`, après `ef30b93`. Dany a confirmé les droits de diff
 - Contrôles locaux sur le dernier export avec `npm run typecheck`, `npm run lint`, `npm test` (18 réussites), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (196 réussites, 2 mesures CLS réservées à Chromium ignorées sous Firefox et WebKit) et `npm run qa:capture` (13 captures validées). Le fichier `tests/e2e/menu-layout.spec.ts` vérifie notamment les dimensions du texte après chacun des dix filtres, le retour aux catégories, le clavier, les gestes et le défilement. Les assertions sur les ancres contrôlent désormais leur présence dans la zone visible.
 - Vérification complémentaire dans Chrome sur 37 largeurs de 320 à 3 384 px, avec ouverture des 43 fiches à 320, 393 et 1 280 px. Relecture indépendante du rendu et des tests. Captures et rapport de test conservés localement. Aucun test sur un appareil physique ni appel réel.
 - Avant mise en ligne publique, faire confirmer les horaires du vendredi au dimanche et compléter les mentions d’identification du restaurant. Les photos qui manquent restent à fournir, notamment un cliché distinct des pastels à la viande.
+
+## 16 décembre 2026 — Actualités de l’accueil
+
+Après la version `8818b59`, la rubrique `/#actualites` reprend la proposition sur fond crème. Elle rapproche les photos du bubble tea au bissap et de l’assiette Afro Veggie. Les informations de visite disposent d’une ligne distincte avec un lien vers les horaires. La carte et les coordonnées restent inchangées.
+
+- Relecture indépendante et contrôle visuel des formats ordinateur et mobile. Le nouveau test exerce les deux liens et vérifie le cadrage des photos sur sept largeurs entre 320 et 1 440 px.
+- Vérifications locales réussies avec `npm run typecheck`, `npm run lint`, `npm test` (18 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (199 réussites et 2 mesures CLS spécifiques à Chromium ignorées sur les autres moteurs) et `npm run qa:capture` (13 captures). Les deux exports locaux ont été comparés et sont identiques. Les écrans mobiles ont été simulés.
+- Après publication, contrôler dans Vercel la révision affectée à `waf-west-africa.vercel.app`.

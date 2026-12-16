@@ -38,6 +38,25 @@ describe('menu catalog contract', () => {
     expect(pastelsViande?.imageId).toBeUndefined();
   });
 
+  it('uses the correct rice, vegetables and olives for each recipe', () => {
+    const description = (id: string) => MENU_ITEMS.find((item) => item.id === id)?.description;
+    for (const id of ['thieb-rouge-poulet', 'thieb-rouge-boeuf']) {
+      expect(description(id)).toContain('riz cassé rouge');
+    }
+    expect(description('thieb-blanc-poisson')).toContain('riz cassé blanc');
+    for (const id of ['thieb-rouge-poulet', 'thieb-rouge-boeuf', 'thieb-blanc-poisson']) {
+      expect(description(id)).toMatch(/chou.*carottes/);
+    }
+    for (const id of ['mafe-poulet', 'mafe-boeuf', 'yassa-poulet']) {
+      expect(description(id)).toContain('riz blanc parfumé');
+      expect(description(id)).not.toMatch(/chou|carotte/i);
+    }
+    const withOlives = MENU_ITEMS.filter((item) => item.description?.includes('olives'));
+    expect(withOlives.map((item) => item.id)).toEqual(['yassa-poulet']);
+    expect(description('degue')).toMatch(/mil.*yaourt/);
+    expect(description('degue')).not.toMatch(/olive|coco/i);
+  });
+
   it('exposes featured dishes and formats euro prices cleanly', () => {
     expect(FEATURED_MENU_ITEMS.length).toBeGreaterThanOrEqual(4);
     expect(formatPrice(1400)).toBe('14 € 00');

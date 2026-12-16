@@ -26,6 +26,9 @@ test.describe('Accueil mobile — image du hero visible et bas de page sans chev
       expect(box!.width).toBeGreaterThanOrEqual(vp.width - 1);
       expect(box!.height).toBeGreaterThanOrEqual(200);
 
+      const orderLink = page.getByRole('link', { name: 'Commander au 03 80 51 30 55' });
+      await expect(orderLink).toBeInViewport({ ratio: 1 });
+
       // L'image est réellement chargée et utilise la photo du hero desktop.
       const img = band.locator('img').first();
       await expect(img).toBeVisible();

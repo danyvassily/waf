@@ -1,6 +1,7 @@
 import { Image, Platform, StyleSheet, Text, View } from 'react-native';
 import { ActionButton } from '@/components/ui/ActionButton';
-import { MENU_TAGLINE } from '@/data/menu';
+import { OrderButton } from '@/components/ui/OrderButton';
+import { ORDER_INSTRUCTIONS } from '@/data/restaurant';
 import { COLORS, FONTS, LAYOUT, RADII, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 import { getAsset } from '@/lib/assetRegistry';
@@ -18,30 +19,33 @@ const WEB_MOBILE_IMAGE_FADE =
 // Le plat occupe la partie droite de la photo (centre ≈ 73 % en x, ratio 1440×612).
 // On dimensionne l'image à la hauteur du bandeau et on la décale pour centrer le plat,
 // de façon portable (react-native-web rend <Image> en background-image : objectPosition inopérant).
-const MOBILE_BAND_HEIGHT = 240;
 const HERO_RATIO = 1440 / 612;
 const DISH_CENTER_X = 0.73;
 
-export function getMobileHeroImageFrame(viewportWidth: number): { width: number; left: number } {
-  const width = Math.max(viewportWidth, Math.round(MOBILE_BAND_HEIGHT * HERO_RATIO));
+export function getMobileHeroImageFrame(viewportWidth: number, height = 240) {
+  const width = Math.max(viewportWidth, Math.round(height * HERO_RATIO));
   const left = Math.min(0, Math.max(viewportWidth - width, viewportWidth / 2 - width * DISH_CENTER_X));
-  return { width, left };
+  return { width, left, height };
 }
 
 export function HomeHero() {
   const { width, isTiny, isMobile, isTablet, containerPadding } = useResponsive();
   const hero = getAsset('hero-west-africa');
-  const mobileFrame = getMobileHeroImageFrame(width);
+  const mobileFrame = getMobileHeroImageFrame(width, isTiny ? 200 : 240);
 
   return (
     <View style={[styles.heroOuter, isMobile ? styles.heroMobile : styles.heroDesktop]}>
       {isMobile ? (
-        <View key="hero-mobile-band" testID="hero-dish-image" style={styles.mobileImageBand}>
+        <View
+          key="hero-mobile-band"
+          testID="hero-dish-image"
+          style={[styles.mobileImageBand, { height: mobileFrame.height }]}
+        >
           <Image
             source={hero.source}
             accessibilityLabel={hero.alt}
             resizeMode="cover"
-            style={[styles.mobileImage, { width: mobileFrame.width, left: mobileFrame.left }]}
+            style={[styles.mobileImage, mobileFrame]}
           />
           <View
             accessible={false}
@@ -82,10 +86,10 @@ export function HomeHero() {
       )}
 
       <View style={[styles.heroInner, { paddingHorizontal: containerPadding }]}>
-        <View style={styles.copyBlock}>
+        <View style={[styles.copyBlock, isTiny && styles.copyBlockTiny]}>
           <View style={styles.eyebrowPill}>
             <View style={styles.eyebrowDot} accessible={false} />
-            <Text style={styles.eyebrow}>CUISINE OUEST-AFRICAINE · DIJON</Text>
+            <Text style={styles.eyebrow}>WEST AFRICA · DIJON</Text>
           </View>
           <Text
             accessibilityRole="header"
@@ -97,21 +101,22 @@ export function HomeHero() {
               isTiny && styles.titleTiny,
             ]}
           >
-            Les saveurs de l&apos;Afrique de l&apos;Ouest
+            Afro Street Food
           </Text>
           <View style={styles.scriptRow}>
             <Text style={[styles.scriptAccent, isMobile && styles.scriptAccentMobile]}>
-              à Dijon
+              Fait maison
             </Text>
             <View style={styles.scriptAccentLine} accessible={false}>
               <View style={styles.scriptUnderline} />
               <View style={styles.scriptUnderlineGold} />
             </View>
           </View>
-          <Text style={[styles.lead, isMobile && styles.leadMobile]}>{MENU_TAGLINE}</Text>
+          <Text style={[styles.lead, isMobile && styles.leadMobile]}>{ORDER_INSTRUCTIONS}</Text>
 
           <View style={styles.ctaRow}>
-            <ActionButton label="Découvrir notre carte →" href={ROUTES.menu} variant="primary" />
+            <OrderButton />
+            <ActionButton label="Découvrir notre carte →" href={ROUTES.menu} variant="darkOutline" />
             <ActionButton
               label="Notre histoire"
               href={ANCHORS.story as Href}
@@ -143,12 +148,10 @@ const styles = StyleSheet.create({
   mobileImage: {
     position: 'absolute',
     top: 0,
-    height: MOBILE_BAND_HEIGHT,
   },
   mobileImageBand: {
     width: '100%',
-    height: MOBILE_BAND_HEIGHT,
-    marginBottom: SPACING.md,
+    marginBottom: SPACING.sm,
     overflow: 'hidden',
     backgroundColor: COLORS.headerBg,
   },
@@ -162,9 +165,12 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   copyBlock: {
-    maxWidth: 640,
+    maxWidth: 680,
     gap: SPACING.sm,
     minWidth: 0,
+  },
+  copyBlockTiny: {
+    gap: SPACING.xs,
   },
   eyebrowPill: {
     alignSelf: 'flex-start',
@@ -253,6 +259,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   leadMobile: {
+    marginTop: 0,
     fontSize: 15,
     lineHeight: 23,
   },
@@ -260,6 +267,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: SPACING.sm,
-    marginTop: SPACING.sm,
+    marginTop: SPACING.xs,
   },
 });

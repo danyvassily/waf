@@ -117,9 +117,13 @@ test.describe('WAF LOT 06 — Full 21-viewport responsive matrix & interactive s
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/carte', { waitUntil: 'networkidle' });
 
-    await page.getByText('Thieb rouge poulet').first().click();
+    await page.getByText('Thiéb rouge poulet').first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('link', { name: /Commander au/ })).toHaveAttribute(
+      'href',
+      'tel:+33380513055',
+    );
 
     const overflow = await page.evaluate(() => ({
       sw: document.documentElement.scrollWidth,

@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ActionButton } from '@/components/ui/ActionButton';
+import { OrderButton } from '@/components/ui/OrderButton';
 import { AfricanFrieze } from '@/components/ui/AfricanFrieze';
 import { CircularDishImage } from '@/components/ui/CircularDishImage';
-import { formatPrice, MENU_CATEGORIES } from '@/data/menu';
+import { useResponsive } from '@/hooks/useResponsive';
+import { MENU_CATEGORIES } from '@/data/menu';
 import type { MenuItem } from '@/data/types';
 import { COLORS, FONTS, LAYOUT, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import type { AssetId } from '@/lib/assetRegistry';
@@ -16,6 +18,7 @@ interface MenuDetailModalProps {
 }
 
 export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
+  const { isMobile, isTiny } = useResponsive();
   const openerRef = useRef<{ focus?: () => void } | null>(null);
   const closeButtonRef = useRef<{ focus?: () => void } | null>(null);
   const webBackdropAttrs =
@@ -65,6 +68,7 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
       animationType="fade"
       onRequestClose={onClose}
       accessibilityViewIsModal
+      aria-label={item.name}
     >
       <View {...webBackdropAttrs} style={styles.backdrop}>
         <Pressable
@@ -73,12 +77,7 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
           accessibilityLabel="Fermer la fiche plat"
           accessibilityRole="button"
         />
-        <View
-          style={[styles.dialog, SHADOWS.cardStrong]}
-          role="dialog"
-          aria-modal={true}
-          aria-label={item.name}
-        >
+        <View style={[styles.dialog, SHADOWS.cardStrong]}>
           <AfricanFrieze height={8} />
           <ScrollView contentContainerStyle={styles.dialogContent}>
             <View style={styles.topBar}>
@@ -100,8 +99,8 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
               {item.imageId ? (
                 <CircularDishImage
                   imageId={item.imageId as AssetId}
-                  size={156}
-                  ringColor={COLORS.menuOrange}
+                  size={isTiny ? 84 : isMobile ? 112 : 156}
+                  ringColor={COLORS.white}
                 />
               ) : null}
               <View style={styles.titleCol}>
@@ -109,7 +108,9 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
                   {item.name}
                 </Text>
                 <View style={styles.pricePill}>
-                  <Text style={styles.priceText}>{formatPrice(item.priceCents)}</Text>
+                  <Text style={styles.priceText}>
+                    {(item.priceCents / 100).toFixed(2).replace('.', ',')} €
+                  </Text>
                 </View>
                 {item.isVegetarian ? (
                   <View style={styles.vegPill}>
@@ -133,8 +134,7 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
               <View style={styles.infoBox}>
                 <Text style={styles.infoBoxTitle}>Allergènes &amp; ingrédients</Text>
                 <Text style={styles.infoBoxBody}>
-                  Préparé chaque jour sur place. Pour toute allergie ou intolérance, demandez la
-                  fiche allergènes complète au comptoir.
+                  En cas d’allergie ou d’intolérance, appelez-nous avant de commander.
                 </Text>
               </View>
             )}
@@ -142,13 +142,13 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
             {item.imageNote ? <Text style={styles.noteText}>{item.imageNote}</Text> : null}
 
             <View style={styles.actionsRow}>
+              <OrderButton />
               <ActionButton
                 label="Horaires &amp; accès à Dijon"
                 href={ANCHORS.hours as Href}
                 onPress={onClose}
-                variant="primary"
+                variant="creamOutline"
               />
-              <ActionButton label="Fermer" onPress={onClose} variant="creamOutline" />
             </View>
           </ScrollView>
         </View>
@@ -169,10 +169,8 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 560,
     maxHeight: '90%',
-    backgroundColor: COLORS.creamPure,
-    borderRadius: RADII.lg,
-    borderWidth: 1.5,
-    borderColor: COLORS.goldHairline,
+    backgroundColor: COLORS.white,
+    borderRadius: RADII.sm,
     overflow: 'hidden',
   },
   dialogContent: {
@@ -221,28 +219,28 @@ const styles = StyleSheet.create({
   },
   titleCol: {
     flex: 1,
-    minWidth: 180,
+    minWidth: 120,
     gap: SPACING.xs,
   },
   title: {
-    fontFamily: FONTS.serif,
-    fontSize: 28,
-    lineHeight: 33,
+    fontFamily: '"DIN Condensed", ' + FONTS.display,
+    textTransform: 'uppercase',
+    fontSize: 30,
+    lineHeight: 34,
     fontWeight: '700',
     color: COLORS.inkPrimary,
   },
   pricePill: {
     alignSelf: 'flex-start',
-    backgroundColor: COLORS.brownDark,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-    borderRadius: RADII.pill,
+    backgroundColor: COLORS.menuOrange,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
   },
   priceText: {
     fontFamily: FONTS.sans,
     fontSize: 16,
     fontWeight: '800',
-    color: COLORS.goldAccent,
+    color: COLORS.inkPrimary,
   },
   vegPill: {
     alignSelf: 'flex-start',
@@ -266,11 +264,9 @@ const styles = StyleSheet.create({
     color: COLORS.inkPrimary,
   },
   infoBox: {
-    backgroundColor: COLORS.creamCard,
-    borderWidth: 1,
-    borderColor: COLORS.borderWarm,
-    borderRadius: RADII.sm,
-    padding: SPACING.sm,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderWarm,
+    paddingTop: SPACING.sm,
     gap: 4,
   },
   infoBoxTitle: {

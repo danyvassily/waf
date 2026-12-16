@@ -16,6 +16,65 @@ const EXPECTED_FOUNDERS_COPY =
   "Chers amis, derrière chaque plat que vous dégustez chez WEST AFRICA, il y a l'histoire de deux jeunes passionnés de Dijon : Ibrahim et Jean-Brice. Ils ont voulu partager avec vous les saveurs authentiques et riches de l'Afrique de l'Ouest, qu'ils affectionnent tant. En créant ce lieu chaleureux, ils avaient en tête de vous offrir bien plus qu'un simple repas, mais une véritable expérience culinaire. Chaque bouchée est préparée avec soin pour vous faire voyager, et c'est un plaisir pour eux de vous accueillir jour après jour. Alors, installez-vous et laissez-vous guider par leurs passions et découvertes.";
 
 test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => {
+  test('orders by phone on every page and keeps email for other enquiries', async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 852 });
+    for (const route of ROUTES) {
+      await page.goto(route);
+      const phoneLinks = page.locator('a[href^="tel:"]');
+      await expect(phoneLinks.first()).toBeVisible();
+      expect(await phoneLinks.count()).toBeGreaterThanOrEqual(2);
+      for (const link of await phoneLinks.all()) {
+        await expect(link).toHaveAttribute('href', 'tel:+33380513055');
+      }
+      await expect(page.getByRole('main')).toContainText(/livraison indépendante/i);
+      if (route === '/a-propos') {
+        await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute(
+          'href',
+          'mailto:Westafrica224@gmail.com',
+        );
+      } else {
+        await expect(page.getByRole('link', { name: 'Commander au 03 80 51 30 55' })).toBeVisible();
+      }
+    }
+  });
+
+  test('keeps both menu panels interactive and filterable on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 393, height: 852 });
+    await page.goto('/carte', { waitUntil: 'networkidle' });
+    const dishes = page.getByRole('button', { name: /Voir les ingrédients/ });
+    await expect(dishes).toHaveCount(43);
+    await expect(dishes.first()).toHaveAccessibleName(/^Yassa poulet/);
+    const labels = await dishes.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('aria-label')),
+    );
+    expect(new Set(labels).size).toBe(labels.length);
+    await expect(page.locator('#carte [data-part="spread"]')).toHaveCount(2);
+    const yassa = dishes.first();
+    expect(await yassa.locator('img').evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(
+      550,
+    );
+    await yassa.click();
+    const detail = page.getByRole('dialog');
+    await expect(detail).toHaveAccessibleName('Yassa poulet');
+    await expect(detail).toContainText('olives');
+    await expect(detail).toContainText('riz blanc parfumé');
+    await expect(detail).not.toContainText(/chou|carotte/);
+    await page.keyboard.press('Escape');
+    await expect(detail).toHaveCount(0);
+
+    const filter = page.getByRole('checkbox', { name: 'Végétarien' });
+    await filter.click();
+    await expect(filter).toBeChecked();
+    await expect(page.getByRole('button', { name: /^Yassa poulet/ })).toHaveCount(0);
+    await filter.click();
+    await page.getByRole('button', { name: /Toute la carte/ }).click();
+    await page.getByRole('tab', { name: 'Desserts', exact: true }).click();
+    await expect(dishes).toHaveCount(5);
+    await page.getByRole('button', { name: /^Dégué/ }).click();
+    await expect(detail).toContainText('mil et yaourt');
+    await expect(detail).not.toContainText(/olive|coco/i);
+  });
+
   test('navigates across the three commercial routes, anchors, back button, and 404 without errors', async ({
     page,
   }) => {
@@ -30,11 +89,11 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.getByText('Découvrir notre carte').first().click();
     await expect(page).toHaveURL(/\/carte$/);
     await expect(page.getByText('NOTRE CARTE', { exact: true })).toBeVisible();
-    await expect(page.getByText('Thieb rouge poulet')).toBeVisible();
+    await expect(page.getByText('Thiéb rouge poulet')).toBeVisible();
 
     await page.getByRole('tab', { name: 'Bubble Tea' }).click();
     await expect(page.getByText('Bubble Tea Bissap')).toBeVisible();
-    await expect(page.getByText('Thieb rouge poulet')).toHaveCount(0);
+    await expect(page.getByText('Thiéb rouge poulet')).toHaveCount(0);
 
     await page.getByText('Bubble Tea Bissap').click();
     await expect(page.getByText('Fermer les détails du plat')).toHaveCount(0);

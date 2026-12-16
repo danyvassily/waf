@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import type { Href } from 'expo-router';
+import { Link, type Href } from 'expo-router';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { RESTAURANT_INFO } from '@/data/restaurant';
@@ -14,15 +14,15 @@ export function ContactAndLegalSection() {
       <View nativeID="contact" style={styles.section}>
         <SectionHeading
           title="Contact &amp; réseaux"
-          subtitle="Pour toute question sur la carte, les allergènes ou nos plats du jour, contactez-nous directement."
+          subtitle="Pour commander ou organiser une livraison, appelez directement le restaurant."
         />
 
         <View style={[styles.contactGrid, !isDesktop && styles.contactGridStacked]}>
           <View style={[styles.contactCard, SHADOWS.card, !isDesktop && styles.contactCardStacked]}>
-            <Text style={styles.contactKicker}>TÉLÉPHONE</Text>
+            <Text style={styles.contactKicker}>COMMANDES PAR TÉLÉPHONE</Text>
             <Text style={styles.contactValue}>{RESTAURANT_INFO.phone}</Text>
             <Text style={styles.contactHint}>
-              Ligne directe du restaurant aux horaires d&apos;ouverture (mardi au dimanche).
+              {RESTAURANT_INFO.deliveryTerms}
             </Text>
             <ActionButton
               label="Appeler le restaurant"
@@ -60,6 +60,12 @@ export function ContactAndLegalSection() {
             />
           </View>
         </View>
+        <Text style={styles.contactHint}>
+          Pour les autres demandes, écrivez-nous à{' '}
+          <Link href={`mailto:${RESTAURANT_INFO.email}`} style={styles.email}>
+            {RESTAURANT_INFO.email}
+          </Link>
+        </Text>
       </View>
 
       <View style={[styles.legalGrid, !isDesktop && styles.legalGridStacked]}>
@@ -171,6 +177,11 @@ const styles = StyleSheet.create({
     lineHeight: 28,
     fontWeight: '700',
     color: COLORS.inkPrimary,
+  },
+  email: {
+    color: COLORS.orangeTextOnCream,
+    fontWeight: '700',
+    textDecorationLine: 'underline',
   },
   contactHint: {
     fontFamily: FONTS.sans,

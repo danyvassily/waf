@@ -75,7 +75,7 @@ export function HoursAndAccessSection() {
           <View style={styles.infoList}>
             <View style={styles.infoRow}>
               <Text style={styles.infoDot}>●</Text>
-              <Text style={styles.infoItem}>Service sur place et plats à emporter</Text>
+              <Text style={styles.infoItem}>Sur place, à emporter ou en livraison indépendante par téléphone</Text>
             </View>
             <View style={styles.infoRow}>
               <Text style={styles.infoDot}>●</Text>

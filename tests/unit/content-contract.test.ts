@@ -16,11 +16,12 @@ describe('content & restaurant data contract', () => {
     expect(RESTAURANT_INFO.foundersStory).toBe(paragraph);
   });
 
-  it('exposes only verified public Dijon details and never invents an unverified email', () => {
+  it('uses the flyer phone number and the supplied contact email', () => {
     expect(RESTAURANT_INFO.address).toBe("64 rue d'Auxonne, 21000 Dijon");
-    expect(RESTAURANT_INFO.phone).toBe('09 52 25 91 98');
+    expect(RESTAURANT_INFO.phone).toBe('03 80 51 30 55');
+    expect(RESTAURANT_INFO.phoneHref).toBe('tel:+33380513055');
     expect(RESTAURANT_INFO.hours.length).toBeGreaterThanOrEqual(5);
-    expect(RESTAURANT_INFO.email).toBeUndefined();
+    expect(RESTAURANT_INFO.email).toBe('Westafrica224@gmail.com');
     expect(RESTAURANT_INFO.reservationPolicyTitle).toBe('PAS DE RÉSERVATION');
     expect(RESTAURANT_INFO.verifiedAt).toBe('2026-12-14');
   });

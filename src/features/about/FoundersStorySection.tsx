@@ -54,7 +54,7 @@ export function FoundersStorySection() {
             <View style={styles.bannerCaption}>
               <Text style={styles.bannerCaptionTitle}>WEST AFRICA · AFRO STREET FOOD</Text>
               <Text style={styles.bannerCaptionSub}>
-                Saveurs d&apos;Afrique de l&apos;Ouest préparées chaque jour à Dijon
+                Des plats faits maison à Dijon
               </Text>
             </View>
           </View>

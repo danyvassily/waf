@@ -119,3 +119,13 @@ Périmètre réduit à trois pages commerciales : /, /carte, /a-propos. Texte fo
 - **Couverture :** tests unitaires SEO pour titres/descriptions distincts, JSON-LD valide, `noindex, nofollow` 404 et échappement de `<`; E2E HTML brut sans JavaScript, DOM hydraté, navigation client et `pageerror` sur Chromium, Firefox et WebKit.
 - **Résultats finaux :** `npm run lint` 0 erreur ; `npm run typecheck` 0 erreur ; `npm test` 6 fichiers, 17/17 tests ; `rm -rf dist && npm run build:web` export réussi, 4 fichiers SEO injectés et `dist/404.html` copié ; `npm run test:e2e` 157 passés, 2 skipped (tests CLS limités à Chromium), 0 échec sur Chromium, Firefox et WebKit.
 - **Limites :** navigateurs Playwright validés, aucun appareil physique testé ; aucun secret, média privé ou donnée commerciale supplémentaire ajouté.
+
+## 16 décembre 2026 — Retours du restaurant et carte interactive
+
+La version vérifiée part du commit `e0ec933` sur la branche existante `feature/rnw-handoff`. Le projet Vercel `waf-west-africa` est indépendant du dépôt GitHub.
+
+- L’accueil présente Afro Street Food, le fait maison et la livraison indépendante par téléphone. Le bouton d’appel utilise le numéro de MENU-02. L’e-mail de contact fourni sert aux autres demandes.
+- Le vocal précise que le chou et les carottes accompagnent les trois thiébs. Le poulet et le bœuf sont au riz cassé rouge, le poisson au riz cassé blanc. Les deux mafés et le yassa sont servis avec du riz blanc parfumé selon la précision de Dany. Les olives concernent uniquement le yassa. Le dégué est décrit au mil et au yaourt.
+- Les deux visuels fournis le 16 décembre déterminent la disposition de la carte. Les 43 articles restent interactifs. Sur téléphone, les volets se suivent et les filtres de catégories se déplient. Les sources sont consignées dans `assets/MANIFEST.md`.
+- Vérifications locales réussies avec `npm run lint`, `npm run typecheck`, `npm test` (18 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (163 réussites, 2 mesures CLS spécifiques à Chromium ignorées sur les autres moteurs) et `npm run qa:capture` (13 captures validées dans `qa-screenshots/manifest.json`). Revue du rendu sur ordinateur et mobile simulé. Aucun appareil physique, appel réel ou test de référence pixel par pixel. Le script test:visual ne contient pas de test visuel dédié.
+- À vérifier avant publication avec le restaurant, notamment la fermeture du vendredi au dimanche (23 h reprise du site, minuit sur MENU-02), les photos manquantes et l’autorisation de diffusion. Prix et horaires du site conservés. Les autres réserves de recette antérieures restent ouvertes.

@@ -14,8 +14,10 @@ export function CircularDishImage({
   ringColor = COLORS.orangeCta,
 }: CircularDishImageProps) {
   const asset = getAsset(imageId);
-  const radius = size / 2;
-  const innerSize = size - 8;
+  // Les petites vignettes du flyer restent à leur taille native dans la fiche.
+  const innerSize = Math.min(size - 8, asset.width, asset.height);
+  const diameter = innerSize + 8;
+  const radius = diameter / 2;
 
   return (
     <View
@@ -23,8 +25,8 @@ export function CircularDishImage({
         styles.ring,
         SHADOWS.dish,
         {
-          width: size,
-          height: size,
+          width: diameter,
+          height: diameter,
           borderRadius: radius,
           borderColor: ringColor,
         },

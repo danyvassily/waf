@@ -6,8 +6,8 @@ import { useResponsive } from '@/hooks/useResponsive';
 const PROMISES = [
   {
     symbol: '♨',
-    title: 'Cuisine ouest-africaine',
-    subtitle: 'Des plats traditionnels et savoureux',
+    title: 'Fait maison',
+    subtitle: 'Dans notre cuisine à Dijon',
   },
   {
     symbol: '✦',
@@ -16,8 +16,8 @@ const PROMISES = [
   },
   {
     symbol: '♡',
-    title: 'Ambiance conviviale',
-    subtitle: 'Un lieu chaleureux et familial à Dijon',
+    title: 'Livraison indépendante',
+    subtitle: 'Sur simple appel au restaurant',
   },
 ] as const;
 

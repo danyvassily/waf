@@ -38,8 +38,7 @@ export default function NotFoundPage() {
         <View style={[styles.body, { paddingHorizontal: containerPadding }]}>
           <View style={[styles.card, SHADOWS.card]}>
             <Text style={styles.bodyText}>
-              Retrouvez toute la cuisine ouest-africaine de WEST AFRICA à Dijon depuis notre page
-              d&apos;accueil, notre carte ou nos informations pratiques.
+              Retrouvez l’Afro Street Food de West Africa à Dijon sur notre page d’accueil ou consultez notre carte.
             </Text>
             <View style={styles.actions}>
               <ActionButton label="Accueil" href={ROUTES.home} variant="primary" />

@@ -32,7 +32,7 @@ export function SiteFooter() {
               </View>
             </View>
             <Text style={styles.tagline}>
-              Cuisine ouest-africaine authentique, généreuse et faite maison à Dijon.
+              Plats faits maison à Dijon. Commandes et livraison indépendante par téléphone.
             </Text>
             <Text style={styles.addressLine}>{RESTAURANT_INFO.address}</Text>
             <Link href={RESTAURANT_INFO.phoneHref as Href} asChild>
@@ -41,7 +41,7 @@ export function SiteFooter() {
                 style={StyleSheet.flatten([styles.inlineLink])}
                 accessibilityRole="link"
               >
-                <Text style={styles.phoneText}>Tél. {RESTAURANT_INFO.phone}</Text>
+                <Text style={styles.phoneText}>Appeler le {RESTAURANT_INFO.phone}</Text>
               </Pressable>
             </Link>
           </View>

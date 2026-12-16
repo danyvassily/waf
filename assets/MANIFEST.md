@@ -1,6 +1,6 @@
 # Registre des médias
 
-> **Statut de publication :** aucun binaire média n'est publié dans ce dépôt public à ce stade. Toutes les ressources ci-dessous sont inventoriées depuis le poste local autorisé (hors dépôt) et restent soumises à la confirmation explicite des droits de diffusion publique par Dany.
+> Les sections 1 à 5 décrivent l’inventaire initial du restaurant. La section 6 précise les médias intégrés au site le 16 décembre 2026.
 
 ## 1. Références visuelles et cartes de menu fournies
 
@@ -85,3 +85,19 @@
 2. **Doublon logo historique :** `logo-deploye.jpg` et `logo-source.jpg` ont la même empreinte (`54d46cabbe0b6ae283027a56944544616c188de3aff0ba97d80743c143c0cc00`).
 3. **Plats sans JPEG individuel dans `Photos West Africa` :** `Mafé Poulet`, `Attiéké Poulet`, `Thiéb Blanc Poisson` et `Afro Veggie` figurent sur les affiches `MENU-01`/`MENU-02` mais n'ont pas de fichier dédié dans les 30 JPEGs (dans FigCraft, ils proviennent de recadrages des affiches sources). À compléter ou valider avant LOT 04.
 4. **Droit de diffusion :** aucune photo/vidéo/logo n'est copié dans `assets/` du dépôt public tant que Dany n'a pas confirmé les droits de publication sur `github.com/danyvassily/waf`.
+
+## 6. Médias de la carte du 16 décembre 2026
+
+Les deux volets MENU-01 et MENU-02 sont repris à l’identique dans `public/carte-plats.jpg` et `public/carte-saveurs.jpg`. Les coordonnées de cadrage de `FlyerPhoto.tsx` et la feuille `carte.css` isolent les motifs, quelques vignettes et la composition de couverture. Les noms, prix et ingrédients sont des données de la carte. Ces deux JPEG complets font partie des fichiers statiques du site.
+
+Les 30 fichiers de la section 4 correspondent à 29 photos distinctes en 550 × 550 px. Leurs empreintes correspondent aux fichiers JPEG locaux dans `assets/food`. L’image des pastels déjà associée au thon reste affectée au thon. La vignette viande hachée provient de la case correspondante de MENU-01, en attendant une photo distincte. Les vignettes suivantes servent notamment aux fiches en attendant les originaux. Leur diffusion publique reste à confirmer.
+
+| Fichier | Source | Taille | SHA-256 |
+| --- | --- | --- | --- |
+| `assets/food/afro-veggie.jpg` | MENU-02 | 198 × 198 | `82b55e3df2af5142e3917c0ce9c61047dda3eebfe08c2534ae2f0e347d137794` |
+| `assets/food/attieke-poulet.jpg` | MENU-01 | 190 × 190 | `cdfc7ce675276491f4d74ffe10f41ef9629da24370f565a10445e533da42069d` |
+| `assets/food/mafe-poulet.jpg` | MENU-01 | 205 × 205 | `8f20469fdd355cef0347c7c4620ad21a09967619c9b82952ee41a710c7af1a25` |
+| `assets/food/thieb-blanc-poisson.jpg` | MENU-01 | 190 × 190 | `11fcef1aed990db3b5732c6f639e487ebb46ecc52f5234f0fcb23777a7213aed` |
+| `assets/food/sauce-pastels.jpg` | MENU-01 | 72 × 72 | `0773993c52586973dd1cacb174ca166f90e74c893662926ac2c17201de559db5` |
+| `assets/food/sauce-piment.jpg` | MENU-01 | 72 × 72 | `63b0ebca55a4de09a3b4e4144940125cf50ac8c9f1308e78cb0a2a56fbc51386` |
+| `assets/food/sauce-verte.jpg` | MENU-01 | 74 × 74 | `8b52416fa697a66f07f6210086bb40ae89ddd8973552fabaf0344bbc9cd1c65a` |

@@ -54,9 +54,10 @@ export interface RestaurantInfo {
   readonly postalCode: string;
   readonly mapsUrl: string;
   readonly hours: readonly OpeningHourSlot[];
+  readonly deliveryTerms: string;
   readonly phone: string;
   readonly phoneHref: string;
-  readonly email?: string;
+  readonly email: string;
   readonly socialLinks: {
     readonly instagram: string;
   };

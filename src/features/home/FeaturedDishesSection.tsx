@@ -19,7 +19,7 @@ export function FeaturedDishesSection() {
     <View style={styles.section}>
       <SectionHeading
         title="Nos incontournables"
-        subtitle="Cinq spécialités emblématiques préparées chaque jour dans notre cuisine dijonnaise."
+        subtitle="Cinq plats faits maison à découvrir chez West Africa."
         actionLabel="Voir toute la carte"
         actionHref={ROUTES.menu}
       />
@@ -45,7 +45,7 @@ export function FeaturedDishesSection() {
               <View style={styles.cardBody}>
                 <Text style={styles.dishName}>{dish.name}</Text>
                 {dish.description ? (
-                  <Text style={styles.dishDesc} numberOfLines={3}>
+                  <Text style={styles.dishDesc}>
                     {dish.description}
                   </Text>
                 ) : null}

@@ -1,8 +1,5 @@
 import type { MenuCategoryId, MenuCategoryMeta, MenuItem } from './types';
 
-export const MENU_TAGLINE =
-  'Comme à la maison, des plats faits avec amour à partir de produits frais préparés chaque jour.';
-
 export const MENU_PRICE_NOTE =
   "Tarifs indicatifs issus de la carte fournie par le restaurant · allergènes et disponibilités du jour à confirmer auprès de l'équipe sur place.";
 
@@ -11,7 +8,7 @@ export const MENU_CATEGORIES: readonly MenuCategoryMeta[] = [
     id: 'plats-traditionnels',
     label: 'Plats traditionnels',
     shortLabel: 'Plats',
-    subtitle: 'Les grands classiques mijotés et grillés d’Afrique de l’Ouest.',
+    subtitle: 'Thiéb, yassa, mafé, foutou et attiéké faits maison.',
   },
   {
     id: 'entrees',
@@ -34,7 +31,7 @@ export const MENU_CATEGORIES: readonly MenuCategoryMeta[] = [
   {
     id: 'accompagnements',
     label: 'Nos accompagnements',
-    shortLabel: 'Accomp.',
+    shortLabel: 'Accompagnements',
     subtitle: 'Alloco, foutou, attiéké, patates douces et riz parfumés.',
   },
   {
@@ -51,7 +48,7 @@ export const MENU_CATEGORIES: readonly MenuCategoryMeta[] = [
   },
   {
     id: 'desserts',
-    label: 'Desserts fait maison',
+    label: 'Desserts faits maison',
     shortLabel: 'Desserts',
     subtitle: 'Douceurs traditionnelles et tiramisus maison.',
   },
@@ -74,10 +71,10 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: 'thieb-rouge-poulet',
     slug: 'thieb-rouge-poulet',
-    name: 'Thieb rouge poulet',
+    name: 'Thiéb rouge poulet',
     category: 'plats-traditionnels',
     imageId: 'food-thieb-poulet',
-    description: 'Riz rouge mijoté à la sauce tomate épicée, légumes fondants et poulet parfumé.',
+    description: 'Poulet, riz cassé rouge à la sauce tomate épicée, chou et carottes.',
     priceCents: 1400,
     isFeatured: true,
     availability: 'available',
@@ -88,7 +85,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     name: 'Yassa poulet',
     category: 'plats-traditionnels',
     imageId: 'food-yassa-poulet',
-    description: 'Poulet mariné au citron et aux épices, oignons caramélisés et riz parfumé.',
+    description: 'Poulet mariné au citron et aux épices, oignons caramélisés et olives. Servi avec du riz blanc parfumé.',
     priceCents: 1400,
     isFeatured: true,
     availability: 'available',
@@ -99,7 +96,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     name: 'Mafé bœuf',
     category: 'plats-traditionnels',
     imageId: 'food-mafe-boeuf',
-    description: 'Bœuf tendre mijoté longuement dans une sauce arachide onctueuse.',
+    description: 'Bœuf mijoté dans une sauce à l’arachide, servi avec du riz blanc parfumé.',
     priceCents: 1500,
     allergens: ['Arachides'],
     isFeatured: true,
@@ -144,7 +141,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     slug: 'attieke-poulet',
     name: 'Attiéké poulet',
     category: 'plats-traditionnels',
-    imageId: 'food-attieke',
+    imageId: 'food-attieke-poulet',
     description: 'Semoule de manioc traditionnelle accompagnée de poulet braisé bien assaisonné.',
     priceCents: 1600,
     availability: 'available',
@@ -152,9 +149,10 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: 'thieb-blanc-poisson',
     slug: 'thieb-blanc-poisson',
-    name: 'Thieb blanc poisson',
+    name: 'Thiéb blanc poisson',
     category: 'plats-traditionnels',
-    description: 'Riz blanc cuit dans un bouillon parfumé de poisson et légumes mijotés.',
+    imageId: 'food-thieb-blanc-poisson',
+    description: 'Poisson, riz cassé blanc cuit au bouillon, chou et carottes.',
     priceCents: 1700,
     allergens: ['Poisson'],
     availability: 'available',
@@ -162,10 +160,10 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: 'thieb-rouge-boeuf',
     slug: 'thieb-rouge-boeuf',
-    name: 'Thieb rouge bœuf',
+    name: 'Thiéb rouge bœuf',
     category: 'plats-traditionnels',
     imageId: 'food-thieb-boeuf',
-    description: 'Riz rouge à la tomate et aux épices accompagné de bœuf fondant.',
+    description: 'Bœuf, riz cassé rouge à la tomate et aux épices, chou et carottes.',
     priceCents: 1600,
     availability: 'available',
   },
@@ -174,7 +172,8 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     slug: 'mafe-poulet',
     name: 'Mafé poulet',
     category: 'plats-traditionnels',
-    description: 'Poulet mijoté dans une sauce arachide onctueuse et servi avec riz.',
+    imageId: 'food-mafe-poulet',
+    description: 'Poulet mijoté dans une sauce à l’arachide, servi avec du riz blanc parfumé.',
     priceCents: 1400,
     allergens: ['Arachides'],
     availability: 'available',
@@ -229,7 +228,6 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     slug: 'pastels-viande-hachee',
     name: 'Pastels viande hachée',
     category: 'entrees',
-    imageNote: 'Photo viande hachée dédiée à venir (non dupliquée depuis les pastels thon).',
     description: 'Chaussons croustillants garnis à la viande hachée relevée aux épices.',
     priceCents: 750,
     allergens: ['Gluten'],
@@ -242,8 +240,8 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     slug: 'assiette-afro-veggie',
     name: 'Assiette Afro Veggie',
     category: 'plats-vegetariens',
-    imageId: 'food-alloco',
-    description: 'Un plat complet 100 % végétarien : riz blanc ou rouge, alloco, légumes et sauce au choix.',
+    imageId: 'food-afro-veggie',
+    description: 'Riz blanc ou riz cassé rouge, banane plantain, légumes et sauce au choix.',
     priceCents: 1200,
     isVegetarian: true,
     availability: 'available',
@@ -355,6 +353,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: 'sauce-pastels',
     slug: 'sauce-pastels',
+    imageId: 'food-sauce-pastels',
     name: 'Sauce pastels',
     category: 'sauces',
     description: 'Sauce tomate oignons mijotée maison pour accompagner pastels et fritures.',
@@ -365,6 +364,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: 'sauce-verte',
     slug: 'sauce-verte',
+    imageId: 'food-sauce-verte',
     name: 'Sauce verte',
     category: 'sauces',
     description: 'Sauce parfumée aux herbes fraîches et condiments.',
@@ -375,6 +375,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: 'sauce-piment',
     slug: 'sauce-piment',
+    imageId: 'food-sauce-piment',
     name: 'Sauce piment',
     category: 'sauces',
     description: 'Piment maison relevé pour amateurs de sensations épicées.',
@@ -395,14 +396,14 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     availability: 'available',
   },
 
-  // Desserts fait maison (Volet 2 — Frame 6763)
+  // Desserts faits maison (Volet 2 — Frame 6763)
   {
     id: 'degue',
     slug: 'degue',
     name: 'Dégué (Thiakry)',
     category: 'desserts',
     imageId: 'food-degue-thiakry',
-    description: 'Dessert traditionnel à la semoule de mil et yaourt onctueux vanillé.',
+    description: 'Semoule de mil et yaourt onctueux.',
     priceCents: 450,
     allergens: ['Lait', 'Gluten'],
     isVegetarian: true,

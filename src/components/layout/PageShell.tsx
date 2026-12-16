@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, type ReactNode } from 'react';
+import { useLocalSearchParams } from 'expo-router';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, FONTS, LAYOUT, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
@@ -14,6 +15,32 @@ interface PageShellProps {
 
 export function PageShell({ title, fullBleed = false, children }: PageShellProps) {
   const { containerPadding } = useResponsive();
+  const { '#': anchor } = useLocalSearchParams();
+
+  // Expo Router met à jour le fragment sans faire défiler la ScrollView.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof anchor !== 'string' || !anchor) return;
+    const reveal = () => document.getElementById(anchor)?.scrollIntoView({ block: 'start' });
+    const frame = window.requestAnimationFrame(reveal);
+    // Un second clic sur le même lien ne modifie pas les paramètres de route.
+    const repeat = (event: MouseEvent) => {
+      if (
+        !(event.target instanceof Element) ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const link = event.target.closest('a');
+      if (link?.href === window.location.href) reveal();
+    };
+    document.addEventListener('click', repeat, true);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener('click', repeat, true);
+    };
+  }, [anchor]);
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'right', 'bottom', 'left']}>

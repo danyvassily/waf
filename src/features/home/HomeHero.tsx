@@ -221,7 +221,6 @@ const styles = StyleSheet.create({
   scriptRow: {
     alignSelf: 'flex-start',
     gap: 6,
-    marginTop: -6,
   },
   scriptAccent: {
     fontFamily: FONTS.script,

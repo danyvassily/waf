@@ -89,11 +89,11 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.getByText('Découvrir notre carte').first().click();
     await expect(page).toHaveURL(/\/carte$/);
     await expect(page.getByText('NOTRE CARTE', { exact: true })).toBeVisible();
-    await expect(page.getByText('Thiéb rouge poulet')).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Thiéb rouge poulet/ })).toBeVisible();
 
     await page.getByRole('tab', { name: 'Bubble Tea' }).click();
     await expect(page.getByText('Bubble Tea Bissap')).toBeVisible();
-    await expect(page.getByText('Thiéb rouge poulet')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Thiéb rouge poulet/ })).toHaveCount(0);
 
     await page.getByText('Bubble Tea Bissap').click();
     await expect(page.getByText('Fermer les détails du plat')).toHaveCount(0);
@@ -107,7 +107,7 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.getByText('Notre histoire').first().click();
     await expect(page).toHaveURL(/\/a-propos#histoire$/);
     await expect(page.getByText(EXPECTED_FOUNDERS_COPY)).toBeVisible();
-    await expect(page.locator('#histoire')).toBeVisible();
+    await expect(page.locator('#histoire')).toBeInViewport();
     await expect(page.locator('#horaires')).toBeVisible();
     await expect(page.locator('#contact')).toBeVisible();
     await expect(page.locator('#mentions-legales')).toBeVisible();
@@ -117,15 +117,15 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
 
     const videosRes = await page.goto('/#videos');
     expect(videosRes?.status()).toBe(200);
-    await expect(page.locator('#videos')).toBeVisible();
+    await expect(page.locator('#videos')).toBeInViewport();
 
     const contactRes = await page.goto('/a-propos#contact');
     expect(contactRes?.status()).toBe(200);
-    await expect(page.locator('#contact')).toBeVisible();
+    await expect(page.locator('#contact')).toBeInViewport();
 
     const newsRes = await page.goto('/#actualites');
     expect(newsRes?.status()).toBe(200);
-    await expect(page.locator('#actualites')).toBeVisible();
+    await expect(page.locator('#actualites')).toBeInViewport();
 
     const instagramLink = page.locator('a[href="https://www.instagram.com/westafriica/"]').first();
     await expect(instagramLink).toBeVisible();

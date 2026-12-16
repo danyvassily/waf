@@ -177,18 +177,21 @@
   text-align: left;
 }
 #carte [data-part='plates'] [data-part='name'] {
-  white-space: pre-line;
-  font-size: max(11px, 5.1cqi);
+  font-size: clamp(11px, 5.1cqi, 21px);
 }
-#carte [data-part='plates'] [data-part='name']::first-line {
-  font-family: var(--tall);
-  font-weight: 700;
-  font-size: 15.5cqi;
-  line-height: 1;
+#carte [data-part='plates'] [data-part='plateTitle'] {
+  /* Use a real element so the title scales with its dish, even after filtering. */
+  color: var(--ink);
+  font: 700 clamp(20px, 14.5cqi, 58px)/1 var(--tall);
+  font-size-adjust: ch-width 0.38;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.07em;
   letter-spacing: -0.035em;
+  text-transform: uppercase;
 }
 #carte [data-part='price'] {
-  color: #fff;
+  color: var(--ink);
   background: var(--orange);
   font:
     900 8cqi/1 'Inter',
@@ -233,8 +236,8 @@
   left: 56%;
   width: 44%;
 }
-#carte [data-part='right'] > [data-part='plates'] [data-part='name']::first-line {
-  font-size: 17cqi;
+#carte [data-part='right'] > [data-part='plates'] [data-part='plateTitle'] {
+  font-size: clamp(22px, 16cqi, 64px);
 }
 #carte [data-part='signature'] {
   text-align: center;
@@ -250,7 +253,7 @@
 }
 #carte [data-part='signature'] > :last-child {
   font: 400 5cqi/1 var(--script);
-  color: #d66900;
+  color: #b75000;
 }
 #carte [data-part='trim'] {
   background: #251105 url('/carte-plats.jpg') no-repeat 100% 44.65% / 200% auto;
@@ -281,7 +284,7 @@
 #carte :is([data-part='starters'], [data-part='sides']) > [data-part='heading']::before {
   content: 'nos ';
   text-transform: none;
-  color: #e97900;
+  color: #bf5600;
   font: 400 16cqi/1 var(--script);
 }
 #carte [data-part='sides'] > [data-part='heading'] {
@@ -339,7 +342,7 @@
   border-bottom: 6px solid #170e08;
 }
 #carte [data-part='sauces'] [data-part='heading'] {
-  color: white;
+  color: var(--ink);
   font: italic 950 10cqi/1 var(--heavy);
   letter-spacing: -0.04em;
 }
@@ -379,13 +382,15 @@
 #carte [data-part='sauces'] [data-part='price'],
 #carte [data-part='child'] [data-part='price'] {
   background: #17100a;
+  color: white;
 }
 #carte [data-part='child'] [data-part='photo'] {
   width: 92%;
   border-radius: 0;
 }
 #carte [data-part='child'] [data-part='name'] {
-  font: 700 max(13px, 10cqi)/1 var(--tall);
+  font: 700 max(13px, 10cqi)/1.12 var(--tall);
+  overflow-wrap: anywhere;
 }
 #carte [data-part='child'] [data-part='price'] {
   font-size: 14cqi;
@@ -410,7 +415,7 @@
   font: 900 7.7cqi/0.91 var(--serif);
   letter-spacing: -0.03em;
   word-spacing: 0.08em;
-  color: #df7400;
+  color: #bf5600;
   text-align: center;
 }
 #carte [data-part='veggie'] [data-part='price'] {
@@ -530,7 +535,7 @@
 }
 #carte [data-part='tea'] [data-part='lines'] [data-part='price'] {
   background: transparent;
-  color: #fff;
+  color: var(--ink);
 }
 #carte [data-part='cover'] {
   justify-content: flex-start;
@@ -548,7 +553,7 @@
 #carte [data-part='orangeBand'] > :first-child,
 #carte [data-part='orangeBand'] > :last-child {
   font-weight: 700;
-  color: white;
+  color: var(--ink);
 }
 #carte [data-part='bigPhone'] {
   font: 900 7.5cqi/1.15 var(--heavy);
@@ -573,7 +578,9 @@
   min-height: 50vh;
 }
 #carte [data-part='selection'] [data-part='heading'] {
-  font: 700 36px/1.1 var(--tall);
+  font: 700 clamp(24px, 8.5vw, 36px)/1.1 var(--tall);
+  font-size-adjust: ch-width 0.38;
+  overflow-wrap: anywhere;
   margin-bottom: 18px;
   text-align: left;
   letter-spacing: 0;
@@ -591,11 +598,12 @@
   gap: 14px;
 }
 #carte [data-part='selection'] [data-part='lines'] [data-part='item'] {
+  max-width: 580px;
   border-bottom: 1px solid #e6dfda;
   padding-block: 6px;
 }
 #carte [data-part='selection'] [data-part='photo'] {
-  width: 22%;
+  width: min(22%, 112px);
   border-radius: 50%;
 }
 #carte [data-part='selection'] [data-part='lines'] [data-part='label'] {
@@ -604,23 +612,37 @@
   justify-content: space-between;
   padding: 0;
 }
-#carte [data-part='selection'] [data-part='name'] {
+#carte [data-part='selection'] [data-part='lines'] [data-part='name'] {
   font-size: 15px;
 }
-#carte [data-part='selection'] [data-part='price'] {
+#carte [data-part='selection'] [data-part='lines'] [data-part='price'] {
   min-width: 0;
   font-size: 19px;
-  color: white;
+  color: var(--ink);
   background: var(--orange);
 }
 #carte [data-part='selection'] [data-part='plates'] {
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   padding: 0;
+}
+@media (max-width: 1079px) {
+  #carte [data-part='selection'] [data-part='plates'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 659px) {
+  #carte [data-part='selection'] [data-part='plates'] {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 410px;
+    align-self: center;
+  }
 }
 #carte [data-part='selection'] [data-part='plates'] [data-part='item'] {
   padding: 0;
   gap: 0;
-  justify-content: center;
+  justify-content: flex-start;
 }
 #carte [data-part='selection'] [data-part='plates'] [data-part='photo'] {
   width: 66%;
@@ -766,8 +788,8 @@
   #carte [data-part='plates'] [data-part='name'] {
     font-size: clamp(10px, 6.8cqi, 14px);
   }
-  #carte [data-part='plates'] [data-part='name']::first-line {
-    font-size: 16cqi;
+  #carte [data-part='plates'] [data-part='plateTitle'] {
+    font-size: clamp(20px, 15cqi, 44px);
   }
   #carte [data-part='plates'] [data-part='price'] {
     font-size: 11cqi;
@@ -813,12 +835,41 @@
     font-size: max(12px, 11cqi);
   }
   #carte [data-part='veggie'] [data-part='name'] {
-    font-size: 7.1cqi;
+    font-size: 6.9cqi;
   }
   #carte [data-part='veggie'] [data-part='price'] {
     font-size: 6cqi;
   }
   #carte [data-part='orangeBand'] > * {
     font-size: max(13px, 3.8cqi);
+  }
+}
+
+/* Sur l’accueil, les assiettes reposent directement sur le fond crème. */
+#incontournables [data-part='photo'] {
+  pointer-events: none;
+  width: 100%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 11px 9px rgba(67, 33, 10, 0.19));
+  transition: transform 230ms ease;
+}
+#incontournables [data-part='bowl'] {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+#incontournables [role='button']:focus-visible {
+  outline-offset: -4px;
+}
+#incontournables [role='button']:hover [data-part='photo'] {
+  transform: translateY(-5px);
+}
+#incontournables [role='button']:hover > [dir]:only-child {
+  color: #9e2a1c;
+}
+@media (prefers-reduced-motion: reduce) {
+  #incontournables [role='button']:hover [data-part='photo'] {
+    transform: none;
   }
 }

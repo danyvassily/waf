@@ -77,10 +77,7 @@ test.describe('WAF LOT 06 — Full 21-viewport responsive matrix & interactive s
           audit.bodyScrollWidth,
           `${route} @ ${vp.name} (${vp.width}x${vp.height}) bodyScrollWidth`,
         ).toBeLessThanOrEqual(audit.bodyClientWidth + 1);
-        expect(
-          audit.outOfBounds,
-          `${route} @ ${vp.name} interactive bounds`,
-        ).toEqual([]);
+        expect(audit.outOfBounds, `${route} @ ${vp.name} interactive bounds`).toEqual([]);
       }
 
       expect(pageErrors).toEqual([]);
@@ -95,10 +92,15 @@ test.describe('WAF LOT 06 — Full 21-viewport responsive matrix & interactive s
 
     const toggle = page.getByRole('button', { name: 'Ouvrir le menu de navigation' });
     await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await toggle.click();
+    await expect(
+      page.getByRole('button', { name: 'Fermer le menu de navigation' }),
+    ).toHaveAttribute('aria-expanded', 'true');
 
     const mobileNav = page.getByRole('navigation', { name: 'Navigation mobile' });
     await expect(mobileNav).toBeVisible();
+    await expect(mobileNav.locator('a[aria-current="page"]')).toHaveAttribute('href', '/');
 
     const overflow = await page.evaluate(() => ({
       sw: document.documentElement.scrollWidth,
@@ -117,7 +119,10 @@ test.describe('WAF LOT 06 — Full 21-viewport responsive matrix & interactive s
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/carte', { waitUntil: 'networkidle' });
 
-    await page.getByText('Thiéb rouge poulet').first().click();
+    await page
+      .getByRole('button', { name: /^Thiéb rouge poulet/ })
+      .first()
+      .click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('link', { name: /Commander au/ })).toHaveAttribute(

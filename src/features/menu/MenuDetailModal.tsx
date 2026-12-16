@@ -18,7 +18,8 @@ interface MenuDetailModalProps {
 }
 
 export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
-  const { isMobile, isTiny } = useResponsive();
+  const { isMobile, isTiny, height } = useResponsive();
+  const compact = isTiny || height < 650;
   const openerRef = useRef<{ focus?: () => void } | null>(null);
   const closeButtonRef = useRef<{ focus?: () => void } | null>(null);
   const webBackdropAttrs =
@@ -77,24 +78,26 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
           accessibilityLabel="Fermer la fiche plat"
           accessibilityRole="button"
         />
-        <View style={[styles.dialog, SHADOWS.cardStrong]}>
+        <View style={[styles.dialog, compact && styles.compactDialog, SHADOWS.cardStrong]}>
           <AfricanFrieze height={8} />
-          <ScrollView contentContainerStyle={styles.dialogContent}>
-            <View style={styles.topBar}>
-              <Text style={styles.categoryTag}>{categoryLabel}</Text>
-              <Pressable
-                ref={(node) => {
-                  closeButtonRef.current = node as unknown as { focus?: () => void } | null;
-                }}
-                onPress={onClose}
-                accessibilityRole="button"
-                accessibilityLabel="Fermer les détails du plat"
-                style={({ pressed }) => [styles.closeBtn, pressed && styles.closeBtnPressed]}
-              >
-                <Text style={styles.closeBtnText}>✕ Fermer</Text>
-              </Pressable>
-            </View>
+          <View style={[styles.topBar, compact && styles.compactBar]}>
+            <Text style={styles.categoryTag}>{categoryLabel}</Text>
+            <Pressable
+              ref={(node) => {
+                closeButtonRef.current = node as unknown as { focus?: () => void } | null;
+              }}
+              onPress={onClose}
+              accessibilityRole="button"
+              accessibilityLabel="Fermer les détails du plat"
+              style={({ pressed }) => [styles.closeBtn, pressed && styles.closeBtnPressed]}
+            >
+              <Text style={styles.closeBtnText}>✕ Fermer</Text>
+            </Pressable>
+          </View>
 
+          <ScrollView
+            contentContainerStyle={[styles.dialogContent, compact && styles.compactContent]}
+          >
             <View style={styles.heroRow}>
               {item.imageId ? (
                 <CircularDishImage
@@ -104,7 +107,11 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
                 />
               ) : null}
               <View style={styles.titleCol}>
-                <Text accessibilityRole="header" aria-level={2} style={styles.title}>
+                <Text
+                  accessibilityRole="header"
+                  aria-level={2}
+                  style={[styles.title, compact && styles.compactTitle]}
+                >
                   {item.name}
                 </Text>
                 <View style={styles.pricePill}>
@@ -173,11 +180,17 @@ const styles = StyleSheet.create({
     borderRadius: RADII.sm,
     overflow: 'hidden',
   },
+  compactDialog: { maxHeight: '100%' },
+  compactContent: { padding: SPACING.md, gap: SPACING.sm },
+  compactBar: { paddingHorizontal: SPACING.md, paddingTop: SPACING.sm },
+  compactTitle: { fontSize: 24, lineHeight: 28 },
   dialogContent: {
     padding: SPACING.lg,
     gap: SPACING.md,
   },
   topBar: {
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

@@ -77,7 +77,7 @@ export function SiteHeader() {
                         isActive && styles.navLinkDesktopActive,
                       ])}
                       accessibilityRole="link"
-                      accessibilityState={{ selected: isActive }}
+                      aria-current={isActive ? 'page' : undefined}
                     >
                       <Text style={[styles.navText, isActive && styles.navTextActive]}>
                         {item.label}
@@ -115,7 +115,7 @@ export function SiteHeader() {
             accessibilityLabel={
               menuOpen ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation'
             }
-            accessibilityState={{ expanded: menuOpen }}
+            aria-expanded={menuOpen}
           >
             <Text style={styles.menuToggleText}>{menuOpen ? '✕' : '☰'}</Text>
           </Pressable>
@@ -139,7 +139,7 @@ export function SiteHeader() {
                     isActive && styles.mobileNavLinkActive,
                   ])}
                   accessibilityRole="link"
-                  accessibilityState={{ selected: isActive }}
+                  aria-current={isActive ? 'page' : undefined}
                 >
                   <Text style={[styles.mobileNavText, isActive && styles.navTextActive]}>
                     {item.label}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, type Href } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 import { PageShell } from '@/components/layout/PageShell';
 import { MENU_CATEGORIES, MENU_ITEMS, MENU_PRICE_NOTE } from '@/data/menu';
 import { RESTAURANT_INFO } from '@/data/restaurant';
@@ -54,6 +54,20 @@ export default function MenuPage() {
   const reset = () => {
     setActiveCategory('all');
     setVegetarianOnly(false);
+  };
+
+  const returnToMenu = () => {
+    reset();
+    if (Platform.OS === 'web') {
+      // La liste complète est plus longue. Revenir aux filtres après son rendu.
+      requestAnimationFrame(() => {
+        const filters = document.getElementById('categories-carte');
+        filters?.scrollIntoView({ block: 'start' });
+        filters
+          ?.querySelector<HTMLElement>('[aria-expanded], [aria-selected="true"]')
+          ?.focus({ preventScroll: true });
+      });
+    }
   };
 
   return (
@@ -176,7 +190,7 @@ export default function MenuPage() {
                 </View>
               ))}
               {!items.length && <Text>Aucun plat ne correspond à ces filtres.</Text>}
-              <Pressable onPress={reset} accessibilityRole="button" {...part('reset')}>
+              <Pressable onPress={returnToMenu} accessibilityRole="button" {...part('reset')}>
                 <Text>Afficher toute la carte</Text>
               </Pressable>
             </View>

@@ -16,6 +16,7 @@ export default function HomePage() {
       <PageShell fullBleed>
         <HomeHero />
         <HomePromisesBar />
+        <FeaturedDishesSection />
 
         <View
           style={[
@@ -25,7 +26,6 @@ export default function HomePage() {
           ]}
         >
           <View style={[styles.leftColumn, !isDesktop && styles.leftColumnStacked]}>
-            <FeaturedDishesSection />
             <HomeMediaSections />
           </View>
           <View style={[styles.rightColumn, !isDesktop && styles.rightColumnFull]}>

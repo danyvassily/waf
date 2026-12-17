@@ -127,6 +127,9 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
               </View>
             </View>
 
+            {item.availabilityNote && (
+              <Text style={styles.availability}>{item.availabilityNote}</Text>
+            )}
             {item.description ? <Text style={styles.description}>{item.description}</Text> : null}
 
             {item.allergens && item.allergens.length > 0 ? (
@@ -269,6 +272,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '800',
     color: COLORS.greenTextOnCream,
+  },
+  availability: {
+    fontFamily: FONTS.serif,
+    fontSize: 21,
+    lineHeight: 28,
+    fontWeight: '700',
+    color: COLORS.redLink,
   },
   description: {
     fontFamily: FONTS.sans,

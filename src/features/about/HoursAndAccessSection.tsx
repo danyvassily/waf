@@ -3,7 +3,7 @@ import type { Href } from 'expo-router';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { NoReservationBanner } from '@/components/ui/NoReservationBanner';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { RESTAURANT_INFO } from '@/data/restaurant';
+import { ORDER_INSTRUCTIONS, RESTAURANT_INFO } from '@/data/restaurant';
 import { COLORS, FONTS, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 
@@ -75,7 +75,7 @@ export function HoursAndAccessSection() {
           <View style={styles.infoList}>
             <View style={styles.infoRow}>
               <Text style={styles.infoDot}>●</Text>
-              <Text style={styles.infoItem}>Sur place, à emporter ou en livraison indépendante par téléphone</Text>
+              <Text style={styles.infoItem}>{ORDER_INSTRUCTIONS}</Text>
             </View>
             <View style={styles.infoRow}>
               <Text style={styles.infoDot}>●</Text>

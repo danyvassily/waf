@@ -61,7 +61,7 @@ export const ASSET_REGISTRY = {
   },
   'hero-west-africa': {
     source: heroWestAfrica,
-    alt: 'Thiéb au poulet servi chez West Africa à Dijon',
+    alt: 'Thiéb à la cuisse de poulet servi chez West Africa à Dijon',
     width: 1440,
     height: 612,
   },
@@ -73,13 +73,13 @@ export const ASSET_REGISTRY = {
   },
   'food-attieke-poulet': {
     source: foodAttiekePoulet,
-    alt: 'Attiéké au poulet et crudités',
+    alt: 'Attiéké, cuisse de poulet aux oignons caramélisés et crudités',
     width: 190,
     height: 190,
   },
   'food-mafe-poulet': {
     source: foodMafePoulet,
-    alt: 'Mafé poulet accompagné de riz blanc',
+    alt: 'Mafé à la cuisse de poulet et riz blanc parfumé',
     width: 205,
     height: 205,
   },
@@ -121,7 +121,7 @@ export const ASSET_REGISTRY = {
   },
   'food-attieke-poisson': {
     source: foodAttiekePoisson,
-    alt: 'Attiéké poisson grillé accompagné de condiments',
+    alt: 'Attiéké, poisson aux oignons caramélisés et crudités',
     width: 550,
     height: 550,
   },
@@ -205,7 +205,7 @@ export const ASSET_REGISTRY = {
   },
   'food-pastels-thon': {
     source: foodPastelsThon,
-    alt: 'Pastels croustillants au thon',
+    alt: 'Pastels dorés',
     width: 550,
     height: 550,
   },
@@ -247,7 +247,7 @@ export const ASSET_REGISTRY = {
   },
   'food-thieb-poulet': {
     source: foodThiebPoulet,
-    alt: 'Thiéb au poulet et riz cassé rouge',
+    alt: 'Thiéb à la cuisse de poulet et riz cassé rouge',
     width: 550,
     height: 550,
   },
@@ -277,7 +277,7 @@ export const ASSET_REGISTRY = {
   },
   'food-yassa-poulet': {
     source: foodYassaPoulet,
-    alt: 'Yassa poulet mariné aux oignons caramélisés et citron',
+    alt: 'Yassa à la cuisse de poulet, oignons caramélisés et citron',
     width: 550,
     height: 550,
   },

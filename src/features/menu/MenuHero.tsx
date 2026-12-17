@@ -10,7 +10,7 @@ export function MenuHero() {
         NOTRE CARTE
       </Text>
       <View {...part('order')}>
-        <Text {...part('delivery')}>Fait maison · Livraison indépendante</Text>
+        <Text {...part('delivery')}>Fait maison · Livraison sur Dijon</Text>
         <Link href={RESTAURANT_INFO.phoneHref as Href} {...part('call')}>
           Commander au {RESTAURANT_INFO.phone}
         </Link>

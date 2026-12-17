@@ -148,3 +148,14 @@ Après la version `8818b59`, la rubrique `/#actualites` reprend la proposition s
 - Relecture indépendante et contrôle visuel des formats ordinateur et mobile. Le nouveau test exerce les deux liens et vérifie le cadrage des photos sur sept largeurs entre 320 et 1 440 px.
 - Vérifications locales réussies avec `npm run typecheck`, `npm run lint`, `npm test` (18 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (199 réussites et 2 mesures CLS spécifiques à Chromium ignorées sur les autres moteurs) et `npm run qa:capture` (13 captures). Les deux exports locaux ont été comparés et sont identiques. Les écrans mobiles ont été simulés.
 - Après publication, contrôler dans Vercel la révision affectée à `waf-west-africa.vercel.app`.
+
+## 17 décembre 2026 — Livraison sur Dijon, carte et devis
+
+À partir de `121622b` sur la branche existante `feature/rnw-handoff`, le restaurant demande « Livraison sur Dijon ». Le numéro de commande ne change pas. Le pied de page et la section Contact proposent l’adresse e-mail communiquée pour les devis d’événements.
+
+- Les deux attiékés précisent la cuisson ou le morceau servi, les oignons caramélisés et les crudités. Le thiéb rouge au poulet, le mafé au poulet et le yassa précisent « cuisse de poulet ». Les trois choix de sauce de l’Afro Veggie sont repris dans la fiche et sur la carte.
+- Les pastels au thon et à la viande partagent désormais la même photo à la demande du restaurant. Les tarifs et garnitures restent distincts.
+- La carte compte 46 articles. L’eau gazeuse coûte 2 € et l’eau plate reste à 1 €. Dany a confirmé les deux parfums distincts de tiramisu, spéculoos et Nutella, à 4,50 € chacun. Aucune photo d’un autre parfum n’est utilisée. La fiche de la salade de fruits signale que sa composition dépend des saisons.
+- La relecture a porté sur les fiches et le rendu mobile. Le titre de l’assiette végétarienne dispose de plus d’espace sur les petits écrans et le prix reste aligné sur la photo. Le test de l’image d’accueil attend son chargement réel, car Firefox pouvait relever une source vide pendant le passage au rendu adaptatif.
+- Vérifications locales réussies avec `npm run typecheck`, `npm run lint`, `npm test` (20 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (202 réussites, 2 contrôles CLS réservés à Chromium ignorés ailleurs) et `npm run qa:capture` (13 captures). Contrôle complémentaire des liens, du texte des trois pages et des prix en JSON-LD. Les mobiles sont simulés. Les tests ne déclenchent aucun envoi d’e-mail ou appel téléphonique.
+- Contrôler ensuite le commit affecté au domaine de production et le résultat GitHub Actions.

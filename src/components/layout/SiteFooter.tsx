@@ -32,7 +32,7 @@ export function SiteFooter() {
               </View>
             </View>
             <Text style={styles.tagline}>
-              Plats faits maison à Dijon. Commandes et livraison indépendante par téléphone.
+              Plats faits maison. Livraison sur Dijon. Commandez par téléphone.
             </Text>
             <Text style={styles.addressLine}>{RESTAURANT_INFO.address}</Text>
             <Link href={RESTAURANT_INFO.phoneHref as Href} asChild>
@@ -44,6 +44,12 @@ export function SiteFooter() {
                 <Text style={styles.phoneText}>Appeler le {RESTAURANT_INFO.phone}</Text>
               </Pressable>
             </Link>
+            <View style={styles.eventContact}>
+              <Text style={styles.footerLinkText}>Devis pour un événement</Text>
+              <Link href={`mailto:${RESTAURANT_INFO.email}`} style={styles.footerLinkAccent}>
+                {RESTAURANT_INFO.email}
+              </Link>
+            </View>
           </View>
 
           <View style={[styles.linkCol, isMobile && styles.colMobileAuto]}>
@@ -239,6 +245,12 @@ const styles = StyleSheet.create({
     minHeight: LAYOUT.minTouchTarget,
     justifyContent: 'center',
     alignSelf: 'flex-start',
+  },
+  eventContact: {
+    gap: SPACING.xxs,
+    alignItems: 'flex-start',
+    minWidth: 0,
+    paddingVertical: SPACING.xs,
   },
   phoneText: {
     fontFamily: FONTS.sans,

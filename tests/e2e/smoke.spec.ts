@@ -26,11 +26,19 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
       for (const link of await phoneLinks.all()) {
         await expect(link).toHaveAttribute('href', 'tel:+33380513055');
       }
-      await expect(page.getByRole('main')).toContainText(/livraison indépendante/i);
+      await expect(page.getByRole('main')).toContainText(/livraison sur Dijon/i);
+      await expect(page.locator('body')).not.toContainText(/livraison indépendante/i);
+      const footer = page.getByRole('contentinfo');
+      await expect(footer).toContainText('Devis pour un événement');
+      await expect(footer.locator('a[href^="mailto:"]')).toHaveAttribute(
+        'href',
+        'mailto:westafrica224@gmail.com',
+      );
       if (route === '/a-propos') {
+        await expect(page.locator('#contact')).toContainText('Événements et devis');
         await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute(
           'href',
-          'mailto:Westafrica224@gmail.com',
+          'mailto:westafrica224@gmail.com',
         );
       } else {
         await expect(page.getByRole('link', { name: 'Commander au 03 80 51 30 55' })).toBeVisible();
@@ -42,8 +50,8 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.setViewportSize({ width: 393, height: 852 });
     await page.goto('/carte', { waitUntil: 'networkidle' });
     const dishes = page.getByRole('button', { name: /Voir les ingrédients/ });
-    await expect(dishes).toHaveCount(43);
-    await expect(dishes.first()).toHaveAccessibleName(/^Yassa poulet/);
+    await expect(dishes).toHaveCount(46);
+    await expect(dishes.first()).toHaveAccessibleName(/^Yassa – cuisse de poulet/);
     const labels = await dishes.evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute('aria-label')),
     );
@@ -55,7 +63,7 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     );
     await yassa.click();
     const detail = page.getByRole('dialog');
-    await expect(detail).toHaveAccessibleName('Yassa poulet');
+    await expect(detail).toHaveAccessibleName('Yassa – cuisse de poulet');
     await expect(detail).toContainText('olives');
     await expect(detail).toContainText('riz blanc parfumé');
     await expect(detail).not.toContainText(/chou|carotte/);
@@ -65,14 +73,41 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     const filter = page.getByRole('checkbox', { name: 'Végétarien' });
     await filter.click();
     await expect(filter).toBeChecked();
-    await expect(page.getByRole('button', { name: /^Yassa poulet/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Yassa – cuisse de poulet/ })).toHaveCount(0);
     await filter.click();
     await page.getByRole('button', { name: /Toute la carte/ }).click();
     await page.getByRole('tab', { name: 'Desserts', exact: true }).click();
-    await expect(dishes).toHaveCount(5);
+    await expect(dishes).toHaveCount(7);
     await page.getByRole('button', { name: /^Dégué/ }).click();
     await expect(detail).toContainText('mil et yaourt');
     await expect(detail).not.toContainText(/olive|coco/i);
+  });
+
+  test('shows the shared pastels photo, new menu prices and seasonal fruit dialog', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 393, height: 852 });
+    await page.goto('/carte', { waitUntil: 'networkidle' });
+    const dish = (name: RegExp) => page.getByRole('button', { name });
+    const thon = dish(/^Pastels thon/).locator('img');
+    const viande = dish(/^Pastels viande/).locator('img');
+    await expect(thon).toHaveAttribute('src', /pastels-thon/);
+    await expect(viande).toHaveAttribute('src', (await thon.getAttribute('src'))!);
+    await expect(dish(/^Eau gazeuse/)).toHaveAccessibleName(/2,00 €/);
+    for (const flavor of ['spéculoos', 'Nutella']) {
+      await expect(dish(new RegExp('^Tiramisu ' + flavor))).toHaveAccessibleName(/4,50 €/);
+    }
+    const fruit = dish(/^Salade de fruits/);
+    await expect(fruit).toContainText('Selon les saisons');
+    await fruit.click();
+    const modal = page.getByRole('dialog', { name: 'Salade de fruits' });
+    await expect(modal).toContainText('Selon les saisons');
+    await expect(modal).toContainText('fruits du jour');
+    await modal.getByRole('button', { name: 'Fermer les détails du plat' }).click();
+    await expect(modal).toHaveCount(0);
+    await dish(/^Attiéké poisson/).click();
+    await expect(page.getByRole('dialog')).toContainText('concombres, tomates et oignons rouges');
+    await expect(page.getByRole('dialog')).not.toContainText('Selon les saisons');
   });
 
   test('navigates across the three commercial routes, anchors, back button, and 404 without errors', async ({
@@ -89,11 +124,15 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.getByText('Découvrir notre carte').first().click();
     await expect(page).toHaveURL(/\/carte$/);
     await expect(page.getByText('NOTRE CARTE', { exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: /^Thiéb rouge poulet/ })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: /^Thiéb rouge – cuisse de poulet/ }),
+    ).toBeVisible();
 
     await page.getByRole('tab', { name: 'Bubble Tea' }).click();
     await expect(page.getByText('Bubble Tea Bissap')).toBeVisible();
-    await expect(page.getByRole('button', { name: /^Thiéb rouge poulet/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Thiéb rouge – cuisse de poulet/ })).toHaveCount(
+      0,
+    );
 
     await page.getByText('Bubble Tea Bissap').click();
     await expect(page.getByText('Fermer les détails du plat')).toHaveCount(0);

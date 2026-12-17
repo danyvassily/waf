@@ -199,26 +199,24 @@ test.describe('Accueil mobile — image du hero visible et bas de page sans chev
   }
 
   test('l\'image du hero mobile est la même source que celle du desktop', async ({ page }) => {
-    const heroSrc = async () =>
-      page.evaluate(() => {
-        const main = document.querySelector('[role="main"]');
-        const imgs = Array.from((main ?? document).querySelectorAll('img')) as HTMLImageElement[];
-        const hero = imgs.find((i) => i.naturalWidth > 1000) ?? imgs[0];
-        return hero?.currentSrc || hero?.src || '';
-      });
+    // Le rendu adaptatif remplace le bandeau statique une fois la page hydratée.
+    const hero = page.getByRole('main').locator('img[src*="hero-west-africa"]');
+    const source = () => hero.evaluate((image: HTMLImageElement) => image.currentSrc || image.src);
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
-    const desktopSrc = await heroSrc();
+    await expect(page.getByTestId('hero-dish-image')).toHaveCount(0);
+    await expect(hero).toBeVisible();
+    await expect.poll(() => hero.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1440);
+    const desktopSrc = await source();
     expect(desktopSrc).not.toBe('');
 
     await page.setViewportSize({ width: 393, height: 852 });
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page.getByTestId('hero-dish-image')).toBeVisible();
-    const mobileSrc = await page.getByTestId('hero-dish-image').locator('img').first().evaluate(
-      (el) => (el as HTMLImageElement).currentSrc || (el as HTMLImageElement).src,
-    );
-    expect(mobileSrc).toBe(desktopSrc);
+    const mobileImage = page.getByTestId('hero-dish-image').locator('img');
+    await expect(mobileImage).toBeVisible();
+    await expect.poll(() => mobileImage.evaluate((el: HTMLImageElement) => el.currentSrc || el.src)).toBe(desktopSrc);
   });
 
   test('desktop 1440px : hero conserve le scrim latéral sans bandeau mobile', async ({ page }) => {

@@ -19,7 +19,6 @@ const dishes: Record<string, Crop> = {
   'attieke-poulet': [432, 560, 254, 254, 636, 607, 730],
   'thieb-blanc-poisson': [52, 838, 258, 256, 257, 890, 1002],
   'mafe-poulet': [1192, 39, 300, 296, 1431, 84, 225],
-  'pastels-viande-hachee': [1002, 819, 137, 110],
   'menu-enfant-west-kirikou': [1050, 996, 137, 77],
 };
 const extras: Record<string, Crop> = {
@@ -53,6 +52,7 @@ export function FlyerPhoto({ id }: { id: string }) {
 
 // Diamètre de l'assiette et centre vertical dans les fichiers de 550 px.
 // Le cadrage reste dans le navigateur, sans rééchantillonner les originaux.
+const pastelsCrop = [418, 272] as const;
 const bowls: Record<string, readonly [number, number?]> = {
   'yassa-poulet': [425, 273],
   'foutou-poulet-sauce-arachide': [414, 271],
@@ -62,7 +62,8 @@ const bowls: Record<string, readonly [number, number?]> = {
   'thieb-rouge-boeuf': [498, 257],
   'mafe-boeuf': [452],
   'wings-4': [438],
-  'pastels-thon-4': [418, 272],
+  'pastels-thon-4': pastelsCrop,
+  'pastels-viande-hachee': pastelsCrop,
   'nuggets-4': [422],
   'accras-de-morue-4': [408],
   alloco: [412, 268],

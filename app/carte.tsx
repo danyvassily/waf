@@ -164,8 +164,8 @@ export default function MenuPage() {
                   <FlyerPhoto id="cover" />
                   <View {...part('orangeBand')}>
                     <Text>Savourez nos plats faits maison</Text>
-                    <Text>Sur place · À emporter · En livraison</Text>
-                    <Text>Livraison indépendante sur appel</Text>
+                    <Text>Sur place · À emporter · Livraison sur Dijon</Text>
+                    <Text>Commandez directement par téléphone</Text>
                   </View>
                   <Link href={RESTAURANT_INFO.phoneHref as Href} {...part('bigPhone')}>
                     {RESTAURANT_INFO.phone}

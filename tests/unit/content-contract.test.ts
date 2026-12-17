@@ -21,7 +21,7 @@ describe('content & restaurant data contract', () => {
     expect(RESTAURANT_INFO.phone).toBe('03 80 51 30 55');
     expect(RESTAURANT_INFO.phoneHref).toBe('tel:+33380513055');
     expect(RESTAURANT_INFO.hours.length).toBeGreaterThanOrEqual(5);
-    expect(RESTAURANT_INFO.email).toBe('Westafrica224@gmail.com');
+    expect(RESTAURANT_INFO.email).toBe('westafrica224@gmail.com');
     expect(RESTAURANT_INFO.reservationPolicyTitle).toBe('PAS DE RÉSERVATION');
     expect(RESTAURANT_INFO.verifiedAt).toBe('2026-12-14');
   });

@@ -54,10 +54,10 @@ export const SEO_METADATA = {
   home: {
     title: 'WEST AFRICA — Afro Street Food à Dijon | Fait maison',
     description:
-      `Afro Street Food à Dijon. Thiéb, mafé et yassa faits maison. Pour commander ou demander une livraison indépendante, appelez le ${RESTAURANT_INFO.phone}.`,
+      `Afro Street Food à Dijon. Thiéb, mafé et yassa faits maison. Pour commander ou demander une livraison sur Dijon, appelez le ${RESTAURANT_INFO.phone}.`,
     ogTitle: 'WEST AFRICA — Afro Street Food à Dijon | Fait maison',
     ogDescription:
-      `Plats faits maison à Dijon. Sur place, à emporter ou en livraison indépendante sur appel au ${RESTAURANT_INFO.phone}.`,
+      `Plats faits maison sur place ou à emporter. Livraison sur Dijon. Appelez le ${RESTAURANT_INFO.phone}.`,
     robots: 'index,follow',
     jsonLd: restaurantJsonLd(),
   },
@@ -67,14 +67,14 @@ export const SEO_METADATA = {
       'Découvrez la carte Afro Street Food de West Africa à Dijon. Thiéb, yassa, mafé, desserts faits maison et boissons. Commandes par téléphone.',
     ogTitle: 'Notre carte — WEST AFRICA | Dijon',
     ogDescription:
-      'Thiéb, yassa, mafé et dégué faits maison à Dijon. Commandez par téléphone, à emporter ou en livraison indépendante.',
+      'Thiéb, yassa, mafé et dégué faits maison à Dijon. Commandez par téléphone, à emporter ou en livraison sur Dijon.',
     robots: 'index,follow',
     jsonLd: menuJsonLd(),
   },
   about: {
     title: 'À propos & contact — WEST AFRICA | Dijon',
     description:
-      `Retrouvez West Africa au 64 rue d’Auxonne à Dijon. Horaires, accès et contact. Commandes et livraison indépendante par téléphone au ${RESTAURANT_INFO.phone}.`,
+      `West Africa, 64 rue d’Auxonne. Devis pour vos événements par e-mail. Commandes et livraison sur Dijon par téléphone au ${RESTAURANT_INFO.phone}.`,
     ogTitle: 'À propos & contact — WEST AFRICA | Dijon',
     ogDescription:
       "Histoire des fondateurs, horaires, itinéraire 64 rue d'Auxonne à Dijon, contact direct et politique sans réservation.",

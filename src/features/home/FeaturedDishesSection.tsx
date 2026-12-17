@@ -149,7 +149,7 @@ export function FeaturedDishesSection() {
                   </Text>
                 </View>
               </View>
-              <View style={[styles.caption, { minHeight: imageWidth < 300 ? 126 : 104 }]}>
+              <View style={[styles.caption, { minHeight: imageWidth < 300 ? 134 : 104 }]}>
                 <Text style={styles.name}>{dish.name}</Text>
                 <Text style={styles.description}>{dish.description}</Text>
               </View>

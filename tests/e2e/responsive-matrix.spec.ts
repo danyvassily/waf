@@ -120,7 +120,7 @@ test.describe('WAF LOT 06 — Full 21-viewport responsive matrix & interactive s
     await page.goto('/carte', { waitUntil: 'networkidle' });
 
     await page
-      .getByRole('button', { name: /^Thiéb rouge poulet/ })
+      .getByRole('button', { name: /^Thiéb rouge – cuisse de poulet/ })
       .first()
       .click();
     const dialog = page.getByRole('dialog');

@@ -26,7 +26,7 @@ describe('menu catalog contract', () => {
     }
   });
 
-  it('references only registered assets and never duplicates Pastels Thon photo for Viande Hachée', () => {
+  it('uses registered assets and the same approved photo for both pastels', () => {
     const validIds = new Set(Object.keys(ASSET_REGISTRY));
     for (const item of MENU_ITEMS) {
       if (item.imageId) {
@@ -35,7 +35,12 @@ describe('menu catalog contract', () => {
     }
     const pastelsViande = MENU_ITEMS.find((item) => item.id === 'pastels-viande-hachee');
     expect(pastelsViande).toBeDefined();
-    expect(pastelsViande?.imageId).toBeUndefined();
+    const pastelsThon = MENU_ITEMS.find((item) => item.id === 'pastels-thon-4');
+    expect(pastelsThon?.imageId).toBe('food-pastels-thon');
+    expect(pastelsViande?.imageId).toBe(pastelsThon?.imageId);
+    expect(pastelsViande?.description).toContain('viande hachée');
+    expect(pastelsViande?.priceCents).toBe(750);
+    expect(pastelsThon?.priceCents).toBe(650);
   });
 
   it('uses the correct rice, vegetables and olives for each recipe', () => {
@@ -55,6 +60,34 @@ describe('menu catalog contract', () => {
     expect(withOlives.map((item) => item.id)).toEqual(['yassa-poulet']);
     expect(description('degue')).toMatch(/mil.*yaourt/);
     expect(description('degue')).not.toMatch(/olive|coco/i);
+  });
+
+  it('distinguishes the chicken cuts, attiéké toppings and three choices for Afro Veggie', () => {
+    const item = (id: string) => MENU_ITEMS.find((dish) => dish.id === id);
+    for (const id of ['thieb-rouge-poulet', 'mafe-poulet', 'yassa-poulet']) {
+      expect(item(id)?.name).toContain('cuisse de poulet');
+      expect(item(id)?.description).toMatch(/cuisse de poulet/i);
+    }
+    for (const id of ['attieke-poulet', 'attieke-poisson']) {
+      expect(item(id)?.description).toMatch(
+        /oignons caramélisés.*concombres, tomates et oignons rouges/,
+      );
+    }
+    expect(item('attieke-poulet')?.description).toContain('Cuisse de poulet');
+    expect(item('attieke-poisson')?.description).toContain('Poisson cuit');
+    expect(item('assiette-afro-veggie')?.description).toContain(
+      'oignons caramélisés, sauce arachide ou sauce tomate épicée',
+    );
+  });
+
+  it('keeps still water separate and offers four distinct tiramisus at the confirmed price', () => {
+    expect(MENU_ITEMS.find((dish) => dish.id === 'eau-plate')?.priceCents).toBe(100);
+    expect(MENU_ITEMS.find((dish) => dish.id === 'eau-gazeuse')?.priceCents).toBe(200);
+    const tiramisus = MENU_ITEMS.filter((dish) => dish.id.startsWith('tiramisu-'));
+    expect(tiramisus).toHaveLength(4);
+    expect(tiramisus.map((dish) => dish.name)).toContain('Tiramisu spéculoos');
+    expect(tiramisus.map((dish) => dish.name)).toContain('Tiramisu Nutella');
+    for (const dish of tiramisus) expect(dish.priceCents).toBe(450);
   });
 
   it('exposes featured dishes and formats euro prices cleanly', () => {

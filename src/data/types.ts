@@ -41,6 +41,7 @@ export interface MenuItem {
   readonly allergens?: readonly string[];
   readonly isFeatured?: boolean;
   readonly isVegetarian?: boolean;
+  readonly availabilityNote?: string;
   readonly availability: 'available' | 'pending-validation';
 }
 

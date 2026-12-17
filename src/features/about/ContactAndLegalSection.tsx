@@ -14,7 +14,7 @@ export function ContactAndLegalSection() {
       <View nativeID="contact" style={styles.section}>
         <SectionHeading
           title="Contact &amp; réseaux"
-          subtitle="Pour commander ou organiser une livraison, appelez directement le restaurant."
+          subtitle="Pour commander ou organiser une livraison sur Dijon, appelez directement le restaurant."
         />
 
         <View style={[styles.contactGrid, !isDesktop && styles.contactGridStacked]}>
@@ -60,12 +60,19 @@ export function ContactAndLegalSection() {
             />
           </View>
         </View>
-        <Text style={styles.contactHint}>
-          Pour les autres demandes, écrivez-nous à{' '}
+        <View style={styles.events}>
+          <View style={styles.eventCopy}>
+            <Text accessibilityRole="header" aria-level={3} style={styles.contactValue}>
+              Événements et devis
+            </Text>
+            <Text style={styles.contactHint}>
+              Vous organisez un événement ? Écrivez-nous pour demander un devis.
+            </Text>
+          </View>
           <Link href={`mailto:${RESTAURANT_INFO.email}`} style={styles.email}>
             {RESTAURANT_INFO.email}
           </Link>
-        </Text>
+        </View>
       </View>
 
       <View style={[styles.legalGrid, !isDesktop && styles.legalGridStacked]}>
@@ -178,8 +185,24 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: COLORS.inkPrimary,
   },
+  events: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: SPACING.sm,
+    marginTop: SPACING.xs,
+    paddingVertical: SPACING.lg,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.borderWarm,
+  },
+  eventCopy: { gap: SPACING.xs, flexBasis: 440, flexGrow: 1, flexShrink: 1, minWidth: 0 },
   email: {
-    color: COLORS.orangeTextOnCream,
+    fontFamily: FONTS.sans,
+    fontSize: 16,
+    lineHeight: 24,
+    paddingVertical: 10,
+    color: COLORS.redLink,
     fontWeight: '700',
     textDecorationLine: 'underline',
   },

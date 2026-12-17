@@ -49,7 +49,7 @@ for (const width of [320, 393, 768, 1024, 1440, 3384]) {
   }) => {
     await page.setViewportSize({ width, height: width === 3384 ? 1350 : 852 });
     await page.goto('/carte', { waitUntil: 'networkidle' });
-    await checkLabels(page, 43, 'full menu');
+    await checkLabels(page, MENU_ITEMS.length, 'full menu');
     for (const category of MENU_CATEGORIES) {
       await choose(page, category.shortLabel);
       await checkLabels(
@@ -59,18 +59,18 @@ for (const width of [320, 393, 768, 1024, 1440, 3384]) {
       );
       if (category.shortLabel === 'Plats') {
         await expect(page.locator('[data-part=plateTitle]')).toHaveCount(10);
-        await page.getByRole('button', { name: /^Yassa poulet/ }).click();
+        await page.getByRole('button', { name: /^Yassa – cuisse de poulet/ }).click();
         await expect(page.getByRole('dialog')).toContainText('olives');
         await page.keyboard.press('Escape');
         await expect(page.getByRole('dialog')).toHaveCount(0);
         await page.getByRole('button', { name: 'Afficher toute la carte' }).click();
         await expect(page.locator('#categories-carte')).toBeInViewport();
         await expect(page.locator('#categories-carte :focus')).toHaveCount(1);
-        await checkLabels(page, 43, 'back to the top of the menu');
+        await checkLabels(page, MENU_ITEMS.length, 'back to the top of the menu');
       }
     }
     await choose(page, 'Toute la carte');
-    await checkLabels(page, 43, 'reset');
+    await checkLabels(page, MENU_ITEMS.length, 'reset');
   });
 }
 
@@ -78,7 +78,7 @@ test('menu • keyboard, empty combination, reset and fallback font', async ({ p
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/carte', { waitUntil: 'networkidle' });
   await page.addStyleTag({ content: '#carte { --tall: Arial, sans-serif; }' });
-  await checkLabels(page, 43, 'fallback font');
+  await checkLabels(page, MENU_ITEMS.length, 'fallback font');
   const trigger = page.locator('[data-part=choose]');
   await trigger.press('Enter');
   await page.getByRole('tab', { name: 'Toute la carte' }).press('ArrowRight');
@@ -92,7 +92,7 @@ test('menu • keyboard, empty combination, reset and fallback font', async ({ p
   await expect(page.getByText('Aucun plat ne correspond à ces filtres.')).toBeVisible();
   await page.getByRole('button', { name: 'Afficher toute la carte' }).click();
   await expect(veg).not.toBeChecked();
-  await checkLabels(page, 43, 'clear both filters');
+  await checkLabels(page, MENU_ITEMS.length, 'clear both filters');
 });
 
 test('home • featured dishes adapt to viewport and support keyboard, wrap, details and reduced motion', async ({
@@ -128,7 +128,7 @@ test('home • featured dishes adapt to viewport and support keyboard, wrap, det
   await region.getByRole('button', { name: 'Plat précédent' }).press('Enter');
   await expect(dishes.first()).toHaveAccessibleName(/^Attiéké poisson/);
   await region.getByRole('button', { name: 'Plat suivant' }).press('Enter');
-  await expect(dishes.first()).toHaveAccessibleName(/^Thiéb rouge poulet/);
+  await expect(dishes.first()).toHaveAccessibleName(/^Thiéb rouge – cuisse de poulet/);
   await dishes.first().press('Enter');
   const dialog = page.getByRole('dialog');
   await expect(dialog).toContainText('chou et carottes');
@@ -167,9 +167,9 @@ test.describe('home • gestures', () => {
       });
     };
     await swipe(250, 160);
-    await expect(dish).toHaveAccessibleName(/^Thiéb rouge poulet/);
+    await expect(dish).toHaveAccessibleName(/^Thiéb rouge – cuisse de poulet/);
     await swipe(80, 370);
-    await expect(dish).toHaveAccessibleName(/^Yassa poulet/);
+    await expect(dish).toHaveAccessibleName(/^Yassa – cuisse de poulet/);
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
@@ -184,7 +184,7 @@ test('home • automatic rotation and pause', async ({ page }) => {
   await expect(region.getByText('02 / 05')).toBeVisible({ timeout: 11500 });
   await region.getByRole('button', { name: 'Suspendre le défilement' }).click();
   await expect(region.getByRole('button', { name: 'Lancer le défilement' })).toBeVisible();
-  await expect(region.getByRole('button', { name: /^Yassa poulet/ })).toBeInViewport();
+  await expect(region.getByRole('button', { name: /^Yassa – cuisse de poulet/ })).toBeInViewport();
   await page.mouse.move(0, 0);
   await page.waitForTimeout(7300);
   await expect(region.getByText('02 / 05')).toBeVisible();
@@ -193,7 +193,7 @@ test('home • automatic rotation and pause', async ({ page }) => {
 test('mobile • footer anchors and modal hours scroll into view', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/carte', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: /^Yassa poulet/ }).click();
+  await page.getByRole('button', { name: /^Yassa – cuisse de poulet/ }).click();
   await page
     .getByRole('dialog')
     .getByRole('link', { name: /Horaires/ })

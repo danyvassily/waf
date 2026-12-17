@@ -16,7 +16,7 @@ const PROMISES = [
   },
   {
     symbol: '♡',
-    title: 'Livraison indépendante',
+    title: 'Livraison sur Dijon',
     subtitle: 'Sur simple appel au restaurant',
   },
 ] as const;

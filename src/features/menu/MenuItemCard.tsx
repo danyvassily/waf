@@ -11,6 +11,7 @@ interface MenuItemCardProps {
 export function MenuItemCard({ item, filtered, onSelect }: MenuItemCardProps) {
   const [name = '', sauce] = item.name.split(' · ');
   const split = name.indexOf(' ');
+  const variant = name.slice(split + 1).replace(/^– /, '').replace(' – ', '\n');
   const plate = item.category === 'plats-traditionnels';
   const euros = Math.floor(item.priceCents / 100);
   const cents = String(item.priceCents % 100).padStart(2, '0');
@@ -20,12 +21,20 @@ export function MenuItemCard({ item, filtered, onSelect }: MenuItemCardProps) {
       {...part('item')}
       onPress={() => onSelect(item)}
       accessibilityRole="button"
-      accessibilityLabel={`${item.name}, ${euros},${cents} €. Voir les ingrédients`}
+      accessibilityLabel={`${item.name}, ${euros},${cents} €. ${item.availabilityNote ? item.availabilityNote + '. ' : ''}Voir les ingrédients`}
     >
       <DishPhoto item={item} filtered={filtered} />
       <View {...part('label')}>
         {plate && split > 0 && <Text {...part('plateTitle')}>{name.slice(0, split)}</Text>}
-        <Text {...part('name')}>{plate && split > 0 ? name.slice(split + 1) : name}</Text>
+        <Text {...part('name')}>
+          {plate && split > 0 ? variant : name}
+          {item.availabilityNote && (
+            <Text {...part('availability')}>
+              {'\n'}
+              {item.availabilityNote}
+            </Text>
+          )}
+        </Text>
         <Text {...part('price')}>
           {euros}
           <Text {...part('cents')}>€{cents}</Text>

@@ -405,7 +405,9 @@
   width: 44%;
 }
 #carte [data-part='veggie'] [data-part='label'] {
+  position: static;
   width: 56%;
+  padding-block: 10px;
   padding-right: 3%;
   align-items: center;
 }
@@ -419,9 +421,11 @@
   text-align: center;
 }
 #carte [data-part='veggie'] [data-part='price'] {
+  /* Aligner le prix sur l’encoche du flyer même quand les sauces occupent plusieurs lignes. */
   position: absolute;
-  top: 0;
-  right: 100%;
+  top: calc(50% - 15cqi);
+  right: 56%;
+  padding-block: 1.65cqi;
   font-size: 5.7cqi;
   border-radius: 1.8cqi;
 }
@@ -480,10 +484,6 @@
 #carte [data-part='veggie'] [data-part='name'] {
   max-width: 90%;
 }
-#carte [data-part='veggie'] [data-part='price'] {
-  top: 0;
-  right: 99%;
-}
 #carte [data-part='drinks'] [data-part='heading'] {
   font-size: 14cqi;
 }
@@ -509,6 +509,12 @@
   font-size: max(12px, 4cqi);
   flex-shrink: 1;
   letter-spacing: -0.02em;
+}
+#carte [data-part='availability'] {
+  color: #a24502;
+  font: 700 0.9em/1.3 var(--heavy);
+  text-transform: none;
+  letter-spacing: 0;
 }
 #carte [data-part='lines'] [data-part='price'] {
   font-size: max(15px, 5cqi);
@@ -858,6 +864,9 @@
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
+}
+#incontournables [role='button'] [dir] {
+  text-wrap: balance;
 }
 #incontournables [role='button']:focus-visible {
   outline-offset: -4px;

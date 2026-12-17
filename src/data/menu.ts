@@ -173,7 +173,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: 'mafe-poulet',
     slug: 'mafe-poulet',
-    name: 'Mafé – cuisse de poulet',
+    name: 'Mafé poulet',
     category: 'plats-traditionnels',
     imageId: 'food-mafe-poulet',
     description: 'Cuisse de poulet mijotée dans une sauce à l’arachide, servie avec du riz blanc parfumé.',

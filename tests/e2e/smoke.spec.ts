@@ -75,6 +75,15 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.keyboard.press('Escape');
     await expect(detail).toHaveCount(0);
 
+    const mafe = page.getByRole('button', { name: /^Mafé poulet, 14,00 €/ });
+    await expect(mafe.locator('[data-part="plateTitle"]')).toHaveText('Mafé');
+    await expect(mafe.locator('[data-part="name"]')).toHaveText('poulet');
+    await mafe.click();
+    await expect(detail.getByRole('heading', { level: 2 })).toHaveText('Mafé poulet');
+    await expect(detail).toContainText('Cuisse de poulet mijotée dans une sauce à l’arachide');
+    await page.keyboard.press('Escape');
+    await expect(detail).toHaveCount(0);
+
     const filter = page.getByRole('checkbox', { name: 'Végétarien' });
     await filter.click();
     await expect(filter).toBeChecked();

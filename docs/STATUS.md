@@ -179,3 +179,10 @@ Le restaurant souhaite le descriptif exact du flyer. La carte, la sélection Veg
 - Relecture indépendante du contenu, des captures et des tests. Contrôle du lien `/carte#plats-vegetariens` à 393, 973 et 1 440 px et du descriptif dans les exports HTML et JSON-LD. Les mobiles ont été simulés.
 - `npm run typecheck`, `npm run lint`, `npm test` (21 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (205 réussites, 2 contrôles CLS spécifiques à Chromium ignorés ailleurs) et `npm run qa:capture` (13 captures) réussis. Les preuves visuelles restent hors du dépôt.
 - Vérifier le résultat de GitHub Actions et le commit affecté au domaine de production.
+
+## 17 décembre 2026 — Mafé poulet
+
+Codex, branche `feature/rnw-handoff`, après `7234364`. La carte et la fiche affichent « Mafé poulet ». Le descriptif précise toujours « Cuisse de poulet ». La comparaison des 46 articles exportés confirme que seul cet intitulé a changé.
+
+- Relecture indépendante et contrôle des deux libellés, du prix de 14 € et de la description sur cinq largeurs de 320 à 3 384 px, dont les 973 px des annotations. Contrôle du filtre Plats à 393 et 973 px. Mobiles simulés.
+- `npm run lint`, `npm run typecheck`, `npm test` (21 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (205 réussites, 2 contrôles CLS spécifiques à Chromium ignorés ailleurs) et `npm run qa:capture` (13 captures) réussis. Vérifier ensuite GitHub Actions et le commit de production.

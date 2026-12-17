@@ -66,7 +66,7 @@ describe('menu catalog contract', () => {
     const item = (id: string) => MENU_ITEMS.find((dish) => dish.id === id);
     expect(item('thieb-rouge-poulet')?.name).toBe('Thiéb rouge - poulet');
     expect(item('yassa-poulet')?.name).toBe('Yassa-poulet');
-    expect(item('mafe-poulet')?.name).toBe('Mafé – cuisse de poulet');
+    expect(item('mafe-poulet')?.name).toBe('Mafé poulet');
     for (const id of ['thieb-rouge-poulet', 'mafe-poulet', 'yassa-poulet']) {
       expect(item(id)?.description).toMatch(/cuisse de poulet/i);
     }

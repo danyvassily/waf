@@ -26,9 +26,10 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
       for (const link of await phoneLinks.all()) {
         await expect(link).toHaveAttribute('href', 'tel:+33380513055');
       }
-      await expect(page.getByRole('main')).toContainText(/livraison sur Dijon/i);
+      await expect(page.getByRole('main')).toContainText(/livraison sur Dijon et alentours/i);
       await expect(page.locator('body')).not.toContainText(/livraison indépendante/i);
       const footer = page.getByRole('contentinfo');
+      await expect(footer).toContainText('Livraison sur Dijon et alentours');
       await expect(footer).toContainText('Devis pour un événement');
       await expect(footer.locator('a[href^="mailto:"]')).toHaveAttribute(
         'href',
@@ -85,6 +86,32 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.getByRole('button', { name: /^Dégué/ }).click();
     await expect(detail).toContainText('mil et yaourt');
     await expect(detail).not.toContainText(/olive|coco/i);
+  });
+
+  test('shows the Afro Veggie flyer description on the menu, filtered view and dialog', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 973, height: 990 });
+    await page.goto('/carte', { waitUntil: 'networkidle' });
+    const dish = page.getByRole('button', { name: /^Assiette Afro Veggie, 12,00 €/ });
+    const rows = [
+      'Base au choix :', 'Riz blanc ou riz cassé rouge',
+      'Accompagnements :', 'Banane plantain, légumes (carottes, chou)...',
+      'Sauce au choix :', 'Sauce tomate épicée, sauce arachide, sauce oignons',
+    ];
+    const intro = 'Un plat complet et savoureux 100% végétarien inspiré des saveurs africaines';
+    await expect(dish.getByText(intro, { exact: true })).toBeVisible();
+    await expect(dish.locator('[data-part="composition"] > * > *')).toHaveText(rows);
+    await page.getByRole('tab', { name: 'Veggie' }).click();
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expect(dish.getByText(intro, { exact: true })).toBeVisible();
+    await expect(dish.locator('[data-part="composition"] > * > *')).toHaveText(rows);
+    await dish.click();
+    const detail = page.getByRole('dialog', { name: 'Assiette Afro Veggie' });
+    await expect(detail.getByText(intro, { exact: true })).toBeVisible();
+    await expect(detail.locator('[data-part="composition"] > * > *')).toHaveText(rows);
+    await expect(detail).toContainText('Arachides si vous choisissez la sauce arachide');
+    await expect(detail.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:+33380513055');
   });
 
   test('shows the shared pastels photo, new menu prices and seasonal fruit dialog', async ({

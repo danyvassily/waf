@@ -77,9 +77,15 @@ describe('menu catalog contract', () => {
     }
     expect(item('attieke-poulet')?.description).toContain('Cuisse de poulet');
     expect(item('attieke-poisson')?.description).toContain('Poisson cuit');
-    expect(item('assiette-afro-veggie')?.description).toContain(
-      'oignons caramélisés, sauce arachide ou sauce tomate épicée',
+    const veggie = item('assiette-afro-veggie');
+    expect(veggie?.description).toBe(
+      'Un plat complet et savoureux 100% végétarien inspiré des saveurs africaines',
     );
+    expect(veggie?.composition).toEqual([
+      { label: 'Base au choix', value: 'Riz blanc ou riz cassé rouge' },
+      { label: 'Accompagnements', value: 'Banane plantain, légumes (carottes, chou)...' },
+      { label: 'Sauce au choix', value: 'Sauce tomate épicée, sauce arachide, sauce oignons' },
+    ]);
   });
 
   it('keeps still water separate and offers four distinct tiramisus at the confirmed price', () => {

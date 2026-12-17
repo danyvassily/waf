@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 import type { MenuItem } from '@/data/types';
 import { DishPhoto, part } from './FlyerPhoto';
+import { MenuComposition } from './MenuComposition';
 
 interface MenuItemCardProps {
   readonly item: MenuItem;
@@ -15,6 +16,12 @@ export function MenuItemCard({ item, filtered, onSelect }: MenuItemCardProps) {
   const split = name.indexOf(' ');
   const euros = Math.floor(item.priceCents / 100);
   const cents = String(item.priceCents % 100).padStart(2, '0');
+  const price = (
+    <Text {...part('price')}>
+      {euros}
+      <Text {...part('cents')}>€{cents}</Text>
+    </Text>
+  );
 
   return (
     <Pressable
@@ -23,7 +30,14 @@ export function MenuItemCard({ item, filtered, onSelect }: MenuItemCardProps) {
       accessibilityRole="button"
       accessibilityLabel={`${item.name}, ${euros},${cents} €. ${item.availabilityNote ? item.availabilityNote + '. ' : ''}Voir les ingrédients`}
     >
-      <DishPhoto item={item} filtered={filtered} />
+      {item.composition ? (
+        <View {...part('platter')}>
+          <DishPhoto item={item} filtered={false} />
+          {price}
+        </View>
+      ) : (
+        <DishPhoto item={item} filtered={filtered} />
+      )}
       <View {...part('label')}>
         {plate && split > 0 && <Text {...part('plateTitle')}>{name.slice(0, split)}</Text>}
         <Text {...part('name')}>
@@ -35,15 +49,13 @@ export function MenuItemCard({ item, filtered, onSelect }: MenuItemCardProps) {
             </Text>
           )}
         </Text>
-        <Text {...part('price')}>
-          {euros}
-          <Text {...part('cents')}>€{cents}</Text>
-        </Text>
+        {!item.composition && price}
         {sauce ? <Text {...part('sauce')}>{sauce}</Text> : null}
-        {item.category === 'plats-vegetariens' && (
+        {item.composition && (
           <Text {...part('details')}>{item.description}</Text>
         )}
       </View>
+      {item.composition && <MenuComposition rows={item.composition} />}
     </Pressable>
   );
 }

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Link, type Href } from 'expo-router';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { RESTAURANT_INFO } from '@/data/restaurant';
+import { DELIVERY_AREA, RESTAURANT_INFO } from '@/data/restaurant';
 import { COLORS, FONTS, RADII, SHADOWS, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 
@@ -14,7 +14,7 @@ export function ContactAndLegalSection() {
       <View nativeID="contact" style={styles.section}>
         <SectionHeading
           title="Contact &amp; réseaux"
-          subtitle="Pour commander ou organiser une livraison sur Dijon, appelez directement le restaurant."
+          subtitle={`Pour commander ou organiser une livraison sur ${DELIVERY_AREA}, appelez directement le restaurant.`}
         />
 
         <View style={[styles.contactGrid, !isDesktop && styles.contactGridStacked]}>

@@ -1,6 +1,6 @@
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Link, type Href } from 'expo-router';
-import { RESTAURANT_INFO } from '@/data/restaurant';
+import { DELIVERY_AREA, RESTAURANT_INFO } from '@/data/restaurant';
 import { COLORS, FONTS, LAYOUT, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
 import { getAsset } from '@/lib/assetRegistry';
@@ -32,7 +32,7 @@ export function SiteFooter() {
               </View>
             </View>
             <Text style={styles.tagline}>
-              Plats faits maison. Livraison sur Dijon. Commandez par téléphone.
+              Plats faits maison. Livraison sur {DELIVERY_AREA}. Commandez par téléphone.
             </Text>
             <Text style={styles.addressLine}>{RESTAURANT_INFO.address}</Text>
             <Link href={RESTAURANT_INFO.phoneHref as Href} asChild>

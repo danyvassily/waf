@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { NoReservationBanner } from '@/components/ui/NoReservationBanner';
 import { COLORS, FONTS, LAYOUT, SPACING } from '@/design/tokens';
+import { DELIVERY_AREA } from '@/data/restaurant';
 import { useResponsive } from '@/hooks/useResponsive';
 
 const PROMISES = [
@@ -16,7 +17,7 @@ const PROMISES = [
   },
   {
     symbol: '♡',
-    title: 'Livraison sur Dijon',
+    title: `Livraison sur ${DELIVERY_AREA}`,
     subtitle: 'Sur simple appel au restaurant',
   },
 ] as const;

@@ -19,6 +19,9 @@ test.describe('Accueil mobile — image du hero visible et bas de page sans chev
   }) => {
     await page.goto('/#actualites', { waitUntil: 'networkidle' });
     const news = page.locator('#actualites');
+    await expect(news).toContainText(
+      'Un plat complet et savoureux 100% végétarien inspiré des saveurs africaines',
+    );
     const photos = news.locator('#actualite-bissap, #actualite-veggie');
     await expect(news).toBeInViewport();
     await expect(photos).toHaveCount(2);

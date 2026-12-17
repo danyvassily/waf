@@ -3,7 +3,7 @@ import { Link, type Href } from 'expo-router';
 import { Platform, Pressable, Text, View } from 'react-native';
 import { PageShell } from '@/components/layout/PageShell';
 import { MENU_CATEGORIES, MENU_ITEMS, MENU_PRICE_NOTE } from '@/data/menu';
-import { RESTAURANT_INFO } from '@/data/restaurant';
+import { DELIVERY_AREA, RESTAURANT_INFO } from '@/data/restaurant';
 import type { MenuCategoryId, MenuItem } from '@/data/types';
 import { FlyerPhoto, part } from '@/features/menu/FlyerPhoto';
 import { MenuHero } from '@/features/menu/MenuHero';
@@ -164,7 +164,7 @@ export default function MenuPage() {
                   <FlyerPhoto id="cover" />
                   <View {...part('orangeBand')}>
                     <Text>Savourez nos plats faits maison</Text>
-                    <Text>Sur place · À emporter · Livraison sur Dijon</Text>
+                    <Text>Sur place · À emporter · Livraison sur {DELIVERY_AREA}</Text>
                     <Text>Commandez directement par téléphone</Text>
                   </View>
                   <Link href={RESTAURANT_INFO.phoneHref as Href} {...part('bigPhone')}>
@@ -185,7 +185,9 @@ export default function MenuPage() {
                   {category.id === 'plats-traditionnels' ? (
                     <View {...part('plates')}>{plates.map(card)}</View>
                   ) : (
-                    <View {...part('lines')}>{group(category.id)}</View>
+                    <View {...part(category.id === 'plats-vegetariens' ? 'veggie' : 'lines')}>
+                      {group(category.id)}
+                    </View>
                   )}
                 </View>
               ))}

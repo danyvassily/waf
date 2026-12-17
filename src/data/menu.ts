@@ -1,5 +1,8 @@
 import type { MenuCategoryId, MenuCategoryMeta, MenuItem } from './types';
 
+export const AFRO_VEGGIE_INTRO =
+  'Un plat complet et savoureux 100% végétarien inspiré des saveurs africaines';
+
 export const MENU_PRICE_NOTE =
   "Tarifs indicatifs issus de la carte fournie par le restaurant · allergènes et disponibilités du jour à confirmer auprès de l'équipe sur place.";
 
@@ -20,7 +23,7 @@ export const MENU_CATEGORIES: readonly MenuCategoryMeta[] = [
     id: 'plats-vegetariens',
     label: 'Plat végétarien',
     shortLabel: 'Veggie',
-    subtitle: 'Une assiette généreuse 100 % végétarienne préparée à la commande.',
+    subtitle: AFRO_VEGGIE_INTRO,
   },
   {
     id: 'salades',
@@ -242,7 +245,12 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     name: 'Assiette Afro Veggie',
     category: 'plats-vegetariens',
     imageId: 'food-afro-veggie',
-    description: 'Riz blanc ou riz cassé rouge, banane plantain et légumes. Au choix, oignons caramélisés, sauce arachide ou sauce tomate épicée.',
+    description: AFRO_VEGGIE_INTRO,
+    composition: [
+      { label: 'Base au choix', value: 'Riz blanc ou riz cassé rouge' },
+      { label: 'Accompagnements', value: 'Banane plantain, légumes (carottes, chou)...' },
+      { label: 'Sauce au choix', value: 'Sauce tomate épicée, sauce arachide, sauce oignons' },
+    ],
     allergens: ['Arachides si vous choisissez la sauce arachide'],
     priceCents: 1200,
     isVegetarian: true,

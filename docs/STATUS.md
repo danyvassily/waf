@@ -169,3 +169,13 @@ Le vendredi et le samedi soir, le service va de 18 h 30 à minuit. Le samedi mid
 - Relecture indépendante du code, des tests et des captures. Les titres, les prix et les descriptions ont été contrôlés sur cinq largeurs, dont les 973 px des annotations. Les captures restent hors du dépôt.
 - Contrôles sur la version finale réussis avec `npm run typecheck`, `npm run lint`, `npm test` (21 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (202 réussites et deux contrôles CLS réservés à Chromium ignorés sur les autres moteurs), `npm run qa:capture` (13 captures). Écrans mobiles simulés.
 - Après publication, contrôler le résultat GitHub Actions et le commit affecté au domaine de production.
+
+## 17 décembre 2026 — Zone de livraison et assiette Afro Veggie
+
+Codex, branche existante `feature/rnw-handoff`, après `fe7695d`. Les trois pages et leurs métadonnées utilisent « Livraison sur Dijon et alentours ». Le montant minimum, les frais selon le secteur et la commande par téléphone sont inchangés.
+
+Le restaurant souhaite le descriptif exact du flyer. La carte, la sélection Veggie, la fiche et les données structurées reprennent les trois rubriques dans le même ordre, avec « sauce oignons ». L’accueil reprend la même phrase d’introduction. Le tarif reste à 12 €. Le visuel déjà intégré est conservé. Sur les petits écrans, les rubriques passent sous la photo.
+
+- Relecture indépendante du contenu, des captures et des tests. Contrôle du lien `/carte#plats-vegetariens` à 393, 973 et 1 440 px et du descriptif dans les exports HTML et JSON-LD. Les mobiles ont été simulés.
+- `npm run typecheck`, `npm run lint`, `npm test` (21 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (205 réussites, 2 contrôles CLS spécifiques à Chromium ignorés ailleurs) et `npm run qa:capture` (13 captures) réussis. Les preuves visuelles restent hors du dépôt.
+- Vérifier le résultat de GitHub Actions et le commit affecté au domaine de production.

@@ -1,4 +1,5 @@
 import { ANCHORS, ROUTES } from '@/lib/routes';
+import { AFRO_VEGGIE_INTRO } from './menu';
 import type { MediaItem } from './types';
 
 export const VIDEO_ITEMS: readonly MediaItem[] = [
@@ -44,8 +45,7 @@ export const HOME_NEWS = {
   feature: {
     title: 'Afro Veggie',
     accent: '& bubble teas',
-    summary:
-      'Riz, alloco, légumes et sauce au choix pour l’assiette végétarienne. Et pour le bubble tea maison, bissap ou gingembre ?',
+    summary: `${AFRO_VEGGIE_INTRO}. Et pour le bubble tea maison, bissap ou gingembre\u202f?`,
     sourceUrl: ROUTES.menu,
     tea: 'food-bubble-tea-bissap',
     plate: 'food-afro-veggie',

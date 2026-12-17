@@ -1,5 +1,5 @@
 import { MENU_CATEGORIES, MENU_ITEMS } from './menu';
-import { RESTAURANT_INFO } from './restaurant';
+import { DELIVERY_AREA, RESTAURANT_INFO } from './restaurant';
 
 export interface SeoMetadata {
   readonly title: string;
@@ -40,7 +40,9 @@ const menuJsonLd = (): Readonly<Record<string, unknown>> => ({
     hasMenuItem: MENU_ITEMS.filter((item) => item.category === category.id).map((item) => ({
       '@type': 'MenuItem',
       name: item.name,
-      description: item.description,
+      description: item.composition
+        ? [item.description, ...item.composition.map(({ label, value }) => `${label} : ${value}`)].join('\n')
+        : item.description,
       offers: {
         '@type': 'Offer',
         priceCurrency: 'EUR',
@@ -54,10 +56,10 @@ export const SEO_METADATA = {
   home: {
     title: 'WEST AFRICA — Afro Street Food à Dijon | Fait maison',
     description:
-      `Afro Street Food à Dijon. Thiéb, mafé et yassa faits maison. Pour commander ou demander une livraison sur Dijon, appelez le ${RESTAURANT_INFO.phone}.`,
+      `Afro Street Food à Dijon. Thiéb, mafé et yassa faits maison. Pour commander ou demander une livraison sur ${DELIVERY_AREA}, appelez le ${RESTAURANT_INFO.phone}.`,
     ogTitle: 'WEST AFRICA — Afro Street Food à Dijon | Fait maison',
     ogDescription:
-      `Plats faits maison sur place ou à emporter. Livraison sur Dijon. Appelez le ${RESTAURANT_INFO.phone}.`,
+      `Plats faits maison sur place ou à emporter. Livraison sur ${DELIVERY_AREA}. Appelez le ${RESTAURANT_INFO.phone}.`,
     robots: 'index,follow',
     jsonLd: restaurantJsonLd(),
   },
@@ -67,14 +69,14 @@ export const SEO_METADATA = {
       'Découvrez la carte Afro Street Food de West Africa à Dijon. Thiéb, yassa, mafé, desserts faits maison et boissons. Commandes par téléphone.',
     ogTitle: 'Notre carte — WEST AFRICA | Dijon',
     ogDescription:
-      'Thiéb, yassa, mafé et dégué faits maison à Dijon. Commandez par téléphone, à emporter ou en livraison sur Dijon.',
+      `Thiéb, yassa, mafé et dégué faits maison à Dijon. Commandez par téléphone, à emporter ou en livraison sur ${DELIVERY_AREA}.`,
     robots: 'index,follow',
     jsonLd: menuJsonLd(),
   },
   about: {
     title: 'À propos & contact — WEST AFRICA | Dijon',
     description:
-      `West Africa, 64 rue d’Auxonne. Devis pour vos événements par e-mail. Commandes et livraison sur Dijon par téléphone au ${RESTAURANT_INFO.phone}.`,
+      `West Africa, 64 rue d’Auxonne. Devis pour vos événements par e-mail. Commandes et livraison sur ${DELIVERY_AREA} par téléphone au ${RESTAURANT_INFO.phone}.`,
     ogTitle: 'À propos & contact — WEST AFRICA | Dijon',
     ogDescription:
       "Histoire des fondateurs, horaires, itinéraire 64 rue d'Auxonne à Dijon, contact direct et politique sans réservation.",

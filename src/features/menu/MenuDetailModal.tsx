@@ -11,6 +11,7 @@ import { COLORS, FONTS, LAYOUT, RADII, SHADOWS, SPACING } from '@/design/tokens'
 import type { AssetId } from '@/lib/assetRegistry';
 import { ANCHORS } from '@/lib/routes';
 import type { Href } from 'expo-router';
+import { MenuComposition } from './MenuComposition';
 
 interface MenuDetailModalProps {
   readonly item: MenuItem | null;
@@ -119,7 +120,7 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
                     {(item.priceCents / 100).toFixed(2).replace('.', ',')} €
                   </Text>
                 </View>
-                {item.isVegetarian ? (
+                {item.isVegetarian && !item.composition ? (
                   <View style={styles.vegPill}>
                     <Text style={styles.vegPillText}>100 % végétarien</Text>
                   </View>
@@ -130,7 +131,12 @@ export function MenuDetailModal({ item, onClose }: MenuDetailModalProps) {
             {item.availabilityNote && (
               <Text style={styles.availability}>{item.availabilityNote}</Text>
             )}
-            {item.description ? <Text style={styles.description}>{item.description}</Text> : null}
+            {item.description ? (
+              <Text style={[styles.description, item.composition && styles.intro]}>
+                {item.description}
+              </Text>
+            ) : null}
+            {item.composition && <MenuComposition rows={item.composition} />}
 
             {item.allergens && item.allergens.length > 0 ? (
               <View style={styles.infoBox}>
@@ -285,6 +291,13 @@ const styles = StyleSheet.create({
     fontSize: 15,
     lineHeight: 23,
     color: COLORS.inkPrimary,
+  },
+  intro: {
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '700',
+    textAlign: 'center',
+    textTransform: 'uppercase',
   },
   infoBox: {
     borderTopWidth: 1,

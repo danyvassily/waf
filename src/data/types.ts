@@ -37,6 +37,7 @@ export interface MenuItem {
   readonly imageId?: string;
   readonly imageNote?: string;
   readonly description?: string;
+  readonly composition?: readonly { readonly label: string; readonly value: string }[];
   readonly priceCents: number;
   readonly allergens?: readonly string[];
   readonly isFeatured?: boolean;

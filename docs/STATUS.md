@@ -159,3 +159,13 @@ Après la version `8818b59`, la rubrique `/#actualites` reprend la proposition s
 - La relecture a porté sur les fiches et le rendu mobile. Le titre de l’assiette végétarienne dispose de plus d’espace sur les petits écrans et le prix reste aligné sur la photo. Le test de l’image d’accueil attend son chargement réel, car Firefox pouvait relever une source vide pendant le passage au rendu adaptatif.
 - Vérifications locales réussies avec `npm run typecheck`, `npm run lint`, `npm test` (20 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (202 réussites, 2 contrôles CLS réservés à Chromium ignorés ailleurs) et `npm run qa:capture` (13 captures). Contrôle complémentaire des liens, du texte des trois pages et des prix en JSON-LD. Les mobiles sont simulés. Les tests ne déclenchent aucun envoi d’e-mail ou appel téléphonique.
 - Contrôler ensuite le commit affecté au domaine de production et le résultat GitHub Actions.
+
+## 17 décembre 2026 — Intitulés du yassa et du thiéb rouge, horaires du week-end
+
+Codex, branche existante `feature/rnw-handoff`, à partir de `866016c`. Les fiches s’intitulent « Yassa-poulet » et « Thiéb rouge - poulet ». Sur les photos, le second libellé affiche « Poulet » et « Rouge poulet » comme sur la carte imprimée. Les deux descriptions précisent toujours le morceau servi. Les prix et le mafé restent inchangés.
+
+Le vendredi et le samedi soir, le service va de 18 h 30 à minuit. Le samedi midi reste de 11 h 30 à 14 h 30. Les deux tableaux utilisent la même source. Les horaires ont été contrôlés dans les exports HTML et dans le navigateur sur sept largeurs de 320 à 1 440 px. Lors du changement de disposition, une mesure intermédiaire a relevé une ligne de largeur nulle pendant une image. Le tableau reprend ses dimensions à l’image suivante et la page ne défile pas horizontalement.
+
+- Relecture indépendante du code, des tests et des captures. Les titres, les prix et les descriptions ont été contrôlés sur cinq largeurs, dont les 973 px des annotations. Les captures restent hors du dépôt.
+- Contrôles sur la version finale réussis avec `npm run typecheck`, `npm run lint`, `npm test` (21 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (202 réussites et deux contrôles CLS réservés à Chromium ignorés sur les autres moteurs), `npm run qa:capture` (13 captures). Écrans mobiles simulés.
+- Après publication, contrôler le résultat GitHub Actions et le commit affecté au domaine de production.

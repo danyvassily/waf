@@ -119,12 +119,14 @@ test.describe('WAF LOT 06 — Full 21-viewport responsive matrix & interactive s
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/carte', { waitUntil: 'networkidle' });
 
-    await page
-      .getByRole('button', { name: /^Thiéb rouge – cuisse de poulet/ })
-      .first()
-      .click();
+    const thieb = page.getByRole('button', { name: /^Thiéb rouge - poulet/ });
+    await expect(thieb.locator('[data-part="plateTitle"]')).toHaveText('Thiéb');
+    await expect(thieb.locator('[data-part="name"]')).toHaveText('rouge poulet');
+    await thieb.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('heading', { level: 2 })).toHaveText('Thiéb rouge - poulet');
+    await expect(dialog).toContainText('Cuisse de poulet, riz cassé rouge');
     await expect(dialog.getByRole('link', { name: /Commander au/ })).toHaveAttribute(
       'href',
       'tel:+33380513055',

@@ -71,7 +71,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: 'thieb-rouge-poulet',
     slug: 'thieb-rouge-poulet',
-    name: 'Thiéb rouge – cuisse de poulet',
+    name: 'Thiéb rouge - poulet',
     category: 'plats-traditionnels',
     imageId: 'food-thieb-poulet',
     description: 'Cuisse de poulet, riz cassé rouge à la sauce tomate épicée, chou et carottes.',
@@ -82,7 +82,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
   {
     id: 'yassa-poulet',
     slug: 'yassa-poulet',
-    name: 'Yassa – cuisse de poulet',
+    name: 'Yassa-poulet',
     category: 'plats-traditionnels',
     imageId: 'food-yassa-poulet',
     description: 'Cuisse de poulet marinée au citron et aux épices, oignons caramélisés et olives. Servie avec du riz blanc parfumé.',

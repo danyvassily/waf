@@ -51,19 +51,23 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.goto('/carte', { waitUntil: 'networkidle' });
     const dishes = page.getByRole('button', { name: /Voir les ingrédients/ });
     await expect(dishes).toHaveCount(46);
-    await expect(dishes.first()).toHaveAccessibleName(/^Yassa – cuisse de poulet/);
+    await expect(dishes.first()).toHaveAccessibleName(/^Yassa-poulet/);
     const labels = await dishes.evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute('aria-label')),
     );
     expect(new Set(labels).size).toBe(labels.length);
     await expect(page.locator('#carte [data-part="spread"]')).toHaveCount(2);
     const yassa = dishes.first();
+    await expect(yassa.locator('[data-part="plateTitle"]')).toHaveText('Yassa');
+    await expect(yassa.locator('[data-part="name"]')).toHaveText('poulet');
     expect(await yassa.locator('img').evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(
       550,
     );
     await yassa.click();
     const detail = page.getByRole('dialog');
-    await expect(detail).toHaveAccessibleName('Yassa – cuisse de poulet');
+    await expect(detail).toHaveAccessibleName('Yassa-poulet');
+    await expect(detail.getByRole('heading', { level: 2 })).toHaveText('Yassa-poulet');
+    await expect(detail).toContainText('Cuisse de poulet marinée');
     await expect(detail).toContainText('olives');
     await expect(detail).toContainText('riz blanc parfumé');
     await expect(detail).not.toContainText(/chou|carotte/);
@@ -73,7 +77,7 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     const filter = page.getByRole('checkbox', { name: 'Végétarien' });
     await filter.click();
     await expect(filter).toBeChecked();
-    await expect(page.getByRole('button', { name: /^Yassa – cuisse de poulet/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^Yassa-poulet/ })).toHaveCount(0);
     await filter.click();
     await page.getByRole('button', { name: /Toute la carte/ }).click();
     await page.getByRole('tab', { name: 'Desserts', exact: true }).click();
@@ -125,12 +129,12 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await expect(page).toHaveURL(/\/carte$/);
     await expect(page.getByText('NOTRE CARTE', { exact: true })).toBeVisible();
     await expect(
-      page.getByRole('button', { name: /^Thiéb rouge – cuisse de poulet/ }),
+      page.getByRole('button', { name: /^Thiéb rouge - poulet/ }),
     ).toBeVisible();
 
     await page.getByRole('tab', { name: 'Bubble Tea' }).click();
     await expect(page.getByText('Bubble Tea Bissap')).toBeVisible();
-    await expect(page.getByRole('button', { name: /^Thiéb rouge – cuisse de poulet/ })).toHaveCount(
+    await expect(page.getByRole('button', { name: /^Thiéb rouge - poulet/ })).toHaveCount(
       0,
     );
 

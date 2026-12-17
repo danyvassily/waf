@@ -22,8 +22,8 @@ export const RESTAURANT_INFO: RestaurantInfo = {
   hours: [
     { day: 'Lundi', closed: true },
     { day: 'Mardi – Jeudi', midday: '11h30 – 14h30', evening: '18h30 – 23h00' },
-    { day: 'Vendredi', evening: '18h30 – 23h00' },
-    { day: 'Samedi', midday: '11h30 – 14h30', evening: '18h30 – 23h00' },
+    { day: 'Vendredi', evening: '18h30 – 00h00' },
+    { day: 'Samedi', midday: '11h30 – 14h30', evening: '18h30 – 00h00' },
     { day: 'Dimanche', evening: '18h30 – 23h00' },
   ],
   deliveryTerms: 'Livraison sur Dijon dès 20 € de commande. Frais de livraison en supplément selon le secteur.',

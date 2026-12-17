@@ -9,10 +9,10 @@ interface MenuItemCardProps {
 }
 
 export function MenuItemCard({ item, filtered, onSelect }: MenuItemCardProps) {
-  const [name = '', sauce] = item.name.split(' · ');
-  const split = name.indexOf(' ');
-  const variant = name.slice(split + 1).replace(/^– /, '').replace(' – ', '\n');
+  const [title = '', sauce] = item.name.split(' · ');
   const plate = item.category === 'plats-traditionnels';
+  const name = plate ? title.replace(/ *[-–] */, ' ') : title;
+  const split = name.indexOf(' ');
   const euros = Math.floor(item.priceCents / 100);
   const cents = String(item.priceCents % 100).padStart(2, '0');
 
@@ -27,7 +27,7 @@ export function MenuItemCard({ item, filtered, onSelect }: MenuItemCardProps) {
       <View {...part('label')}>
         {plate && split > 0 && <Text {...part('plateTitle')}>{name.slice(0, split)}</Text>}
         <Text {...part('name')}>
-          {plate && split > 0 ? variant : name}
+          {plate && split > 0 ? name.slice(split + 1) : name}
           {item.availabilityNote && (
             <Text {...part('availability')}>
               {'\n'}

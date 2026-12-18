@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { continueOnHome } from './welcome';
 
 /**
  * Matrice complète des 21 viewports exigés par rules/RESPONSIVE.md
@@ -89,6 +90,7 @@ test.describe('WAF LOT 06 — Full 21-viewport responsive matrix & interactive s
   }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/', { waitUntil: 'networkidle' });
+    await continueOnHome(page);
 
     const toggle = page.getByRole('button', { name: 'Ouvrir le menu de navigation' });
     await expect(toggle).toBeVisible();

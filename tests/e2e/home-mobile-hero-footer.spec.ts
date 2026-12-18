@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { continueOnHome } from './welcome';
 
 const MOBILE_VIEWPORTS = [
   { width: 320, height: 568 },
@@ -18,6 +19,7 @@ test.describe('Accueil mobile — image du hero visible et bas de page sans chev
     page,
   }) => {
     await page.goto('/#actualites', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('dialog')).toHaveCount(0);
     const news = page.locator('#actualites');
     await expect(news).toContainText(
       'Un plat complet et savoureux 100% végétarien inspiré des saveurs africaines',
@@ -56,6 +58,7 @@ test.describe('Accueil mobile — image du hero visible et bas de page sans chev
     test(`image du plat visible et non assombrie à ${vp.width}px`, async ({ page }) => {
       await page.setViewportSize(vp);
       await page.goto('/', { waitUntil: 'networkidle' });
+      await continueOnHome(page);
 
       const band = page.getByTestId('hero-dish-image');
       await expect(band).toBeVisible();

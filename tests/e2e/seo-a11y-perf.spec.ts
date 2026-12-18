@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { continueOnHome } from './welcome';
 
 const COMMERCIAL_ROUTES = ['/', '/carte', '/a-propos'] as const;
 const RAW_SEO_ROUTES = [
@@ -183,6 +184,7 @@ test.describe('WAF LOT 07 — SEO, WCAG 2.2 AA accessibility & lab performance',
     };
 
     await page.goto('/', { waitUntil: 'networkidle' });
+    await continueOnHome(page);
     await assertSeo('WEST AFRICA');
 
     await page.getByRole('link', { name: 'Notre carte', exact: true }).first().click();

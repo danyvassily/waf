@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../../src/data/menu';
+import { continueOnHome } from './welcome';
 
 async function choose(page: Page, name: string) {
   const trigger = page.locator('[data-part="choose"]');
@@ -105,6 +106,7 @@ test('home • featured dishes adapt to viewport and support keyboard, wrap, det
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/', { waitUntil: 'networkidle' });
+  await continueOnHome(page);
   const region = page.locator('#incontournables');
   const dishes = region.getByRole('button', { name: /Voir les ingrédients/ });
   await expect(region.getByText('Cliquez sur', { exact: true })).toBeVisible();
@@ -159,6 +161,7 @@ test.describe('home • gestures', () => {
       ['/carte', 'Mafé poulet'],
     ] as const) {
       await page.goto(route, { waitUntil: 'networkidle' });
+      if (route === '/') await continueOnHome(page);
       await expect(page.getByText('Touchez', { exact: true })).toBeVisible();
       await expect(page.getByText('Cliquez sur', { exact: true })).toBeHidden();
       const dish = page.getByRole('button', { name: new RegExp('^' + name + ',') });
@@ -177,6 +180,7 @@ test.describe('home • gestures', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 393, height: 852 });
     await page.goto('/', { waitUntil: 'networkidle' });
+    await continueOnHome(page);
     const region = page.locator('#incontournables');
     await region.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     const dish = region.getByRole('button', { name: /Voir les ingrédients/ }).first();
@@ -208,6 +212,7 @@ test('home • automatic rotation and pause', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 393, height: 852 });
   await page.goto('/', { waitUntil: 'networkidle' });
+  await continueOnHome(page);
   await page.mouse.move(0, 0);
   const region = page.locator('#incontournables');
   await region.evaluate((el) => el.scrollIntoView({ block: 'center' }));

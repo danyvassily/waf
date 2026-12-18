@@ -196,3 +196,12 @@ La dernière correction du restaurant ajoute la noix de coco râpée au dégué.
 - Relecture indépendante du code et des captures. Contrôle de l’ouverture des fiches depuis les deux pages à 320, 393, 973, 1 024, 1 280 et 1 440 px et du texte après filtrage. Les mobiles et les interactions tactiles sont simulés. Les captures restent hors du dépôt.
 - `npm run typecheck`, `npm run lint`, `npm test` (21 réussites), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (208 réussites et deux contrôles CLS spécifiques à Chromium ignorés sur les autres moteurs), `npm run qa:capture` (13 captures validées). Aucun scénario distinct dans `tests/visual`.
 - Contrôler ensuite le résultat de GitHub Actions et le commit affecté au domaine de production.
+
+## 18 décembre 2026 — Fenêtre d’accueil vers la carte
+
+Codex, branche existante `feature/rnw-handoff`, après `22443ce`. La fenêtre propose « Voir la carte » et « Continuer sur l’accueil ». Elle reprend trois photos du carrousel et le motif de la carte. Les photos sont masquées sur les écrans de faible hauteur. Le bouton principal ouvre la route existante `/carte`. Une arrivée sur une section précise de l’accueil laisse cette section accessible directement.
+
+- L’affichage est limité à une fois par session dans l’onglet. Si le navigateur refuse le stockage de session, la fermeture reste mémorisée jusqu’au rechargement complet de la page. Contrôle du clavier, du tactile, du retour arrière, du rechargement et des fermetures par la croix, le fond ou Échap.
+- Relecture indépendante et captures sur six formats de 320 à 1 440 px dont le paysage à 667 × 375 px. Mobiles simulés. Le lien du pied de page de la carte vers les vidéos ouvre bien la section sans fenêtre dans Chromium, Firefox et WebKit.
+- `npm run typecheck`, `npm run lint`, `npm test` (21 réussites), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (220 réussites, dont 12 pour la fenêtre, et 2 contrôles CLS spécifiques à Chromium ignorés sur les autres moteurs), `npm run qa:capture` (13 captures validées). Aucune capture dans le dépôt.
+- Contrôler ensuite le commit affecté au domaine de production et le résultat de GitHub Actions.

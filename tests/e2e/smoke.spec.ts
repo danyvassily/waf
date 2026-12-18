@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { continueOnHome } from './welcome';
 
 const VIEWPORTS = [
   { name: 'mobile-320', width: 320, height: 568 },
@@ -160,6 +161,7 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
 
     const homeRes = await page.goto('/');
     expect(homeRes?.status()).toBe(200);
+    await continueOnHome(page);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await expect(page.getByText('Découvrir notre carte')).toBeVisible();
 

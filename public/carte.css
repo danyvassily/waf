@@ -308,7 +308,7 @@
   font: 400 5cqi/1 var(--script);
   color: #b75000;
 }
-#carte [data-part='trim'] {
+:is(#carte, #bienvenue) [data-part='trim'] {
   background: #251105 url('/carte-plats.jpg') no-repeat 100% 44.65% / 200% auto;
   width: 100%;
   aspect-ratio: 800/23;
@@ -942,15 +942,52 @@
   }
 }
 
-/* Sur l’accueil, les assiettes reposent directement sur le fond crème. */
-#incontournables [data-part='photo'] {
-  pointer-events: none;
+/* La fenêtre d’accueil reprend les assiettes et le tissu de la carte. */
+#bienvenue [data-part='dishes'] {
   width: 100%;
+  margin-bottom: 24px;
+  justify-content: center;
+  align-items: center;
+}
+#bienvenue [data-part='trim'] {
+  position: absolute;
+}
+#bienvenue [data-part='photo'] {
+  width: 40%;
+  z-index: 1;
+}
+#bienvenue [data-part='photo'] + [data-part='photo'] {
+  position: absolute;
+  width: 30%;
+  z-index: 0;
+  left: 6%;
+}
+#bienvenue [data-part='dishes'] [data-part='photo']:last-child {
+  left: auto;
+  right: 6%;
+}
+#bienvenue [data-waf-btn] {
+  padding: 16px 48px;
+}
+#bienvenue [data-waf-btn] > * {
+  font-size: 16px;
+}
+@media (max-height: 490px) {
+  #bienvenue [data-part='dishes'] {
+    display: none;
+  }
+}
+/* Sur l’accueil, les assiettes reposent directement sur le fond crème. */
+:is(#incontournables, #bienvenue) [data-part='photo'] {
+  pointer-events: none;
   aspect-ratio: 1;
   filter: drop-shadow(0 11px 9px rgba(67, 33, 10, 0.19));
+}
+#incontournables [data-part='photo'] {
+  width: 100%;
   transition: transform 230ms ease;
 }
-#incontournables [data-part='bowl'] {
+:is(#incontournables, #bienvenue) [data-part='bowl'] {
   width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;

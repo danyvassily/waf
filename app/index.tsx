@@ -4,6 +4,7 @@ import { FeaturedDishesSection } from '@/features/home/FeaturedDishesSection';
 import { HomeHero } from '@/features/home/HomeHero';
 import { HomeMediaSections } from '@/features/home/HomeMediaSections';
 import { HomePromisesBar } from '@/features/home/HomePromisesBar';
+import { MenuWelcome } from '@/features/home/MenuWelcome';
 import { PracticalSidebar } from '@/features/home/PracticalSidebar';
 import { LAYOUT, SPACING } from '@/design/tokens';
 import { useResponsive } from '@/hooks/useResponsive';
@@ -33,6 +34,7 @@ export default function HomePage() {
           </View>
         </View>
       </PageShell>
+      <MenuWelcome />
     </>
   );
 }

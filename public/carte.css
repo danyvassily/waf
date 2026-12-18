@@ -88,7 +88,59 @@
   background: #216342;
   box-shadow: inset 0 0 0 2px white;
 }
-#carte [data-part='hint'],
+/* Même indication au-dessus du carrousel et de la carte, y compris après filtrage. */
+:is(#incontournables, #carte) [data-part='hint'] {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4%;
+  background: #faf5ee;
+}
+:is(#incontournables, #carte) [data-part='hint']::before {
+  content: '';
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: url('/toucher.svg') center / contain no-repeat;
+}
+:is(#incontournables, #carte) [data-part='hintText'] {
+  flex-shrink: 1;
+  font: 800 clamp(1rem, 1.4vw, 1.1875rem)/1.3 'Inter', Arial, sans-serif;
+  color: #971817;
+  text-wrap: balance;
+}
+:is(#incontournables, #carte) [data-part='touch'] {
+  display: none;
+}
+@media (pointer: coarse) {
+  :is(#incontournables, #carte) [data-part='touch'] {
+    display: inline;
+  }
+  :is(#incontournables, #carte) [data-part='mouse'] {
+    display: none;
+  }
+}
+#incontournables [data-part='hint'] {
+  margin-top: 16px;
+}
+@media (max-width: 480px) {
+  :is(#incontournables, #carte) [data-part='hintEnd'] {
+    display: block;
+  }
+}
+:is(#incontournables, #carte) [data-part='ingredients'] {
+  font: 700 15px/1.35 'Inter', Arial, sans-serif;
+  color: #9e2a1c;
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+#carte [data-part='ingredients'] {
+  font-size: clamp(11px, 6.7cqi, 15px);
+  margin-top: 2cqi;
+}
+#carte [data-part='results'],
 #carte [data-part='footnote'] {
   color: #64584d;
   font: 500 13px/1.5 var(--heavy);
@@ -731,7 +783,8 @@
   #carte [data-part='spread'],
   #carte [data-part='masthead'],
   #carte [data-part='filters'],
-  #carte [data-part='hint'] {
+  #carte [data-part='hint'],
+  #carte [data-part='results'] {
     width: 100%;
     max-width: 840px;
     align-self: center;
@@ -798,7 +851,7 @@
     padding-inline: 4%;
     gap: 0;
   }
-  #carte [data-part='hint'] {
+  #carte [data-part='results'] {
     padding: 9px 4%;
     font-size: 12px;
     text-align: center;

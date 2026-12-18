@@ -6,6 +6,7 @@ import { MENU_CATEGORIES, MENU_ITEMS, MENU_PRICE_NOTE } from '@/data/menu';
 import { DELIVERY_AREA, RESTAURANT_INFO } from '@/data/restaurant';
 import type { MenuCategoryId, MenuItem } from '@/data/types';
 import { FlyerPhoto, part } from '@/features/menu/FlyerPhoto';
+import { IngredientsHint } from '@/features/menu/IngredientsHint';
 import { MenuHero } from '@/features/menu/MenuHero';
 import { MenuDetailModal } from '@/features/menu/MenuDetailModal';
 import { MenuFilterBar, type MenuFilterValue } from '@/features/menu/MenuFilterBar';
@@ -81,11 +82,12 @@ export default function MenuPage() {
             onSelectCategory={(id) => (id === 'all' ? reset() : setActiveCategory(id))}
             onToggleVegetarian={() => setVegetarianOnly(!vegetarianOnly)}
           />
-          <Text {...part('hint')} accessibilityLiveRegion="polite">
-            {showAll
-              ? 'Sélectionnez un plat pour voir ses ingrédients.'
-              : `${items.length} résultat${items.length === 1 ? '' : 's'}`}
-          </Text>
+          {items.length > 0 && <IngredientsHint category={activeCategory} />}
+          {!showAll && (
+            <Text {...part('results')} accessibilityLiveRegion="polite">
+              {items.length} résultat{items.length === 1 ? '' : 's'}
+            </Text>
+          )}
 
           {showAll ? (
             <>

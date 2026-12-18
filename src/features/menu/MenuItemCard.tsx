@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 import type { MenuItem } from '@/data/types';
 import { DishPhoto, part } from './FlyerPhoto';
+import { IngredientsLabel } from './IngredientsHint';
 import { MenuComposition } from './MenuComposition';
 
 interface MenuItemCardProps {
@@ -51,6 +52,7 @@ export function MenuItemCard({ item, filtered, onSelect }: MenuItemCardProps) {
         </Text>
         {!item.composition && price}
         {sauce ? <Text {...part('sauce')}>{sauce}</Text> : null}
+        {plate && <IngredientsLabel />}
         {item.composition && (
           <Text {...part('details')}>{item.description}</Text>
         )}

@@ -5,6 +5,7 @@ import { FEATURED_MENU_ITEMS as dishes } from '@/data/menu';
 import type { MenuItem } from '@/data/types';
 import { COLORS, FONTS, LAYOUT, SPACING } from '@/design/tokens';
 import { DishPhoto } from '@/features/menu/FlyerPhoto';
+import { IngredientsHint, IngredientsLabel } from '@/features/menu/IngredientsHint';
 import { MenuDetailModal } from '@/features/menu/MenuDetailModal';
 import { useResponsive } from '@/hooks/useResponsive';
 import { ROUTES } from '@/lib/routes';
@@ -106,6 +107,7 @@ export function FeaturedDishesSection() {
         actionLabel="Voir toute la carte"
         actionHref={ROUTES.menu}
       />
+      <IngredientsHint />
       <View
         style={styles.window}
         onTouchStart={({ nativeEvent }) => {
@@ -153,6 +155,7 @@ export function FeaturedDishesSection() {
                 <Text style={styles.name}>{dish.name}</Text>
                 <Text style={styles.description}>{dish.description}</Text>
               </View>
+              <IngredientsLabel />
             </Pressable>
           ))}
         </Animated.View>

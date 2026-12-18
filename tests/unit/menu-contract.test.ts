@@ -58,8 +58,7 @@ describe('menu catalog contract', () => {
     }
     const withOlives = MENU_ITEMS.filter((item) => item.description?.includes('olives'));
     expect(withOlives.map((item) => item.id)).toEqual(['yassa-poulet']);
-    expect(description('degue')).toMatch(/mil.*yaourt/);
-    expect(description('degue')).not.toMatch(/olive|coco/i);
+    expect(description('degue')).toBe('Semoule de mil, yaourt onctueux et noix de coco râpée.');
   });
 
   it('distinguishes the chicken cuts, attiéké toppings and three choices for Afro Veggie', () => {

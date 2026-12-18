@@ -186,3 +186,13 @@ Codex, branche `feature/rnw-handoff`, après `7234364`. La carte et la fiche aff
 
 - Relecture indépendante et contrôle des deux libellés, du prix de 14 € et de la description sur cinq largeurs de 320 à 3 384 px, dont les 973 px des annotations. Contrôle du filtre Plats à 393 et 973 px. Mobiles simulés.
 - `npm run lint`, `npm run typecheck`, `npm test` (21 tests), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (205 réussites, 2 contrôles CLS spécifiques à Chromium ignorés ailleurs) et `npm run qa:capture` (13 captures) réussis. Vérifier ensuite GitHub Actions et le commit de production.
+
+## 18 décembre 2026 — Accès aux ingrédients et composition du dégué
+
+Codex, branche existante `feature/rnw-handoff`, après `e7b4240`. À la suite du test du restaurant, l’accueil et la carte affichent une consigne en rouge avec un pictogramme. Le texte s’adapte au mode de pointage et à la catégorie choisie. Le libellé souligné « Ingrédients » sur le carrousel et les dix plats traditionnels fait partie du bouton du plat. La fiche s’ouvre uniquement à la demande du visiteur.
+
+La dernière correction du restaurant ajoute la noix de coco râpée au dégué. La comparaison des 46 articles exportés confirme que seule cette description change. Le dégué reste à 4,50 € et le mafé poulet à 14 €.
+
+- Relecture indépendante du code et des captures. Contrôle de l’ouverture des fiches depuis les deux pages à 320, 393, 973, 1 024, 1 280 et 1 440 px et du texte après filtrage. Les mobiles et les interactions tactiles sont simulés. Les captures restent hors du dépôt.
+- `npm run typecheck`, `npm run lint`, `npm test` (21 réussites), `npm run build:web`, `npm run test:e2e -- --workers=4 --reporter=dot` (208 réussites et deux contrôles CLS spécifiques à Chromium ignorés sur les autres moteurs), `npm run qa:capture` (13 captures validées). Aucun scénario distinct dans `tests/visual`.
+- Contrôler ensuite le résultat de GitHub Actions et le commit affecté au domaine de production.

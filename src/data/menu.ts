@@ -413,7 +413,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     name: 'Dégué (Thiakry)',
     category: 'desserts',
     imageId: 'food-degue-thiakry',
-    description: 'Semoule de mil et yaourt onctueux.',
+    description: 'Semoule de mil, yaourt onctueux et noix de coco râpée.',
     priceCents: 450,
     allergens: ['Lait', 'Gluten'],
     isVegetarian: true,

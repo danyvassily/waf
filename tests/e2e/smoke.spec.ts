@@ -92,9 +92,11 @@ test.describe('WAF LOT 01 infrastructure smoke, routing & zero-overflow', () => 
     await page.getByRole('button', { name: /Toute la carte/ }).click();
     await page.getByRole('tab', { name: 'Desserts', exact: true }).click();
     await expect(dishes).toHaveCount(7);
+    await expect(page.locator('[data-part="hint"]')).toContainText('un dessert');
     await page.getByRole('button', { name: /^Dégué/ }).click();
-    await expect(detail).toContainText('mil et yaourt');
-    await expect(detail).not.toContainText(/olive|coco/i);
+    await expect(detail).toContainText('Semoule de mil, yaourt onctueux et noix de coco râpée.');
+    await expect(detail).toContainText('4,50 €');
+    await expect(detail).not.toContainText(/olive/i);
   });
 
   test('shows the Afro Veggie flyer description on the menu, filtered view and dialog', async ({

@@ -17,7 +17,7 @@ async function checkLabels(page: Page, expected: number, context: string) {
       const area = button.getBoundingClientRect();
       if (area.left < -1 || area.right > innerWidth + 1) errors.push(button.textContent ?? '');
       for (const label of button.querySelectorAll(
-        '[data-part="plateTitle"], [data-part="name"], [data-part="price"], [data-part="sauce"], [data-part="details"]',
+        '[data-part="plateTitle"], [data-part="name"], [data-part="price"], [data-part="sauce"], [data-part="details"], [data-part="ingredients"]',
       )) {
         if (!label.getClientRects().length) continue;
         const range = document.createRange();
@@ -50,8 +50,12 @@ for (const width of [320, 393, 768, 1024, 1440, 3384]) {
     await page.setViewportSize({ width, height: width === 3384 ? 1350 : 852 });
     await page.goto('/carte', { waitUntil: 'networkidle' });
     await checkLabels(page, MENU_ITEMS.length, 'full menu');
+    const hint = page.locator('[data-part="hint"]');
+    await expect(hint).toBeVisible();
+    await expect(page.locator('[data-part="ingredients"]')).toHaveCount(10);
     for (const category of MENU_CATEGORIES) {
       await choose(page, category.shortLabel);
+      await expect(hint).toBeVisible();
       await checkLabels(
         page,
         MENU_ITEMS.filter((item) => item.category === category.id).length,
@@ -59,7 +63,7 @@ for (const width of [320, 393, 768, 1024, 1440, 3384]) {
       );
       if (category.shortLabel === 'Plats') {
         await expect(page.locator('[data-part=plateTitle]')).toHaveCount(10);
-        await page.getByRole('button', { name: /^Yassa-poulet/ }).click();
+        await page.getByRole('button', { name: /^Yassa-poulet/ }).getByText('Ingrédients').click();
         await expect(page.getByRole('dialog')).toContainText('olives');
         await page.keyboard.press('Escape');
         await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -90,6 +94,7 @@ test('menu • keyboard, empty combination, reset and fallback font', async ({ p
   await veg.press('Space');
   await expect(veg).toBeChecked();
   await expect(page.getByText('Aucun plat ne correspond à ces filtres.')).toBeVisible();
+  await expect(page.locator('[data-part="hint"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Afficher toute la carte' }).click();
   await expect(veg).not.toBeChecked();
   await checkLabels(page, MENU_ITEMS.length, 'clear both filters');
@@ -102,6 +107,8 @@ test('home • featured dishes adapt to viewport and support keyboard, wrap, det
   await page.goto('/', { waitUntil: 'networkidle' });
   const region = page.locator('#incontournables');
   const dishes = region.getByRole('button', { name: /Voir les ingrédients/ });
+  await expect(region.getByText('Cliquez sur', { exact: true })).toBeVisible();
+  await expect(region.getByText('Touchez', { exact: true })).toBeHidden();
   await expect(region.getByRole('button', { name: 'Lancer le défilement' })).toBeVisible();
   for (const [width, count] of [
     [1440, 3],
@@ -113,6 +120,7 @@ test('home • featured dishes adapt to viewport and support keyboard, wrap, det
   ] as const) {
     await page.setViewportSize({ width, height: 852 });
     await expect(dishes).toHaveCount(count);
+    await expect(region.locator('[data-part="ingredients"]')).toHaveCount(count);
     await expect(region.locator('[data-part="photo"]')).toHaveCount(count);
     await expect
       .poll(() =>
@@ -141,6 +149,28 @@ test('home • featured dishes adapt to viewport and support keyboard, wrap, det
 
 test.describe('home • gestures', () => {
   test.use({ hasTouch: true });
+  test('touch guidance and ingredient labels open the correct dish on both pages', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 393, height: 852 });
+    for (const [route, name] of [
+      ['/', 'Thiéb rouge - poulet'],
+      ['/carte', 'Mafé poulet'],
+    ] as const) {
+      await page.goto(route, { waitUntil: 'networkidle' });
+      await expect(page.getByText('Touchez', { exact: true })).toBeVisible();
+      await expect(page.getByText('Cliquez sur', { exact: true })).toBeHidden();
+      const dish = page.getByRole('button', { name: new RegExp('^' + name + ',') });
+      await dish.getByText('Ingrédients', { exact: true }).tap();
+      await expect(page.getByRole('dialog')).toHaveAccessibleName(name);
+      await page.getByRole('button', { name: 'Fermer les détails du plat' }).tap();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+    }
+    await choose(page, 'Boissons');
+    await expect(page.locator('[data-part="hint"]')).toContainText('une boisson pour voir sa fiche');
+  });
+
   test('horizontal swipe advances without opening a dish, vertical movement keeps the slide', async ({
     page,
   }) => {
